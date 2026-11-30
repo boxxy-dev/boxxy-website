@@ -13,12 +13,17 @@ Instead of repeating the same rules over and over, drop a Markdown playbook into
 
 ## Built-in Skills
 
-Boxxy ships with **three official skills** ready to use. They are **turned off by default** so they never clutter everyday coding turns — enable any of them anytime in =Preferences= (`Ctrl+,`) → =Skills=.
+Boxxy ships with **four official skills** ready to use. They are **turned off by default** so they never clutter everyday coding turns — enable any of them anytime in =Preferences= (`Ctrl+,`) → =Skills=.
 
 ### Boxxy Theme Creator
 Design a custom look for Boxxy just by describing a vibe or palette. Your character writes a ready-to-use `.toml` theme straight into your themes folder so you can pick it immediately in =Preferences= → =Themes=.
 
 > **Try asking:** *"Create a Boxxy theme inspired by Studio Ghibli"*
+
+### Boxxy Shader Creator
+Design custom Ghostty and Shadertoy `.glsl` backgrounds, CRT post-processors, or event-driven cursor trails with live Preferences sliders. Your character writes and lints the shader straight into your shaders folder so it hot-reloads immediately in =Preferences= → =Shaders=.
+
+> **Try asking:** *"Create a subtle cyberpunk rain background shader that matches my Boxxy theme"*
 
 ### Boxxy Character Creator
 Build a brand-new AI companion from scratch. Your character walks you through a quick 4-question interview, generates (or crops your own) `16:9` portrait and `1:1` avatar artwork, and packages a complete character ready to use in your drawer.
