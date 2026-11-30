@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaders — Boxxy Terminal</title>
+    <meta name="description" content="A powerful CLI tool to simplify your development workflow">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/dev.boxxy.BoxxyTerminal.png">
+    <link rel="stylesheet" href="/css/style.css">
+    
+</head>
+<body>
+    
+    
+    
+    
+    
+    
+    
+
+    <!-- Boxxy HeaderBar (`.content-header` + `AdwTabBar` geometry) -->
+    <header class="bx-headerbar">
+        <div class="bx-headerbar-inner">
+            <div class="bx-header-left">
+                <a class="bx-brand-btn" href="/">
+                    <span class="bx-brand-prompt" aria-hidden="true">&gt;_</span>
+                    <span>Boxxy Terminal</span>
+                </a>
+            </div>
+
+            <nav class="bx-tabbar" id="site-menu" aria-label="Main navigation">
+                <a href="/" class="bx-nav-tab ">Home</a>
+                <a href="/getting-started" class="bx-nav-tab is-selected">Docs</a>
+                <a href="/theme-api" class="bx-nav-tab ">Theme API</a>
+                <a href="/news" class="bx-nav-tab ">News</a>
+            </nav>
+
+            <div class="bx-header-right">
+                <a class="bx-status-pill " href="/live" title="Live Community Telemetry">
+                    <span class="bx-live-dot" aria-hidden="true"></span>
+                    <span>Live</span>
+                </a>
+                <a class="bx-tactile-btn bx-star-btn" href="https://github.com/boxxy-dev/boxxy" target="_blank" rel="noopener">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <span>Star</span>
+                    <span class="bx-star-count" id="github-stars">···</span>
+                </a>
+                <button type="button" class="bx-tactile-btn bx-mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </header>
+
+    
+
+
+    
+
+
+<div class="bx-docs-shell">
+    
+<div class="bx-docs-mobile-bar">
+    <button type="button" class="bx-tactile-btn bx-docs-mobile-toggle" id="docs-mobile-toggle" aria-expanded="false">
+        <span><strong class="bx-green-text">&gt;_</strong> Documentation Menu</span>
+        <span>▾</span>
+    </button>
+</div>
+
+<aside class="bx-docs-sidebar" id="docs-side" aria-label="Documentation navigation">
+    <div class="bx-sidebar-section">
+        <p class="bx-sidebar-heading">Getting Started</p>
+        <nav class="bx-nav-list">
+            <a href="/getting-started" class="bx-nav-row ">Getting Started</a>
+            <a href="/how-it-works" class="bx-nav-row ">How It Works</a>
+            <a href="/development" class="bx-nav-row ">Development</a>
+            <a href="/theme-api" class="bx-nav-row ">Boxxy Theme API</a>
+            <a href="/desktop-integrations" class="bx-nav-row ">Desktop Integrations</a>
+            <a href="/providers" class="bx-nav-row ">Providers</a>
+            <a href="/telemetry" class="bx-nav-row ">Telemetry</a>
+        </nav>
+    </div>
+
+    <div class="bx-sidebar-section">
+        <p class="bx-sidebar-heading">What Boxxy Can Do</p>
+        <nav class="bx-nav-list">
+            <a href="/terminal" class="bx-nav-row ">Terminal</a>
+            <a href="/keybindings" class="bx-nav-row ">Keybindings</a>
+            <a href="/vi-mode" class="bx-nav-row ">Vi Mode</a>
+            <a href="/shaders" class="bx-nav-row is-selected">Shaders</a>
+            <a href="/reminders" class="bx-nav-row ">Reminders</a>
+            <a href="/bookmarks" class="bx-nav-row ">Bookmarks</a>
+            <a href="/run-in-background" class="bx-nav-row ">Run in Background</a>
+            <a href="/mcp" class="bx-nav-row ">MCP</a>
+            <a href="/skills" class="bx-nav-row ">Skills</a>
+            <a href="/characters" class="bx-nav-row ">Characters</a>
+        </nav>
+    </div>
+
+    <div class="bx-sidebar-section">
+        <p class="bx-sidebar-heading">Community</p>
+        <nav class="bx-nav-list">
+            <a href="/releases" class="bx-nav-row ">Releases</a>
+            <a href="/live" class="bx-nav-row ">
+                <span>Dashboard</span>
+                <span class="bx-mini-badge is-highlight">LIVE</span>
+            </a>
+        </nav>
+    </div>
+</aside>
+
+
+    <article class="bx-docs-article content-area">
+        <div class="bx-crumb">
+            <span>Docs</span>
+            <span class="bx-crumb-sep">/</span>
+            <span>Getting Started</span>
+            
+                <span class="bx-crumb-sep">/</span>
+                <span class="bx-crumb-current">Shaders</span>
+            
+        </div>
+
+        
+            <h1 id="shaders"><a class="zola-anchor" href="#shaders" aria-label="Anchor link for: shaders">🔗</a>Shaders</h1>
+<p>Boxxy includes a built-in <strong>GPU shader engine</strong> compatible with drop-in <strong>Ghostty</strong> and <strong>Shadertoy</strong> <code>.glsl</code> fragment shaders. Layer animated backdrops behind razor-sharp native text, apply full-terminal CRT and phosphor bloom post-processing, or add event-driven cursor trails that sleep at <strong>0% GPU</strong> when you stop typing.</p>
+<blockquote>
+<p><strong>Zero overhead when off:</strong> While shaders are disabled, Boxxy allocates zero OpenGL contexts, zero framebuffers, and zero animation timers.</p>
+</blockquote>
+<hr />
+<h2 id="enabling-configuring-shaders"><a class="zola-anchor" href="#enabling-configuring-shaders" aria-label="Anchor link for: enabling-configuring-shaders">🔗</a>Enabling &amp; Configuring Shaders</h2>
+<ol>
+<li>Open =Preferences= (<code>Ctrl+,</code>) → =Shaders= and turn on <strong>Enable Terminal Shaders</strong>.</li>
+<li>Choose any combination of:
+<ul>
+<li><strong>Background and Post-Process</strong> — your primary backdrop or full-terminal filter.</li>
+<li><strong>Chained Second Pass</strong> — an optional second pass that receives Pass 1's output on <code>iChannel0</code>.</li>
+<li><strong>Cursor Effect</strong> — an event-driven cursor trail, glow, or keystroke ripple.</li>
+</ul>
+</li>
+<li>Adjust any live sliders, switches, or color pickers under <strong>Shader Controls</strong> — uniform updates stream directly to the GPU without recompiling.</li>
+</ol>
+<p>You can also toggle or reload shaders anytime from the <strong>Command Palette</strong> (<code>Ctrl+Shift+P</code>):</p>
+<ul>
+<li><strong>Toggle Terminal Shaders</strong> — quickly turn all GPU shaders on or off.</li>
+<li><strong>Toggle Shader Readability Mode</strong> — dim bright backgrounds temporarily while reading dense logs.</li>
+<li><strong>Reload Custom Shaders</strong> — force a fresh recompile of custom <code>.glsl</code> files.</li>
+</ul>
+<hr />
+<h2 id="built-in-shaders"><a class="zola-anchor" href="#built-in-shaders" aria-label="Anchor link for: built-in-shaders">🔗</a>Built-in Shaders</h2>
+<p>Boxxy ships with <strong>10 built-in presets</strong> ready to use out of the box:</p>
+<h3 id="background-shaders-crisp-native-text-on-top"><a class="zola-anchor" href="#background-shaders-crisp-native-text-on-top" aria-label="Anchor link for: background-shaders-crisp-native-text-on-top">🔗</a>Background Shaders <em>(crisp native text on top)</em></h3>
+<table><thead><tr><th style="text-align: left">Shader</th><th style="text-align: left">Description</th><th style="text-align: left">Cadence</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Boxxy Aurora</strong></td><td style="text-align: left">Theme-reactive aurora ribbons harmonized with Boxxy's 3-color triad</td><td style="text-align: left">Animated</td></tr>
+<tr><td style="text-align: left"><strong>Deep Starfield</strong></td><td style="text-align: left">Multi-layer parallax starfield that glides smoothly as you scroll</td><td style="text-align: left">Animated</td></tr>
+<tr><td style="text-align: left"><strong>Cyber Grid</strong></td><td style="text-align: left">Retrowave perspective horizon grid that pulses softly on keystrokes</td><td style="text-align: left">Animated</td></tr>
+<tr><td style="text-align: left"><strong>Analog Film Grain</strong></td><td style="text-align: left">Subtle monochrome grain texture for warm analog depth</td><td style="text-align: left">Animated</td></tr>
+</tbody></table>
+<h3 id="post-process-shaders-full-terminal-via-ichannel0"><a class="zola-anchor" href="#post-process-shaders-full-terminal-via-ichannel0" aria-label="Anchor link for: post-process-shaders-full-terminal-via-ichannel0">🔗</a>Post-Process Shaders <em>(full terminal via <code>iChannel0</code>)</em></h3>
+<table><thead><tr><th style="text-align: left">Shader</th><th style="text-align: left">Description</th><th style="text-align: left">Cadence</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>CRT Classic</strong></td><td style="text-align: left">Curved glass CRT filter with scanlines, subtle RGB mask, and phosphor persistence</td><td style="text-align: left">Animated</td></tr>
+<tr><td style="text-align: left"><strong>Phosphor Bloom</strong></td><td style="text-align: left">Soft glowing bloom around bright syntax-highlighted text</td><td style="text-align: left">Static <em>(0% idle GPU)</em></td></tr>
+<tr><td style="text-align: left"><strong>Command Glitch</strong></td><td style="text-align: left"><code>OSC 133</code> shell-reactive chromatic glitch burst when a command exits with an error</td><td style="text-align: left">Event-Driven</td></tr>
+</tbody></table>
+<h3 id="cursor-shaders-0-gpu-when-idle"><a class="zola-anchor" href="#cursor-shaders-0-gpu-when-idle" aria-label="Anchor link for: cursor-shaders-0-gpu-when-idle">🔗</a>Cursor Shaders <em>(0% GPU when idle)</em></h3>
+<table><thead><tr><th style="text-align: left">Shader</th><th style="text-align: left">Description</th><th style="text-align: left">Cadence</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Cursor Blaze</strong></td><td style="text-align: left">Smooth Ghostty-style directional comet trail when jumping across lines or words</td><td style="text-align: left">Event-Driven</td></tr>
+<tr><td style="text-align: left"><strong>Cursor Glow</strong></td><td style="text-align: left">Soft ambient halo around the active cursor that pulses gently on keystrokes</td><td style="text-align: left">Event-Driven</td></tr>
+<tr><td style="text-align: left"><strong>Cursor Ripple</strong></td><td style="text-align: left">Expanding ring ripple triggered whenever the cursor jumps or you type</td><td style="text-align: left">Event-Driven</td></tr>
+</tbody></table>
+<hr />
+<h2 id="execution-stages-power-saving"><a class="zola-anchor" href="#execution-stages-power-saving" aria-label="Anchor link for: execution-stages-power-saving">🔗</a>Execution Stages &amp; Power Saving</h2>
+<p>Boxxy runs shaders in two distinct rendering stages so you never have to trade text clarity for visual flair:</p>
+<ul>
+<li><strong>Background:</strong> Renders behind the terminal while native Pango glyphs and Kitty graphics render crisp and unblurred on top.</li>
+<li><strong>Full Content:</strong> Captures the terminal at full HiDPI resolution into <code>iChannel0</code> (only when terminal content actually changes) so CRT curvature, scanlines, and bloom can transform text and background together.</li>
+</ul>
+<p>To keep laptops cool and quiet, Boxxy automatically gates animation ticks:</p>
+<ul>
+<li><strong>Animation Policy</strong> (<code>Focused</code>, <code>All Panes</code>, or <code>Static</code>) — by default, unfocused split panes hold their last rendered frame at 0 Hz.</li>
+<li><strong>Pause Animations on Battery</strong> — freezes continuous shader timers automatically when running on battery power.</li>
+<li><strong>Event-Driven Sleep</strong> — cursor and command-reactive shaders wake on keystrokes, cursor jumps, or <code>OSC 133</code> command completions and remove their frame timer as soon as the effect settles.</li>
+<li><strong>Pause Cursor Effect in Fullscreen TUIs</strong> — automatically suspends cursor trails inside alternate-screen apps like <code>vim</code> or <code>btop</code>.</li>
+</ul>
+<hr />
+<h2 id="custom-shaders-ghostty-shadertoy"><a class="zola-anchor" href="#custom-shaders-ghostty-shadertoy" aria-label="Anchor link for: custom-shaders-ghostty-shadertoy">🔗</a>Custom Shaders (Ghostty &amp; Shadertoy)</h2>
+<p>Drop any <code>.glsl</code> fragment shader defining <code>void mainImage(out vec4 fragColor, in vec2 fragCoord)</code> into:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>~/.config/boxxy-terminal/shaders/</span></span></code></pre>
+<p><em>(Click <strong>Open Shaders Folder</strong> in =Preferences= → =Shaders= to open it directly.)</em> With <strong>Live Hot-Reload</strong> enabled, saving edits to any <code>.glsl</code> file automatically recompiles and updates every open terminal pane.</p>
+<h3 id="optional-metadata-live-preferences-controls"><a class="zola-anchor" href="#optional-metadata-live-preferences-controls" aria-label="Anchor link for: optional-metadata-live-preferences-controls">🔗</a>Optional Metadata &amp; Live Preferences Controls</h3>
+<p>Plain Ghostty and Shadertoy shaders work unmodified. To give your custom shader a friendly name, description, and live interactive controls in =Preferences= → =Shaders=, add an optional <code>/*! boxxy-shader ... */</code> TOML header and <code>// control</code> comments right above your <code>uniform</code> declarations:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="glsl"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;">/*! boxxy-shader</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">name = &quot;Ocean Drift&quot;</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">author = &quot;You&quot;</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">description = &quot;Calm theme-tinted wave backdrop behind terminal text.&quot;</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">category = &quot;background&quot;  # &quot;background&quot; | &quot;postprocess&quot; | &quot;cursor&quot;</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">mode = &quot;background&quot;      # &quot;background&quot; | &quot;full_content&quot;</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">animation = &quot;continuous&quot; # &quot;static&quot; | &quot;continuous&quot; | &quot;on_event&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">[defaults]</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">brightness = 0.35</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">channel0 = &quot;builtin://noise/fbm-256&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">[defaults.uniforms]</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">uWaveSpeed = 0.8</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">uMatchTheme = true</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">uTint = &quot;#7DC4E4&quot;</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">*/</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">// control slider min=0.1 max=3.0 step=0.05 label=&quot;Wave Speed&quot;</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">uniform float</span><span> uWaveSpeed</span><span style="color: #9399B2;">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">// control checkbox label=&quot;Match Boxxy Theme Accent&quot;</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">uniform bool</span><span> uMatchTheme</span><span style="color: #9399B2;">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">// control color label=&quot;Custom Tint&quot;</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">uniform vec3</span><span> uTint</span><span style="color: #9399B2;">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">void</span><span style="color: #89B4FA;font-style: italic;"> mainImage</span><span style="color: #9399B2;">(</span><span>out vec4 </span><span style="color: #EBA0AC;font-style: italic;">fragColor</span><span style="color: #9399B2;">,</span><span> in vec2 </span><span style="color: #EBA0AC;font-style: italic;">fragCoord</span><span style="color: #9399B2;">) {</span></span>
+<span class="giallo-l"><span>    vec2 uv </span><span style="color: #94E2D5;">=</span><span> fragCoord </span><span style="color: #94E2D5;">/</span><span style="color: #89B4FA;font-style: italic;"> max</span><span style="color: #9399B2;">(</span><span>iResolution</span><span style="color: #9399B2;">.</span><span>xy</span><span style="color: #9399B2;">,</span><span style="color: #89B4FA;font-style: italic;"> vec2</span><span style="color: #9399B2;">(</span><span style="color: #FAB387;">1.0</span><span style="color: #9399B2;">));</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    float</span><span> n </span><span style="color: #94E2D5;">=</span><span style="color: #89B4FA;font-style: italic;"> texture</span><span style="color: #9399B2;">(</span><span>iChannel0</span><span style="color: #9399B2;">,</span><span> uv </span><span style="color: #94E2D5;">*</span><span style="color: #FAB387;"> 0.8</span><span style="color: #94E2D5;"> +</span><span style="color: #89B4FA;font-style: italic;"> vec2</span><span style="color: #9399B2;">(</span><span>iTime </span><span style="color: #94E2D5;">*</span><span> uWaveSpeed </span><span style="color: #94E2D5;">*</span><span style="color: #FAB387;"> 0.1</span><span style="color: #9399B2;">,</span><span style="color: #FAB387;"> 0.0</span><span style="color: #9399B2;">)).</span><span>r</span><span style="color: #9399B2;">;</span></span>
+<span class="giallo-l"><span>    vec3 tint </span><span style="color: #94E2D5;">=</span><span> uMatchTheme </span><span style="color: #94E2D5;">?</span><span> iBoxxyAccentColor</span><span style="color: #9399B2;">.</span><span>rgb</span><span style="color: #94E2D5;"> :</span><span> uTint</span><span style="color: #9399B2;">;</span></span>
+<span class="giallo-l"><span>    vec3 col </span><span style="color: #94E2D5;">=</span><span style="color: #89B4FA;font-style: italic;"> mix</span><span style="color: #9399B2;">(</span><span>iBackgroundColor</span><span style="color: #9399B2;">.</span><span>rgb</span><span style="color: #9399B2;">,</span><span> iBackgroundColor</span><span style="color: #9399B2;">.</span><span>rgb</span><span style="color: #94E2D5;"> +</span><span> tint </span><span style="color: #94E2D5;">*</span><span style="color: #FAB387;"> 0.45</span><span style="color: #9399B2;">,</span><span> n</span><span style="color: #9399B2;">);</span></span>
+<span class="giallo-l"><span>    fragColor </span><span style="color: #94E2D5;">=</span><span style="color: #89B4FA;font-style: italic;"> vec4</span><span style="color: #9399B2;">(</span><span style="color: #89B4FA;font-style: italic;">clamp</span><span style="color: #9399B2;">(</span><span>col</span><span style="color: #9399B2;">,</span><span style="color: #89B4FA;font-style: italic;"> vec3</span><span style="color: #9399B2;">(</span><span style="color: #FAB387;">0.0</span><span style="color: #9399B2;">),</span><span style="color: #89B4FA;font-style: italic;"> vec3</span><span style="color: #9399B2;">(</span><span style="color: #FAB387;">1.0</span><span style="color: #9399B2;">)),</span><span> iBackgroundColor</span><span style="color: #9399B2;">.</span><span>a</span><span style="color: #9399B2;">);</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">}</span></span></code></pre>
+<p>Supported <code>// control</code> widgets:</p>
+<ul>
+<li><code>slider</code> (<code>uniform float</code>) — <code>min</code>, <code>max</code>, <code>step</code>, <code>label</code></li>
+<li><code>int</code> (<code>uniform int</code>) — <code>min</code>, <code>max</code>, <code>step</code>, <code>label</code></li>
+<li><code>checkbox</code> (<code>uniform bool</code>) — <code>label</code></li>
+<li><code>color</code> (<code>uniform vec3</code> or <code>uniform vec4</code>) — <code>label</code></li>
+<li><code>select</code> (<code>uniform int</code>) — <code>options="A,B,C"</code>, <code>label</code></li>
+</ul>
+<p>Built-in procedural tileable noise textures can be bound to <code>channel0</code>–<code>channel3</code> without external image files: <code>builtin://noise/value-128</code>, <code>builtin://noise/value-256</code>, <code>builtin://noise/fbm-256</code>, <code>builtin://noise/fbm-512</code>, and <code>builtin://noise/cellular-256</code>.</p>
+<h3 id="supported-uniforms"><a class="zola-anchor" href="#supported-uniforms" aria-label="Anchor link for: supported-uniforms">🔗</a>Supported Uniforms</h3>
+<ul>
+<li><strong>Shadertoy:</strong> <code>iResolution</code>, <code>iTime</code>, <code>iTimeDelta</code>, <code>iFrameRate</code>, <code>iFrame</code>, <code>iChannelTime[4]</code>, <code>iChannelResolution[4]</code>, <code>iMouse</code>, <code>iDate</code>, <code>iChannel0</code>–<code>iChannel3</code>, <code>iPreviousFrame</code>.</li>
+<li><strong>Ghostty Terminal &amp; Cursor:</strong> <code>iCurrentCursor</code>, <code>iPreviousCursor</code>, <code>iCurrentCursorColor</code>, <code>iPreviousCursorColor</code>, <code>iCurrentCursorStyle</code>, <code>iPreviousCursorStyle</code>, <code>iCursorVisible</code>, <code>iTimeCursorChange</code>, <code>iTimeFocus</code>, <code>iFocus</code>, <code>iPalette[256]</code>, <code>iBackgroundColor</code>, <code>iForegroundColor</code>, <code>iCursorColor</code>, <code>iCursorText</code>, <code>iSelectionForegroundColor</code>, <code>iSelectionBackgroundColor</code>.</li>
+<li><strong>Boxxy Native:</strong> <code>iBoxxyAccentColor</code>, <code>iBoxxySecondaryColor</code>, <code>iBoxxyHighlightColor</code>, <code>iBoxxyCharacterColor</code>, <code>iBoxxyClawState</code>, <code>iTimeKeyPress</code>, <code>iCommand</code> (<code>OSC 133</code> exit/running state), <code>iProgress</code> (<code>OSC 9;4</code>), and <code>iScroll</code>.</li>
+</ul>
+<hr />
+<h2 id="create-shaders-with-boxxyclaw"><a class="zola-anchor" href="#create-shaders-with-boxxyclaw" aria-label="Anchor link for: create-shaders-with-boxxyclaw">🔗</a>Create Shaders with BoxxyClaw</h2>
+<p>Don't want to hand-write GLSL from scratch? Enable the built-in <strong>Boxxy Shader Creator</strong> skill in =Preferences= → =Skills=, open the =BoxxyClaw= drawer (<code>Ctrl+/</code>), and describe the effect you want. Your character will write a validated <code>.glsl</code> shader with live Preferences sliders straight into your shaders folder.</p>
+<blockquote>
+<p><strong>Try asking:</strong> <em>"Create a subtle matrix rain background shader that reacts to my Boxxy theme colors and lets me tune speed and density."</em></p>
+</blockquote>
+<hr />
+<h2 id="cli-tools"><a class="zola-anchor" href="#cli-tools" aria-label="Anchor link for: cli-tools">🔗</a>CLI Tools</h2>
+<p>List all discovered shaders or validate custom <code>.glsl</code> files directly from the command line (checks both OpenGL 3.3 Core and OpenGL ES 3.0 compilation):</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># List all built-in and custom shaders with status and cadence</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">boxxy-terminal</span><span style="color: #A6E3A1;"> +shader list</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Validate all shaders in your shaders folder</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">boxxy-terminal</span><span style="color: #A6E3A1;"> +shader lint</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Lint a specific .glsl file</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">boxxy-terminal</span><span style="color: #A6E3A1;"> +shader lint ~/.config/boxxy-terminal/shaders/ocean_drift.glsl</span></span></code></pre>
+        
+
+        
+
+
+
+<div class="bx-article-footer">
+    <div class="bx-pager">
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+                
+                
+                <div class="bx-pager-col">
+                    
+                        <a href="&#x2F;vi-mode&#x2F;" class="bx-pager-btn">
+                            <span class="bx-pager-dir">← Previous</span>
+                            <span class="bx-pager-title">Vi Mode</span>
+                        </a>
+                    
+                </div>
+                <div class="bx-pager-col is-right">
+                    
+                        <a href="&#x2F;reminders&#x2F;" class="bx-pager-btn is-next">
+                            <span class="bx-pager-dir">Next →</span>
+                            <span class="bx-pager-title">Reminders</span>
+                        </a>
+                    
+                </div>
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+    </div>
+
+    
+    <div class="bx-edit-row">
+        <a href="https://github.com/boxxy-dev/boxxy-website/edit/main/content/shaders.md" target="_blank" rel="noopener" class="bx-flat-link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            <span>Improve this page on GitHub</span>
+        </a>
+    </div>
+    
+</div>
+
+    </article>
+
+    
+    
+        
+    
+
+    
+    <nav class="bx-docs-toc" aria-label="On this page">
+        <p class="bx-toc-heading">On this page</p>
+        <ul class="bx-toc-list">
+            
+                <li>
+                    <a href="#enabling-configuring-shaders" data-toc-link="enabling-configuring-shaders" class="is-active">Enabling &amp; Configuring Shaders</a>
+                    
+                </li>
+            
+                <li>
+                    <a href="#built-in-shaders" data-toc-link="built-in-shaders" class="">Built-in Shaders</a>
+                    
+                        <ul class="bx-toc-sublist">
+                            
+                                <li>
+                                    <a href="#background-shaders-crisp-native-text-on-top" data-toc-link="background-shaders-crisp-native-text-on-top">Background Shaders (crisp native text on top)</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="#post-process-shaders-full-terminal-via-ichannel0" data-toc-link="post-process-shaders-full-terminal-via-ichannel0">Post-Process Shaders (full terminal via iChannel0)</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="#cursor-shaders-0-gpu-when-idle" data-toc-link="cursor-shaders-0-gpu-when-idle">Cursor Shaders (0% GPU when idle)</a>
+                                </li>
+                            
+                        </ul>
+                    
+                </li>
+            
+                <li>
+                    <a href="#execution-stages-power-saving" data-toc-link="execution-stages-power-saving" class="">Execution Stages &amp; Power Saving</a>
+                    
+                </li>
+            
+                <li>
+                    <a href="#custom-shaders-ghostty-shadertoy" data-toc-link="custom-shaders-ghostty-shadertoy" class="">Custom Shaders (Ghostty &amp; Shadertoy)</a>
+                    
+                        <ul class="bx-toc-sublist">
+                            
+                                <li>
+                                    <a href="#optional-metadata-live-preferences-controls" data-toc-link="optional-metadata-live-preferences-controls">Optional Metadata &amp; Live Preferences Controls</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="#supported-uniforms" data-toc-link="supported-uniforms">Supported Uniforms</a>
+                                </li>
+                            
+                        </ul>
+                    
+                </li>
+            
+                <li>
+                    <a href="#create-shaders-with-boxxyclaw" data-toc-link="create-shaders-with-boxxyclaw" class="">Create Shaders with BoxxyClaw</a>
+                    
+                </li>
+            
+                <li>
+                    <a href="#cli-tools" data-toc-link="cli-tools" class="">CLI Tools</a>
+                    
+                </li>
+            
+        </ul>
+    </nav>
+    
+
+
+</div>
+
+
+    <footer class="bx-footer">
+        <div class="bx-footer-inner">
+            <div class="bx-footer-left">
+                <span class="bx-footer-prompt">&gt;_</span>
+                <span>Boxxy Terminal · Built with Rust &amp; GTK4 for Linux</span>
+            </div>
+            <div class="bx-footer-links">
+                <a href="/getting-started">Docs</a>
+                <a href="/theme-api">Theme API</a>
+                <a href="/news">News</a>
+                <a href="/releases">Releases</a>
+                <a href="/live">Telemetry</a>
+                <a href="https://github.com/boxxy-dev/boxxy" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
