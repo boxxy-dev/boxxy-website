@@ -36,6 +36,7 @@ boxxy-terminal +keybinds
 | Copy / Paste | `Ctrl+Shift+C` / `Ctrl+Shift+V` |
 | Select All | `Ctrl+Shift+A` |
 | Search Scrollback | `Ctrl+Shift+F` |
+| Toggle Vi Mode | `Ctrl+Shift+Space` *([see Vi Mode guide →](@/vi-mode.md))* |
 | Previous / Next Command Block | `Ctrl+Shift+PageUp` / `Ctrl+Shift+PageDown` |
 | Open Scrollback in Editor | `Ctrl+Alt+Shift+J` |
 | Zoom In / Out / Reset | `Ctrl++` / `Ctrl+-` / `Ctrl+0` |

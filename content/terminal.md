@@ -40,6 +40,7 @@ At the core of Boxxy is a custom, 100% Rust terminal engine built for smooth ren
 
 - **Interactive Bookmarks:** Save reusable =Bash= and =Python= scripts with <code>&#123;&#123;&#123;variable&#125;&#125;&#125;</code> placeholders and run them through a quick in-terminal form. [Learn how Bookmarks work →](@/bookmarks.md)
 - **Command Palette & Custom Shortcuts:** Press `Ctrl+Shift+P` to jump to any action, or click-to-record your own keybindings (and Smart Shortcuts) in =Preferences= → =Shortcuts=. [See all default Keybindings →](@/keybindings.md)
+- **Built-In Vi Mode:** Press `Ctrl+Shift+Space` to navigate scrollback with Vim motions, select text in character/line/block visual modes, jump between prompts, open links, or send output straight to =BoxxyClaw=. [See the Vi Mode guide →](@/vi-mode.md)
 - **Modern CLI:** Open tabs, directories, or commands from anywhere (`-t`, `-d`, `-e`, `--hold`), or run headless utilities like `boxxy-terminal +doctor`, `+env`, and `+agent status`.
 - **Desktop Integration:** Right-click any folder in **GNOME Files (Nautilus)** to **Open With Boxxy**, and keep an eye on background shells from your panel with the [GNOME Shell & COSMIC companions](@/desktop-integrations.md).
 
