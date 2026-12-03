@@ -17,12 +17,13 @@ Configure your API keys, subscriptions, or custom endpoints in =Preferences= →
 | Provider | Supported Models | Notes |
 | :--- | :--- | :--- |
 | **ChatGPT Subscription** | Codex / ChatGPT models | Sign in directly with your ChatGPT Plus / Pro account via OAuth |
+| **GitHub Copilot** | Claude, GPT, Gemini & Grok models | Sign in with your GitHub Copilot subscription via device-code OAuth |
+| **OpenCode Go & Z.ai Coding Plan** | Curated coding models | Flat-rate coding subscriptions configurable under =Add Provider= |
 | **Google Gemini** | All Gemini models | Thinking controls · Built-in Google Search · Image generation |
 | **Anthropic Claude** | All Claude models | Thinking controls · Built-in Web Search |
 | **OpenAI** | All OpenAI models | Reasoning effort controls · Built-in Web Search · Image generation |
 | **xAI · MiniMax · OpenRouter** | Grok, MiniMax & any OpenRouter slug | Reasoning support · Built-in image generation |
-| **DeepSeek · Mistral · Groq · Moonshot · Z.ai** | All catalog models | Fast chat & reasoning models |
-| **OpenCode Zen & OpenCode Go** | Curated coding models | One-click presets in =APIs= |
+| **DeepSeek · Mistral · Groq · Moonshot · Z.ai · OpenCode Zen** | All catalog models | Fast chat & reasoning models |
 | **Ollama** | Any local model | Auto-discovers installed models on your machine |
 | **Custom Endpoints** | Any OpenAI-compatible model | Works with **LiteLLM**, **vLLM**, and **llama.cpp** with `/models` discovery |
 

@@ -145,6 +145,13 @@
 
         const formatProviderName = (raw) => {
             switch (String(raw ?? '').trim().toLowerCase()) {
+                case 'chatgpt':
+                case 'chatgpt (codex)':
+                case 'codex': return 'ChatGPT';
+                case 'github copilot':
+                case 'github-copilot':
+                case 'github_copilot':
+                case 'copilot': return 'GitHub Copilot';
                 case 'gemini':
                 case 'google': return 'Gemini';
                 case 'ollama': return 'Ollama';
@@ -156,6 +163,10 @@
                 case 'xai': return 'xAI';
                 case 'z.ai':
                 case 'zai': return 'Z.ai';
+                case 'z.ai coding plan':
+                case 'zai coding plan':
+                case 'zai-coding':
+                case 'zai_coding': return 'Z.ai Coding Plan';
                 case 'mistral': return 'Mistral';
                 case 'minimax': return 'MiniMax';
                 case 'groq': return 'Groq';

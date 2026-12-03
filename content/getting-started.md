@@ -24,7 +24,7 @@ Boxxy also integrates directly with **GNOME Files (Nautilus)** out of the box! R
 
 ## Model Selection & Subscriptions
 
-Open =Preferences= -> =APIs= to add your API keys, sign in with your **ChatGPT Plus / Pro** subscription, connect local **Ollama**, or add **OpenAI-Compatible Custom Endpoints** (with presets for **OpenCode Go**, **OpenCode Zen**, **LiteLLM**, and **vLLM / llama.cpp**).
+Open =Preferences= -> =APIs & Subscriptions= and click **Add Provider** to connect pay-as-you-go API keys or flat-rate subscriptions (**ChatGPT Plus / Pro**, **GitHub Copilot**, **OpenCode Go**, and **Z.ai Coding Plan**), configure local **Ollama**, or add **OpenAI-Compatible Custom Endpoints** (with presets for **LiteLLM**, **vLLM**, and **llama.cpp**).
 
 Then open =Models Selection= (or click the model link in the =Claw Sidebar= or drawer) to choose your models:
 
