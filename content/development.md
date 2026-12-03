@@ -23,7 +23,7 @@ We welcome contributions! For the best results, check the root `AGENTS.md` and c
 
 ## Requirements, Building & Testing
 
-Boxxy is built with =Rust 2024 (v1.98+)= and requires =GTK 4.24+= and =Libadwaita 1.10+=. For standard development and local testing, use =Cargo= directly:
+Boxxy is built with =Rust 2024 (v1.98+)= and requires =GTK 4.22+=, =Libadwaita 1.9+=, =GtkSourceView 5=, and =GStreamer= (with base, good, and libav plugins). For standard development and local testing, use =Cargo= directly:
 
 ```bash
 cargo build -p boxxy-agent -p boxxy-app
@@ -99,16 +99,4 @@ BOXXY_DEBUG_CONTEXT=1 cargo dev-agent
 
 ---
 
-## Packaging for Linux Distributions
-
-If you are packaging Boxxy for a system package manager (Nix, Arch AUR, Debian, Fedora, etc.), you **must** disable the built-in self-updater. When distributed through a package manager, updates are the package manager's responsibility — the in-app updater should never run.
-
-Build with the `disable-self-update` Cargo feature:
-
-```bash
-cargo build --release --features disable-self-update
-```
-
-This compiles `boxxy-app` → `boxxy-window` with the feature propagated through the crate hierarchy. The resulting binary will never attempt to update itself, regardless of the environment it runs in.
-
-The self-update UI and version-check network requests are fully compiled out, so there are no runtime flags or config files to manage — the package build alone is sufficient.
+Looking to package Boxxy for a Linux distribution? See [Package Maintainers](/packaging).
