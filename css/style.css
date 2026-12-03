@@ -1661,6 +1661,12 @@ pre:hover .pre-copy-btn,
     grid-column: 1 / -1;
 }
 
+.bx-dash-panel.is-tall {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+}
+
 .bx-dash-head {
     display: flex;
     align-items: flex-start;
@@ -1703,7 +1709,7 @@ pre:hover .pre-copy-btn,
 }
 
 .live-scroll-models {
-    max-height: 340px;
+    max-height: 750px;
     overflow-y: auto;
     padding-right: 4px;
     display: flex;
@@ -1906,6 +1912,10 @@ pre:hover .pre-copy-btn,
     .live-scroll-models,
     .live-scroll-list.is-two-col {
         grid-template-columns: 1fr;
+    }
+
+    .bx-dash-panel.is-tall {
+        grid-row: auto;
     }
 
     .bx-list-row {

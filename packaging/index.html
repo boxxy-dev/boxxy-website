@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Package Maintainers — Boxxy Terminal</title>
+    <meta name="description" content="A powerful CLI tool to simplify your development workflow">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/dev.boxxy.BoxxyTerminal.png">
+    <link rel="stylesheet" href="/css/style.css">
+    
+</head>
+<body>
+    
+    
+    
+    
+    
+    
+    
+
+    <!-- Boxxy HeaderBar (`.content-header` + `AdwTabBar` geometry) -->
+    <header class="bx-headerbar">
+        <div class="bx-headerbar-inner">
+            <div class="bx-header-left">
+                <a class="bx-brand-btn" href="/">
+                    <span class="bx-brand-prompt" aria-hidden="true">&gt;_</span>
+                    <span>Boxxy Terminal</span>
+                </a>
+            </div>
+
+            <nav class="bx-tabbar" id="site-menu" aria-label="Main navigation">
+                <a href="/" class="bx-nav-tab ">Home</a>
+                <a href="/getting-started" class="bx-nav-tab is-selected">Docs</a>
+                <a href="/theme-api" class="bx-nav-tab ">Theme API</a>
+                <a href="/news" class="bx-nav-tab ">News</a>
+            </nav>
+
+            <div class="bx-header-right">
+                <a class="bx-status-pill " href="/live" title="Live Community Telemetry">
+                    <span class="bx-live-dot" aria-hidden="true"></span>
+                    <span>Live</span>
+                </a>
+                <a class="bx-tactile-btn bx-star-btn" href="https://github.com/boxxy-dev/boxxy" target="_blank" rel="noopener">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <span>Star</span>
+                    <span class="bx-star-count" id="github-stars">···</span>
+                </a>
+                <button type="button" class="bx-tactile-btn bx-mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </header>
+
+    
+
+
+    
+
+
+<div class="bx-docs-shell">
+    
+<div class="bx-docs-mobile-bar">
+    <button type="button" class="bx-tactile-btn bx-docs-mobile-toggle" id="docs-mobile-toggle" aria-expanded="false">
+        <span><strong class="bx-green-text">&gt;_</strong> Documentation Menu</span>
+        <span>▾</span>
+    </button>
+</div>
+
+<aside class="bx-docs-sidebar" id="docs-side" aria-label="Documentation navigation">
+    <div class="bx-sidebar-section">
+        <p class="bx-sidebar-heading">Getting Started</p>
+        <nav class="bx-nav-list">
+            <a href="/getting-started" class="bx-nav-row ">Getting Started</a>
+            <a href="/how-it-works" class="bx-nav-row ">How It Works</a>
+            <a href="/development" class="bx-nav-row ">Development</a>
+            <a href="/packaging" class="bx-nav-row is-selected">Package Maintainers</a>
+            <a href="/theme-api" class="bx-nav-row ">Boxxy Theme API</a>
+            <a href="/desktop-integrations" class="bx-nav-row ">Desktop Integrations</a>
+            <a href="/providers" class="bx-nav-row ">Providers</a>
+            <a href="/telemetry" class="bx-nav-row ">Telemetry</a>
+        </nav>
+    </div>
+
+    <div class="bx-sidebar-section">
+        <p class="bx-sidebar-heading">What Boxxy Can Do</p>
+        <nav class="bx-nav-list">
+            <a href="/terminal" class="bx-nav-row ">Terminal</a>
+            <a href="/keybindings" class="bx-nav-row ">Keybindings</a>
+            <a href="/vi-mode" class="bx-nav-row ">Vi Mode</a>
+            <a href="/shaders" class="bx-nav-row ">Shaders</a>
+            <a href="/reminders" class="bx-nav-row ">Reminders</a>
+            <a href="/bookmarks" class="bx-nav-row ">Bookmarks</a>
+            <a href="/run-in-background" class="bx-nav-row ">Run in Background</a>
+            <a href="/mcp" class="bx-nav-row ">MCP</a>
+            <a href="/skills" class="bx-nav-row ">Skills</a>
+            <a href="/characters" class="bx-nav-row ">Characters</a>
+        </nav>
+    </div>
+
+    <div class="bx-sidebar-section">
+        <p class="bx-sidebar-heading">Community</p>
+        <nav class="bx-nav-list">
+            <a href="/releases" class="bx-nav-row ">Releases</a>
+            <a href="/live" class="bx-nav-row ">
+                <span>Dashboard</span>
+                <span class="bx-mini-badge is-highlight">LIVE</span>
+            </a>
+        </nav>
+    </div>
+</aside>
+
+
+    <article class="bx-docs-article content-area">
+        <div class="bx-crumb">
+            <span>Docs</span>
+            <span class="bx-crumb-sep">/</span>
+            <span>Getting Started</span>
+            
+                <span class="bx-crumb-sep">/</span>
+                <span class="bx-crumb-current">Package Maintainers</span>
+            
+        </div>
+
+        
+            <h1 id="package-maintainers"><a class="zola-anchor" href="#package-maintainers" aria-label="Anchor link for: package-maintainers">🔗</a>Package Maintainers</h1>
+<p>This guide covers building and packaging Boxxy Terminal for Linux distributions (Nix, Arch AUR, Fedora/RPM, Debian/APT, Gentoo, etc.). You can also reference our official Nix package definition in <code>flake.nix</code> and <code>nix/package.nix</code>.</p>
+<hr />
+<h2 id="continuous-release-model"><a class="zola-anchor" href="#continuous-release-model" aria-label="Anchor link for: continuous-release-model">🔗</a>Continuous Release Model</h2>
+<p>Boxxy follows a =continuous development and release model=. Fixes, UI improvements, and AI provider updates land frequently on <code>main</code>.</p>
+<p>Because upstream moves quickly, <strong>distro packages should stay up to date</strong> with recent releases so users don't run into stale provider integrations or miss important fixes.</p>
+<hr />
+<h2 id="build-requirements"><a class="zola-anchor" href="#build-requirements" aria-label="Anchor link for: build-requirements">🔗</a>Build Requirements</h2>
+<ul>
+<li><strong>Toolchain:</strong> =Rust 2024 (v1.98+)= and <code>pkg-config</code></li>
+<li><strong>GTK Stack:</strong> =GLib 2.76+=, =GTK 4.22+=, =Libadwaita 1.9+=, and =GtkSourceView 5=</li>
+<li><strong>Media:</strong> =GStreamer= (<code>gstreamer</code>, <code>gst-plugins-base</code>, <code>gst-plugins-good</code>, <code>gst-libav</code>)</li>
+</ul>
+<hr />
+<h2 id="building-disabling-self-updates"><a class="zola-anchor" href="#building-disabling-self-updates" aria-label="Anchor link for: building-disabling-self-updates">🔗</a>Building &amp; Disabling Self-Updates</h2>
+<p>When Boxxy is distributed through a package manager, updates are the package manager's responsibility — the built-in self-updater <strong>must</strong> be disabled at compile time with the <code>disable-self-update</code> feature:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span>GIT_HASH</span><span style="color: #94E2D5;">=&lt;</span><span style="color: #A6E3A1;">short-commit-hash</span><span style="color: #94E2D5;">&gt;</span><span style="color: #89B4FA;font-style: italic;"> \</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">  cargo build --release -p boxxy-app -p boxxy-agent --features disable-self-update</span></span></code></pre>
+<ul>
+<li><strong><code>disable-self-update</code>:</strong> Compiles out the in-app updater UI and GitHub version-check requests across both binaries, and automatically classifies the installation as <code>distro</code> (no runtime flags needed).</li>
+<li><strong><code>GIT_HASH</code>:</strong> When building from a source tarball without a <code>.git</code> directory, pass the short commit hash via <code>GIT_HASH</code> so <strong>Preferences → About</strong>, <code>boxxy-terminal +version</code>, the daemon version handshake, and the <strong>What's New</strong> dialog report the exact build commit.</li>
+</ul>
+<hr />
+<h2 id="installing-binaries-desktop-files"><a class="zola-anchor" href="#installing-binaries-desktop-files" aria-label="Anchor link for: installing-binaries-desktop-files">🔗</a>Installing Binaries &amp; Desktop Files</h2>
+<p>Build and install <strong>both</strong> <code>boxxy-terminal</code> and <code>boxxy-agent</code> into the <strong>same directory</strong> (for example, <code>/usr/bin/boxxy-terminal</code> and <code>/usr/bin/boxxy-agent</code>). On native installs, <code>boxxy-terminal</code> locates <code>boxxy-agent</code> beside its own executable.</p>
+<p>Install the desktop metadata and icon:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">install</span><span style="color: #A6E3A1;"> -Dm755 target/release/boxxy-terminal &quot;</span><span>$PREFIX</span><span style="color: #A6E3A1;">/bin/boxxy-terminal&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">install</span><span style="color: #A6E3A1;"> -Dm755 target/release/boxxy-agent &quot;</span><span>$PREFIX</span><span style="color: #A6E3A1;">/bin/boxxy-agent&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">install</span><span style="color: #A6E3A1;"> -Dm644 flatpak/dev.boxxy.BoxxyTerminal.desktop</span><span style="color: #F5C2E7;"> \</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">  &quot;</span><span>$PREFIX</span><span style="color: #A6E3A1;">/share/applications/dev.boxxy.BoxxyTerminal.desktop&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">install</span><span style="color: #A6E3A1;"> -Dm644 flatpak/dev.boxxy.BoxxyTerminal.metainfo.xml</span><span style="color: #F5C2E7;"> \</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">  &quot;</span><span>$PREFIX</span><span style="color: #A6E3A1;">/share/metainfo/dev.boxxy.BoxxyTerminal.metainfo.xml&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">install</span><span style="color: #A6E3A1;"> -Dm644 resources/icons/dev.boxxy.BoxxyTerminal.png</span><span style="color: #F5C2E7;"> \</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">  &quot;</span><span>$PREFIX</span><span style="color: #A6E3A1;">/share/icons/hicolor/256x256/apps/dev.boxxy.BoxxyTerminal.png&quot;</span></span></code></pre><h3 id="shell-completions-optional"><a class="zola-anchor" href="#shell-completions-optional" aria-label="Anchor link for: shell-completions-optional">🔗</a>Shell Completions (Optional)</h3>
+<p>You can generate completion scripts for <code>bash</code>, <code>zsh</code>, <code>fish</code>, and <code>nushell</code> directly from the compiled binary:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">boxxy-terminal</span><span style="color: #A6E3A1;"> +completions bash</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">boxxy-terminal</span><span style="color: #A6E3A1;"> +completions zsh</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">boxxy-terminal</span><span style="color: #A6E3A1;"> +completions fish</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">boxxy-terminal</span><span style="color: #A6E3A1;"> +completions nushell</span></span></code></pre>
+<hr />
+<h2 id="telemetry"><a class="zola-anchor" href="#telemetry" aria-label="Anchor link for: telemetry">🔗</a>Telemetry</h2>
+<p>Boxxy includes a privacy-first, open-source <a href="/telemetry">Telemetry</a> system (<code>enable_telemetry: true</code> by default). It collects zero PII and feeds the public <a href="/live">Live Dashboard</a>, including <code>distro</code> installation metrics. Users can disable it at any time in <strong>Preferences → About</strong>, which immediately stops exporting and purges any unsent local events.</p>
+<p><strong>We recommend keeping telemetry enabled by default</strong> so distro users are represented and issues surface faster. If your distribution's policy requires telemetry to be off by default, change <code>enable_telemetry: false</code> in <code>Settings::default()</code> inside <code>crates/preferences/src/config.rs</code> — this preserves the toggle in Preferences so users can still opt in if they choose.</p>
+<hr />
+<h2 id="boxxy-news"><a class="zola-anchor" href="#boxxy-news" aria-label="Anchor link for: boxxy-news">🔗</a>Boxxy News</h2>
+<p>Boxxy includes <strong>Boxxy News</strong>, a lightweight in-app announcement feed for release highlights and important notices.</p>
+<ul>
+<li><strong>Zero tracking:</strong> Fetches public read-only Markdown posts without sending <code>install_id</code>, <code>session_id</code>, or read/dismiss receipts. All read state stays local in SQLite.</li>
+<li><strong>Quiet first run:</strong> Existing posts sync silently on first launch with zero toast notifications.</li>
+<li><strong>User-configurable:</strong> Users can toggle background checks anytime in <strong>Preferences → About</strong>.</li>
+</ul>
+<p>Because Boxxy News has no tracking and helps keep users informed under our continuous release model, <strong>please leave it enabled by default</strong>. If your distribution enforces strict offline-by-default rules, the default lives in <code>default_enable_broadcasts()</code> in <code>crates/preferences/src/config.rs</code>.</p>
+
+        
+
+        
+
+
+
+<div class="bx-article-footer">
+    <div class="bx-pager">
+        
+            
+        
+            
+        
+            
+        
+            
+                
+                
+                <div class="bx-pager-col">
+                    
+                        <a href="&#x2F;development&#x2F;" class="bx-pager-btn">
+                            <span class="bx-pager-dir">← Previous</span>
+                            <span class="bx-pager-title">Development</span>
+                        </a>
+                    
+                </div>
+                <div class="bx-pager-col is-right">
+                    
+                        <a href="&#x2F;theme-api&#x2F;" class="bx-pager-btn is-next">
+                            <span class="bx-pager-dir">Next →</span>
+                            <span class="bx-pager-title">Boxxy Theme API</span>
+                        </a>
+                    
+                </div>
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+    </div>
+
+    
+    <div class="bx-edit-row">
+        <a href="https://github.com/boxxy-dev/boxxy-website/edit/main/content/packaging.md" target="_blank" rel="noopener" class="bx-flat-link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            <span>Improve this page on GitHub</span>
+        </a>
+    </div>
+    
+</div>
+
+    </article>
+
+    
+    
+        
+    
+
+    
+    <nav class="bx-docs-toc" aria-label="On this page">
+        <p class="bx-toc-heading">On this page</p>
+        <ul class="bx-toc-list">
+            
+                <li>
+                    <a href="#continuous-release-model" data-toc-link="continuous-release-model" class="is-active">Continuous Release Model</a>
+                    
+                </li>
+            
+                <li>
+                    <a href="#build-requirements" data-toc-link="build-requirements" class="">Build Requirements</a>
+                    
+                </li>
+            
+                <li>
+                    <a href="#building-disabling-self-updates" data-toc-link="building-disabling-self-updates" class="">Building &amp; Disabling Self-Updates</a>
+                    
+                </li>
+            
+                <li>
+                    <a href="#installing-binaries-desktop-files" data-toc-link="installing-binaries-desktop-files" class="">Installing Binaries &amp; Desktop Files</a>
+                    
+                        <ul class="bx-toc-sublist">
+                            
+                                <li>
+                                    <a href="#shell-completions-optional" data-toc-link="shell-completions-optional">Shell Completions (Optional)</a>
+                                </li>
+                            
+                        </ul>
+                    
+                </li>
+            
+                <li>
+                    <a href="#telemetry" data-toc-link="telemetry" class="">Telemetry</a>
+                    
+                </li>
+            
+                <li>
+                    <a href="#boxxy-news" data-toc-link="boxxy-news" class="">Boxxy News</a>
+                    
+                </li>
+            
+        </ul>
+    </nav>
+    
+
+
+</div>
+
+
+    <footer class="bx-footer">
+        <div class="bx-footer-inner">
+            <div class="bx-footer-left">
+                <span class="bx-footer-prompt">&gt;_</span>
+                <span>Boxxy Terminal · Built with Rust &amp; GTK4 for Linux</span>
+            </div>
+            <div class="bx-footer-links">
+                <a href="/getting-started">Docs</a>
+                <a href="/theme-api">Theme API</a>
+                <a href="/news">News</a>
+                <a href="/releases">Releases</a>
+                <a href="/live">Telemetry</a>
+                <a href="https://github.com/boxxy-dev/boxxy" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

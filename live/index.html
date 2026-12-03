@@ -147,7 +147,7 @@
                     <div id="providers-container" class="live-scroll-list"></div>
                 </section>
 
-                <section class="bx-card bx-dash-panel">
+                <section class="bx-card bx-dash-panel is-tall">
                     <div class="bx-dash-head">
                         <div>
                             <h3>Models Usage</h3>
@@ -267,8 +267,8 @@
                 supabase.from('public_stats_all_time').select('*').maybeSingle(),
                 supabase.from('pkg_type_usage_stats_7d').select('*').order('user_count', { ascending: false }),
                 supabase.from('pkg_type_usage_stats_all_time').select('*').order('user_count', { ascending: false }),
-                supabase.from('claw_model_stats_7d').select('*').order('unique_users', { ascending: false }).order('total_invocations', { ascending: false }),
-                supabase.from('claw_model_stats').select('*').order('unique_users', { ascending: false }).order('total_invocations', { ascending: false }).limit(20),
+                supabase.from('claw_model_stats_7d').select('*').order('total_invocations', { ascending: false }).order('unique_users', { ascending: false }),
+                supabase.from('claw_model_stats').select('*').order('total_invocations', { ascending: false }).order('unique_users', { ascending: false }).limit(20),
                 supabase.from('desktop_usage_stats_7d').select('*').order('unique_users', { ascending: false }),
                 supabase.from('desktop_usage_stats').select('*').order('unique_users', { ascending: false }).limit(10),
                 supabase.from('public_stats_7d').select('*').maybeSingle(),
@@ -479,8 +479,15 @@
             }
 
             // Models
+            const sortModelsByQueries = (list) => [...list].sort((a, b) => {
+                const qDiff = (Number(b.total_invocations) || 0) - (Number(a.total_invocations) || 0);
+                if (qDiff !== 0) return qDiff;
+                return (Number(b.unique_users) || 0) - (Number(a.unique_users) || 0);
+            });
             const modelsContainer = document.getElementById('models-container');
-            const filteredModels = models.filter(m => !isPrivateProvider(m.provider_name) && String(m.model_name || '').toLowerCase() !== 'redacted');
+            const filteredModels = sortModelsByQueries(
+                models.filter(m => !isPrivateProvider(m.provider_name) && String(m.model_name || '').toLowerCase() !== 'redacted')
+            );
             if (filteredModels.length === 0) {
                 modelsContainer.innerHTML = '<p class="bx-dash-empty">No public model usage data available yet.</p>';
             } else {
@@ -538,8 +545,10 @@
                     items = providersAllTimeData.map(r => ({ name: formatProviderName(r.provider_name), metric: `${(Number(r.unique_users) || 0).toLocaleString()} devs · ${(Number(r.total_invocations) || 0).toLocaleString()} queries` }));
                 } else if (type === 'models') {
                     title = 'Top 20 Models — All Time';
-                    items = modelsAllTimeData
-                        .filter(m => !isPrivateProvider(m.provider_name) && String(m.model_name || '').toLowerCase() !== 'redacted')
+                    items = sortModelsByQueries(
+                        modelsAllTimeData
+                            .filter(m => !isPrivateProvider(m.provider_name) && String(m.model_name || '').toLowerCase() !== 'redacted')
+                    )
                         .slice(0, 20)
                         .map(r => ({ name: `${r.model_name} (${formatProviderName(r.provider_name)})`, metric: `${(Number(r.unique_users) || 0).toLocaleString()} devs · ${(Number(r.total_invocations) || 0).toLocaleString()} queries` }));
                 } else if (type === 'tools') {
