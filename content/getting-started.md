@@ -114,7 +114,7 @@ boxxy-terminal --debug-context
 
 Boxxy offers native desktop panel companions for both **GNOME Shell** and the **COSMIC Desktop**!
 
-They connect directly to `boxxy-agent` over D-Bus so you can monitor active characters, see live reminder countdowns, cancel timers, and restore detached background shells right from your top panel — even when all Boxxy windows are closed:
+They connect directly to `boxxy-agent` over D-Bus so you can chat with AI characters from anywhere (via **Character Spotlight** on `Super+/` or Top-Bar Quick Chat with 1-click handoff into Boxxy Terminal), monitor active characters, see live reminder countdowns, cancel timers, and restore detached background shells right from your top panel — even when all Boxxy windows are closed:
 
 - **GNOME Shell Extension:** [gnome-shell-boxxy-companion](https://github.com/boxxy-dev/gnome-shell-boxxy-companion)
 - **COSMIC Desktop Applet:** [cosmic-boxxy-companion](https://github.com/boxxy-dev/cosmic-boxxy-companion)

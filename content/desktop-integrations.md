@@ -5,7 +5,7 @@ template = "docs.html"
 
 # Desktop Integrations & Companion API
 
-Boxxy Terminal exposes a reactive, zero-polling IPC interface over your user's **Session D-Bus**. Whether you are building a top-bar panel extension, a status bar module, or a quick-launcher plugin for =GNOME Shell=, =KDE Plasma=, =COSMIC=, =Waybar=, =Hyprland=, =Rofi=, or =Walker=, you can monitor `boxxy-agent`, restore detached background shells, inspect pending AI reminders, and focus or spawn characters in real time.
+Boxxy Terminal exposes a reactive, zero-polling IPC interface over your user's **Session D-Bus**. Whether you are building a top-bar panel extension, a status bar module, or a quick-launcher plugin for =GNOME Shell=, =KDE Plasma=, =COSMIC=, =Waybar=, =Hyprland=, =Rofi=, or =Walker=, you can monitor `boxxy-agent`, chat directly with AI characters from a desktop overlay with 1-click handoff into Boxxy Terminal, restore detached background shells, inspect pending AI reminders, and focus or spawn characters in real time.
 
 For a complete production reference implementation, check out the official [GNOME Shell Boxxy Companion Extension](https://github.com/boxxy-dev/gnome-shell-boxxy-companion).
 
@@ -56,9 +56,14 @@ Companion applets should observe `dev.boxxy.BoxxyAgent` name ownership (`NameOwn
   "is_ghost": false,
   "active_claw_panes": 2,
   "detached_shells": 1,
-  "pending_tasks": 1
+  "pending_tasks": 1,
+  "thinking_holders": {
+    "6f8a0c1e-3a4b-4d2a-9c1b-8e7f6a5b4c3d": "Searching web…"
+  }
 }
 ```
+
+- `thinking_holders`: Maps active `holder_id`s (terminal panes or companion sessions) currently executing a turn to their live human-readable status (e.g., `"Thinking…"`, `"Replying…"`, `"Awaiting approval in Boxxy…"`).
 
 ---
 
@@ -91,7 +96,10 @@ Companion applets should observe `dev.boxxy.BoxxyAgent` name ownership (`NameOwn
           "pane_id": "6f8a0c1e-3a4b-4d2a-9c1b-8e7f6a5b4c3d"
         }
       },
-      "has_avatar": true
+      "has_avatar": true,
+      "has_portrait": true,
+      "avatar_rel_path": "AVATAR.png",
+      "portrait_rel_path": "portrait.webp"
     },
     {
       "config": {
@@ -103,7 +111,10 @@ Companion applets should observe `dev.boxxy.BoxxyAgent` name ownership (`NameOwn
         "personality": "Direct and methodical"
       },
       "status": "Available",
-      "has_avatar": true
+      "has_avatar": true,
+      "has_portrait": true,
+      "avatar_rel_path": "AVATAR.png",
+      "portrait_rel_path": "portrait.webp"
     }
   ],
   "claims": [
@@ -120,8 +131,8 @@ Companion applets should observe `dev.boxxy.BoxxyAgent` name ownership (`NameOwn
 }
 ```
 
-- **Avatar Resolution:** When `has_avatar` is `true`, the character's avatar image is located at `<config_dir>/boxxyclaw/characters/<config.name>/AVATAR.png`.
-- **Cold-Window Launch Flow:** When calling `RequestFocusPane`, `RequestSpawnCharacter`, or `RequestRestoreDetached` while no Boxxy UI window is open (`is_ghost == true`), `boxxy-agent` queues the action in memory. Immediately launch `boxxy-terminal --present` afterward—the newly opened window automatically drains the pending queue on startup.
+- **Avatar & Portrait Resolution:** When `has_avatar` or `has_portrait` is `true`, resolve `<config_dir>/boxxyclaw/characters/<config.name>/<avatar_rel_path>` (default `AVATAR.png`) and `<portrait_rel_path>` (default `portrait.webp`), validating that relative paths do not escape the character folder.
+- **Cold-Window Launch Flow:** When calling `RequestFocusPane`, `RequestSpawnCharacter`, `RequestContinueSession`, or `RequestRestoreDetached` while no Boxxy UI window is open (`is_ghost == true`), `boxxy-agent` queues the action in memory. Immediately launch `boxxy-terminal --present` afterward—the newly opened window automatically drains the pending queue on startup.
 
 ---
 
@@ -194,6 +205,56 @@ Characters in =BoxxyClaw= can schedule timers, interval laps, background command
 
 - `task_type`: `"Notification"` (reminder), `"Command"`, or `"Query"`.
 - If `is_detached` is `true` and `pid` is non-null, call `RequestRestoreDetached(pid)` to bring the backgrounded agent session back into a live tab; otherwise call `RequestFocusPane(pane_id)`.
+
+---
+
+## 5. Companion Chat & Live Terminal Handoff API
+
+Desktop companions can chat directly with any AI character inside a native shell overlay (such as Character Spotlight or Top-Bar Quick Chat), stay synchronized live with an open Boxxy Terminal pane, and hand off any conversation—even mid-turn—into Boxxy Terminal with one click.
+
+| Method / Signal | Signature | Type | Description |
+| :--- | :--- | :--- | :--- |
+| `OpenCompanionSession` | `(s, b) -> (s)` | Method | Accepts `(character_id, force_new)` and returns JSON `Result<CompanionSessionSnapshot, String>`. If the character is active in a Boxxy Terminal pane (`HolderKind::Pane`), attaches live (`surface_owner: "pane"`). Otherwise attaches to an active/parked companion session or opens/resumes one from SQLite (`force_new: true` starts a brand-new session without disturbing an in-flight turn). |
+| `ParkCompanionHolder` | `(s) -> ()` | Method | Accepts `holder_id`. Call when hiding an overlay or locking the screen: detaches `owner_bus_name` on active `HolderKind::Companion` sessions so they stay alive across reopens without blocking background Dreaming, tears down unused 0-turn claims, and no-ops on `HolderKind::Pane`. |
+| `CloseCompanionSession` | `(s) -> (b)` | Method | Accepts a `holder_id` or character identifier (UUID, slug, or display name). Explicitly closes an active or parked `HolderKind::Companion` session, flushing history to SQLite and releasing the claim without affecting open `HolderKind::Pane` terminal tabs. |
+| `PostClawMessage` | `(s, s) -> ()` | Method | Accepts `(session_id, message_json)`. Send `{"ClawQuery":{"query":"…","snapshot":"","cwd":"…","image_attachments":[],"from_companion":true}}` to submit a companion prompt (enabling concise overlay prompting and hang-free tool filtering for that turn only) or `"Abort"` to cancel an in-flight turn. |
+| `RequestContinueSession` | `(s, s, s, s) -> ()` | Method | Accepts `(holder_id, session_id, character_id, cwd)`. Detaches the companion claim and signals an open Boxxy window (`ContinueSessionRequested`)—or queues for `boxxy-terminal --present`—so the terminal adopts the exact live session seamlessly. |
+| `ClawEvent` | `(s, s)` | Signal | Emits `(session_id, event_json)` for live session updates (`UserMessage`, `AgentThinking`, `TurnTraceProgress`, `AssistantTextDelta`, `DiagnosisComplete`, `InjectCommand`, proposals, `SystemMessage`). Subscribe with D-Bus `arg0 = session_id` so `dbus-broker` filters events before waking your UI. |
+| `ContinueSessionRequested` | `(s, s, s, s)` | Signal | Emitted to attached Boxxy UI windows (`(holder_id, session_id, character_id, cwd)`) when `RequestContinueSession` is called. |
+
+### `OpenCompanionSession` JSON Schema (`CompanionSessionSnapshot`)
+
+```json
+{
+  "Ok": {
+    "holder_id": "companion:2b9f0e1c-7d3a-4b8c-9e1f-0a2b3c4d5e6f",
+    "session_id": "9a8b7c6d-5e4f-3a2b-1c0d-e9f8a7b6c5d4",
+    "character_id": "550e8400-e29b-41d4-a716-446655440000",
+    "surface_owner": "companion",
+    "pane_id": null,
+    "is_thinking": false,
+    "active_status": null,
+    "total_items": 2,
+    "items": [
+      {
+        "role": "user",
+        "content": "Summarize my open reminders"
+      },
+      {
+        "role": "assistant",
+        "agent_name": "Niko",
+        "character_id": "550e8400-e29b-41d4-a716-446655440000",
+        "content": "You have 1 reminder due in 3 minutes.",
+        "artifacts": [
+          { "kind": "trace", "label": "1 tool" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+- `items` is bounded to the most recent 12 turns (`total_items` reports the full transcript count) with compact `artifacts` chips (`diff`, `command`, `image`, `trace`) so compositor overlays stay lightweight.
 
 ---
 
