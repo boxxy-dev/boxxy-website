@@ -85,6 +85,17 @@
             <div>
                 <div class="bx-modal-section-label">Install in Boxxy Terminal</div>
                 <div class="bx-modal-install-box">
+                    <div class="bx-modal-inapp-callout">
+                        <span class="bx-tag-chip is-accent">1-CLICK IN APP</span>
+                        <span>Open <strong>Boxxy Store</strong> inside Boxxy Terminal (<code>Ctrl+Shift+P</code> → <strong>Boxxy Store</strong> or type <code>/store</code>) to install and update automatically.</span>
+                    </div>
+                    <div class="bx-modal-cli-head">
+                        <span class="bx-modal-cli-label">Or install via terminal:</span>
+                        <div class="bx-modal-target-toggle" role="group" aria-label="Installation target">
+                            <button type="button" class="bx-store-pill is-active" data-install-target="native">Native</button>
+                            <button type="button" class="bx-store-pill" data-install-target="flatpak">Flatpak</button>
+                        </div>
+                    </div>
                     <div class="bx-terminal-well bx-modal-terminal">
                         <span class="bx-term-prompt" aria-hidden="true">$</span>
                         <pre><code id="modal-install-cmd"></code></pre>
@@ -117,7 +128,10 @@
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
     const STORE_BASE = "{{ config.extra.store_base_url | safe }}".replace(/\/+$/, "");
-    const CANONICAL_STORE_ORIGIN = "https://store.boxxy.dev";
+    const KNOWN_STORE_ORIGINS = [
+        "https://store.boxxy.dev",
+        "https://boxxy-dev.github.io/boxxy-store",
+    ];
 
     const loadingEl = document.getElementById("store-loading");
     const errorEl = document.getElementById("store-error");
@@ -176,8 +190,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     const resolveStoreUrl = (url) => {
         const raw = String(url ?? "").trim();
         if (!raw) return "";
-        if (STORE_BASE !== CANONICAL_STORE_ORIGIN && raw.startsWith(CANONICAL_STORE_ORIGIN + "/")) {
-            return STORE_BASE + raw.slice(CANONICAL_STORE_ORIGIN.length);
+        for (const origin of KNOWN_STORE_ORIGINS) {
+            if (STORE_BASE !== origin && raw.startsWith(origin + "/")) {
+                return STORE_BASE + raw.slice(origin.length);
+            }
         }
         return raw;
     };
@@ -194,6 +210,33 @@ document.addEventListener("DOMContentLoaded", async () => {
     let activeUniverse = "all";
     let searchQuery = "";
     let groupByUniverse = false;
+    let installTarget = "native";
+    let currentModalItem = null;
+
+    const targetButtons = Array.from(modalEl.querySelectorAll("[data-install-target]"));
+
+    const buildInstallCommand = (item, target) => {
+        const tarUrl = resolveStoreUrl(item?.download?.tar_gz_url);
+        const tarSha = String(item?.download?.tar_gz_sha256 ?? "").trim();
+        const charsDir = target === "flatpak"
+            ? "~/.var/app/dev.boxxy.BoxxyTerminal/config/boxxy-terminal/boxxyclaw/characters"
+            : "~/.config/boxxy-terminal/boxxyclaw/characters";
+        if (/^[0-9a-f]{64}$/i.test(tarSha)) {
+            return `mkdir -p ${charsDir} && tmp=$(mktemp) && trap 'rm -f "$tmp"' EXIT && curl -fsSL "${tarUrl}" -o "$tmp" && echo "${tarSha}  $tmp" | sha256sum -c - >/dev/null && tar -xzf "$tmp" -C ${charsDir}`;
+        }
+        return `mkdir -p ${charsDir} && curl -fsSL "${tarUrl}" | tar -xz -C ${charsDir}`;
+    };
+
+    targetButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            installTarget = btn.dataset.installTarget === "flatpak" ? "flatpak" : "native";
+            targetButtons.forEach((b) => b.classList.toggle("is-active", b.dataset.installTarget === installTarget));
+            if (currentModalItem) {
+                modalInstallCmd.textContent = buildInstallCommand(currentModalItem, installTarget);
+                resetCopyButton();
+            }
+        });
+    });
 
     const params = new URLSearchParams(window.location.search);
     if (params.get("universe")) {
@@ -209,15 +252,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (activeUniverse !== "all") next.set("universe", activeUniverse);
         if (searchQuery.trim()) next.set("q", searchQuery.trim());
         const qs = next.toString();
-        const target = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        const hash = currentModalItem ? `#${encodeURIComponent(currentModalItem.slug)}` : "";
+        const target = (qs ? `${window.location.pathname}?${qs}` : window.location.pathname) + hash;
         window.history.replaceState(null, "", target);
     };
 
-    const openModal = (item) => {
+    const openModal = (item, updateHash = true) => {
+        currentModalItem = item;
         const accent = sanitizeColor(item.accent_color);
         const portraitUrl = resolveStoreUrl(item.assets?.portrait_url);
         const avatarUrl = resolveStoreUrl(item.assets?.avatar_url);
-        const tarUrl = resolveStoreUrl(item.download?.tar_gz_url);
         const zipUrl = resolveStoreUrl(item.download?.zip_url);
 
         modalEl.style.setProperty("--char-accent", accent);
@@ -242,17 +286,17 @@ document.addEventListener("DOMContentLoaded", async () => {
             .map((t) => `<span class="bx-char-tag">#${escapeHtml(t)}</span>`)
             .join("");
 
-        const installCmd = `mkdir -p ~/.config/boxxy-terminal/boxxyclaw/characters && curl -sSL "${tarUrl}" | tar -xz -C ~/.config/boxxy-terminal/boxxyclaw/characters`;
-        modalInstallCmd.textContent = installCmd;
+        modalInstallCmd.textContent = buildInstallCommand(item, installTarget);
         resetCopyButton();
 
         const zipSize = formatBytes(item.download?.zip_size);
         modalDlZip.href = zipUrl;
-        modalDlZip.textContent = zipSize ? `Download (${zipSize})` : "Download";
+        modalDlZip.textContent = zipSize ? `Download .zip (${zipSize})` : "Download .zip";
         modalSourceLink.href = item.source_url || "{{ config.extra.store_repo_url | safe }}";
 
-        const sha = item.download?.zip_sha256;
-        modalSha.textContent = sha ? `SHA-256 (.zip): ${sha}` : "";
+        const sha = item.download?.tar_gz_sha256 || item.download?.zip_sha256;
+        const shaKind = item.download?.tar_gz_sha256 ? ".tar.gz" : ".zip";
+        modalSha.textContent = sha ? `SHA-256 (${shaKind}): ${sha}` : "";
 
         const greetings = Array.isArray(item.greetings) ? item.greetings : [];
         if (greetings.length) {
@@ -268,21 +312,36 @@ document.addEventListener("DOMContentLoaded", async () => {
         modalPersonality.textContent = item.personality || "";
         modalBackdrop.classList.add("is-open");
         document.body.style.overflow = "hidden";
+        if (updateHash) syncUrlParams();
         modalCloseBtn.focus();
     };
 
-    const closeModal = () => {
+    const closeModal = (updateHash = true) => {
+        currentModalItem = null;
         modalBackdrop.classList.remove("is-open");
         document.body.style.overflow = "";
+        if (updateHash) syncUrlParams();
     };
 
-    modalCloseBtn.addEventListener("click", closeModal);
+    const syncModalFromHash = () => {
+        const slug = decodeURIComponent(window.location.hash.replace(/^#/, "")).trim();
+        if (!slug) {
+            if (modalBackdrop.classList.contains("is-open")) closeModal(false);
+            return;
+        }
+        const match = allItems.find((i) => i.slug === slug);
+        if (match) openModal(match, false);
+    };
+
+    window.addEventListener("hashchange", syncModalFromHash);
+
+    modalCloseBtn.addEventListener("click", () => closeModal(true));
     modalBackdrop.addEventListener("click", (e) => {
-        if (e.target === modalBackdrop) closeModal();
+        if (e.target === modalBackdrop) closeModal(true);
     });
     document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && modalBackdrop.classList.contains("is-open")) {
-            closeModal();
+            closeModal(true);
         }
     });
 
@@ -478,6 +537,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         controlsEl.style.display = "flex";
         renderPills();
         renderGrid();
+        syncModalFromHash();
     } catch (err) {
         console.error("Failed to load Boxxy Store characters:", err);
         loadingEl.style.display = "none";

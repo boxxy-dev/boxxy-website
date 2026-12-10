@@ -72,6 +72,16 @@ Boxxy ships with three bundled characters:
 
 ---
 
+## Community Characters (Boxxy Store)
+
+Browse and install curated community characters directly inside Boxxy Terminal or on the web at [**Boxxy Store → Characters**](/store/characters/):
+
+- **1-Click In-App Store:** Open **Boxxy Store** via `Ctrl+Shift+P` → **Boxxy Store**, type `/store` in the Claw drawer, click **Boxxy Store** on the empty-pane character picker, or click **Browse Store…** in =Preferences= → =Characters=.
+- **Transparent Inspection & Live Updates:** Preview each character's `16:9` portrait, greetings, and complete `personality` prompt before installing. Installed characters automatically show an **Update** badge when upstream prompts, metadata, or artwork improve — while preserving any local color or avatar customizations (`custom.toml`, `custom_avatar.png`) across updates.
+- **Instant Hot-Reload:** Newly installed, updated, or removed characters appear across all panes within ~500 ms with no restart required.
+
+---
+
 ## Creating Custom Characters
 
 Want help building one? Enable the **Boxxy Character Creator** skill in =Preferences= → =Skills= and ask a character to create a new persona and crop artwork for you!
