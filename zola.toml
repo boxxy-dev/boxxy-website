@@ -17,3 +17,5 @@ theme = "catppuccin-mocha"
 
 [extra]
 # Put all your custom variables here
+store_base_url = "https://boxxy-dev.github.io/boxxy-store"
+store_repo_url = "https://github.com/boxxy-dev/boxxy-store"

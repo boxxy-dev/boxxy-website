@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Store — {{ config.title }}{% endblock title %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="/css/store.css">
+{% endblock extra_head %}
+
+{% block content %}
+<main class="bx-store-page">
+    <div class="bx-store-container">
+        <div class="bx-store-head">
+            <span class="bx-eyebrow">BOXXY COMMUNITY STORE</span>
+            <h1>Boxxy Store</h1>
+            <p>Browse community-crafted companions, themes, and extensions for Boxxy Terminal — validated, SHA-256 verified, and ready to drop into your config.</p>
+        </div>
+
+        <div class="bx-store-cat-grid">
+            <a class="bx-store-cat-card" href="/store/characters">
+                <div class="bx-store-cat-top">
+                    <span class="bx-store-cat-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </span>
+                    <span class="bx-tag-chip is-accent">ACTIVE</span>
+                </div>
+                <div>
+                    <h2 class="bx-store-cat-title">Characters</h2>
+                </div>
+                <p class="bx-store-cat-desc">
+                    BoxxyClaw v2 character packages with custom portraits, avatars, greetings, and personalities you can assign to any split pane.
+                </p>
+                <div class="bx-store-cat-foot">
+                    <span class="bx-store-cat-count" id="store-characters-count">Loading catalog...</span>
+                    <span class="bx-store-cat-action">Browse Characters →</span>
+                </div>
+            </a>
+
+            <div class="bx-store-cat-card is-coming-soon" aria-disabled="true">
+                <div class="bx-store-cat-top">
+                    <span class="bx-store-cat-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                    </span>
+                    <span class="bx-tag-chip is-highlight">COMING SOON</span>
+                </div>
+                <div>
+                    <h2 class="bx-store-cat-title">Themes</h2>
+                </div>
+                <p class="bx-store-cat-desc">
+                    Community color schemes and visual presets for Boxxy Terminal's GTK4 interface and terminal palette. Opening in an upcoming release.
+                </p>
+                <div class="bx-store-cat-foot">
+                    <span class="bx-store-cat-count">Coming soon</span>
+                    <span class="bx-store-cat-action">In development</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bx-card bx-store-cta-box">
+            <div class="bx-store-cta-copy">
+                <h2>Want to publish your own character?</h2>
+                <p>Boxxy Store is open-source and PR-driven. Submit a Characters v2 package directly on GitHub.</p>
+            </div>
+            <a class="bx-tactile-btn" href="{{ config.extra.store_repo_url }}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
+                <span>Submit via GitHub ↗</span>
+            </a>
+        </div>
+    </div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const storeBase = "{{ config.extra.store_base_url }}".replace(/\/+$/, "");
+    const countEl = document.getElementById("store-characters-count");
+    try {
+        const res = await fetch(`${storeBase}/v1/store.json`, { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const count = data?.categories?.characters?.count;
+        if (typeof count === "number") {
+            countEl.textContent = `${count} character${count === 1 ? "" : "s"} available`;
+        } else {
+            countEl.textContent = "Community catalog";
+        }
+    } catch (_) {
+        countEl.textContent = "Community catalog";
+    }
+});
+</script>
+{% endblock content %}

@@ -1,0 +1,488 @@
+{% extends "base.html" %}
+
+{% block title %}Characters — Boxxy Store{% endblock title %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="/css/store.css">
+{% endblock extra_head %}
+
+{% block content %}
+<main class="bx-store-page">
+    <div class="bx-store-container">
+        <div class="bx-store-subbar">
+            <div class="bx-store-subbar-left">
+                <a class="bx-store-back" href="/store">← Back to Store</a>
+                <h1>Characters</h1>
+                <p class="bx-store-subbar-lead">Download community-built BoxxyClaw v2 characters and drop them straight into Boxxy Terminal.</p>
+            </div>
+            <div class="bx-store-subbar-actions">
+                <a class="bx-tactile-btn" href="{{ config.extra.store_repo_url }}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
+                    <span>Submit Character ↗</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="bx-store-controls" id="store-controls" style="display: none;">
+            <div class="bx-store-search-row">
+                <div class="bx-store-search-wrap">
+                    <span class="bx-store-search-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </span>
+                    <input
+                        type="search"
+                        id="char-search"
+                        class="bx-store-search"
+                        placeholder="Search by name, universe, role, author, or tag..."
+                        autocomplete="off"
+                    >
+                </div>
+                <button type="button" id="group-toggle" class="bx-tactile-btn bx-store-toggle-btn" aria-pressed="false">
+                    Group by Universe
+                </button>
+            </div>
+            <div class="bx-store-pills" id="universe-pills" role="tablist" aria-label="Filter by universe"></div>
+        </div>
+
+        <div id="store-loading" class="bx-status-box is-centered">
+            <span class="bx-live-dot"></span>
+            <span>Loading characters catalog...</span>
+        </div>
+
+        <div id="store-error" class="bx-status-box is-centered is-error" style="display: none;">
+            <span>Could not load the Boxxy Store catalog. Please try again shortly.</span>
+        </div>
+
+        <div id="store-empty" class="bx-status-box is-centered" style="display: none;">
+            <span>No characters match your current filter.</span>
+        </div>
+
+        <div id="store-results-meta" class="bx-store-results-meta" style="display: none;"></div>
+        <div id="store-grid-root"></div>
+    </div>
+</main>
+
+<!-- Character Detail & Install Modal -->
+<div class="bx-modal-backdrop" id="char-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-char-name">
+    <div class="bx-modal" id="char-modal">
+        <div class="bx-modal-hero">
+            <img id="modal-portrait" class="bx-modal-portrait" src="" alt="">
+            <button type="button" class="bx-modal-close" id="modal-close-btn" aria-label="Close character details">✕</button>
+        </div>
+        <div class="bx-modal-content">
+            <div class="bx-modal-identity">
+                <img id="modal-avatar" class="bx-modal-avatar" src="" alt="">
+                <div>
+                    <h2 id="modal-char-name" class="bx-modal-title"></h2>
+                    <div id="modal-char-duties" class="bx-modal-duties"></div>
+                    <div id="modal-char-meta" class="bx-modal-meta-row"></div>
+                </div>
+            </div>
+
+            <p id="modal-char-desc" style="margin: 0; color: var(--prose-body); font-size: 0.94rem; line-height: 1.6;"></p>
+
+            <div class="bx-char-tags" id="modal-char-tags"></div>
+
+            <div>
+                <div class="bx-modal-section-label">Install in Boxxy Terminal</div>
+                <div class="bx-modal-install-box">
+                    <div class="bx-terminal-well bx-modal-terminal">
+                        <span class="bx-term-prompt" aria-hidden="true">$</span>
+                        <pre><code id="modal-install-cmd"></code></pre>
+                        <button type="button" class="bx-icon-btn bx-copy-btn" id="modal-copy-cmd" title="Copy install command" aria-label="Copy install command">
+                            <svg id="modal-copy-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <svg id="modal-check-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0d140a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </button>
+                    </div>
+                    <div class="bx-modal-dl-row">
+                        <a id="modal-dl-zip" class="bx-pill-btn is-suggested" href="#" download>Download</a>
+                        <a id="modal-source-link" class="bx-tactile-btn" href="#" target="_blank" rel="noopener">Source ↗</a>
+                    </div>
+                    <div id="modal-sha" class="bx-modal-sha"></div>
+                </div>
+            </div>
+
+            <div id="modal-greetings-wrap" style="display: none;">
+                <div class="bx-modal-section-label">Sample Greetings</div>
+                <div id="modal-greetings" class="bx-modal-greetings"></div>
+            </div>
+
+            <div>
+                <div class="bx-modal-section-label">Personality Prompt</div>
+                <div id="modal-personality" class="bx-modal-personality"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const STORE_BASE = "{{ config.extra.store_base_url }}".replace(/\/+$/, "");
+    const CANONICAL_STORE_ORIGIN = "https://store.boxxy.dev";
+
+    const loadingEl = document.getElementById("store-loading");
+    const errorEl = document.getElementById("store-error");
+    const emptyEl = document.getElementById("store-empty");
+    const controlsEl = document.getElementById("store-controls");
+    const resultsMetaEl = document.getElementById("store-results-meta");
+    const gridRootEl = document.getElementById("store-grid-root");
+    const pillsEl = document.getElementById("universe-pills");
+    const searchInput = document.getElementById("char-search");
+    const groupToggleBtn = document.getElementById("group-toggle");
+
+    const modalBackdrop = document.getElementById("char-modal-backdrop");
+    const modalEl = document.getElementById("char-modal");
+    const modalCloseBtn = document.getElementById("modal-close-btn");
+    const modalPortrait = document.getElementById("modal-portrait");
+    const modalAvatar = document.getElementById("modal-avatar");
+    const modalName = document.getElementById("modal-char-name");
+    const modalDuties = document.getElementById("modal-char-duties");
+    const modalMeta = document.getElementById("modal-char-meta");
+    const modalDesc = document.getElementById("modal-char-desc");
+    const modalTags = document.getElementById("modal-char-tags");
+    const modalInstallCmd = document.getElementById("modal-install-cmd");
+    const modalCopyCmd = document.getElementById("modal-copy-cmd");
+    const modalCopyIcon = document.getElementById("modal-copy-icon");
+    const modalCheckIcon = document.getElementById("modal-check-icon");
+    let copyResetTimer = null;
+
+    const resetCopyButton = () => {
+        if (copyResetTimer) {
+            clearTimeout(copyResetTimer);
+            copyResetTimer = null;
+        }
+        modalCopyCmd.classList.remove("is-copied");
+        modalCopyCmd.title = "Copy install command";
+        modalCopyIcon.style.display = "";
+        modalCheckIcon.style.display = "none";
+    };
+    const modalDlZip = document.getElementById("modal-dl-zip");
+    const modalSourceLink = document.getElementById("modal-source-link");
+    const modalSha = document.getElementById("modal-sha");
+    const modalGreetingsWrap = document.getElementById("modal-greetings-wrap");
+    const modalGreetings = document.getElementById("modal-greetings");
+    const modalPersonality = document.getElementById("modal-personality");
+
+    const escapeHtml = (unsafe) => String(unsafe ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+    const sanitizeColor = (raw) => /^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/.test(String(raw ?? "").trim())
+        ? String(raw).trim()
+        : "#7ec868";
+
+    const resolveStoreUrl = (url) => {
+        const raw = String(url ?? "").trim();
+        if (!raw) return "";
+        if (STORE_BASE !== CANONICAL_STORE_ORIGIN && raw.startsWith(CANONICAL_STORE_ORIGIN + "/")) {
+            return STORE_BASE + raw.slice(CANONICAL_STORE_ORIGIN.length);
+        }
+        return raw;
+    };
+
+    const formatBytes = (bytes) => {
+        if (typeof bytes !== "number" || !Number.isFinite(bytes)) return "";
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KiB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MiB`;
+    };
+
+    let allItems = [];
+    let universesBySlug = new Map();
+    let activeUniverse = "all";
+    let searchQuery = "";
+    let groupByUniverse = false;
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("universe")) {
+        activeUniverse = params.get("universe");
+    }
+    if (params.get("q")) {
+        searchQuery = params.get("q");
+        searchInput.value = searchQuery;
+    }
+
+    const syncUrlParams = () => {
+        const next = new URLSearchParams();
+        if (activeUniverse !== "all") next.set("universe", activeUniverse);
+        if (searchQuery.trim()) next.set("q", searchQuery.trim());
+        const qs = next.toString();
+        const target = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        window.history.replaceState(null, "", target);
+    };
+
+    const openModal = (item) => {
+        const accent = sanitizeColor(item.accent_color);
+        const portraitUrl = resolveStoreUrl(item.assets?.portrait_url);
+        const avatarUrl = resolveStoreUrl(item.assets?.avatar_url);
+        const tarUrl = resolveStoreUrl(item.download?.tar_gz_url);
+        const zipUrl = resolveStoreUrl(item.download?.zip_url);
+
+        modalEl.style.setProperty("--char-accent", accent);
+        modalPortrait.src = portraitUrl;
+        modalPortrait.alt = `${item.display_name} portrait`;
+        modalAvatar.src = avatarUrl;
+        modalAvatar.alt = `${item.display_name} avatar`;
+        modalName.textContent = item.display_name || item.slug;
+        modalDuties.textContent = item.duties || "";
+        modalDesc.textContent = item.description || "";
+
+        const metaParts = [];
+        if (item.universe) metaParts.push(`<span>Universe: <strong>${escapeHtml(item.universe)}</strong></span>`);
+        if (Array.isArray(item.authors) && item.authors.length) {
+            metaParts.push(`<span>By ${escapeHtml(item.authors.join(", "))}</span>`);
+        }
+        if (item.version) metaParts.push(`<span>v${escapeHtml(item.version)}</span>`);
+        if (item.license) metaParts.push(`<span>${escapeHtml(item.license)}</span>`);
+        modalMeta.innerHTML = metaParts.join(' <span aria-hidden="true">·</span> ');
+
+        modalTags.innerHTML = (item.tags || [])
+            .map((t) => `<span class="bx-char-tag">#${escapeHtml(t)}</span>`)
+            .join("");
+
+        const installCmd = `mkdir -p ~/.config/boxxy-terminal/boxxyclaw/characters && curl -sSL "${tarUrl}" | tar -xz -C ~/.config/boxxy-terminal/boxxyclaw/characters`;
+        modalInstallCmd.textContent = installCmd;
+        resetCopyButton();
+
+        const zipSize = formatBytes(item.download?.zip_size);
+        modalDlZip.href = zipUrl;
+        modalDlZip.textContent = zipSize ? `Download (${zipSize})` : "Download";
+        modalSourceLink.href = item.source_url || "{{ config.extra.store_repo_url }}";
+
+        const sha = item.download?.zip_sha256;
+        modalSha.textContent = sha ? `SHA-256 (.zip): ${sha}` : "";
+
+        const greetings = Array.isArray(item.greetings) ? item.greetings : [];
+        if (greetings.length) {
+            modalGreetingsWrap.style.display = "block";
+            modalGreetings.innerHTML = greetings
+                .map((g) => `<div class="bx-greeting-bubble">“${escapeHtml(g)}”</div>`)
+                .join("");
+        } else {
+            modalGreetingsWrap.style.display = "none";
+            modalGreetings.innerHTML = "";
+        }
+
+        modalPersonality.textContent = item.personality || "";
+        modalBackdrop.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        modalCloseBtn.focus();
+    };
+
+    const closeModal = () => {
+        modalBackdrop.classList.remove("is-open");
+        document.body.style.overflow = "";
+    };
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modalBackdrop.classList.contains("is-open")) {
+            closeModal();
+        }
+    });
+
+    modalCopyCmd.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(modalInstallCmd.textContent);
+            modalCopyCmd.classList.add("is-copied");
+            modalCopyCmd.title = "Copied!";
+            modalCopyIcon.style.display = "none";
+            modalCheckIcon.style.display = "";
+            if (copyResetTimer) clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(resetCopyButton, 1800);
+        } catch (_) {
+            modalCopyCmd.title = "Copy failed";
+        }
+    });
+
+    const renderCard = (item) => {
+        const accent = sanitizeColor(item.accent_color);
+        const portraitUrl = resolveStoreUrl(item.assets?.portrait_url);
+        const authors = Array.isArray(item.authors) ? item.authors.join(", ") : "";
+        const tagsHtml = (item.tags || [])
+            .slice(0, 4)
+            .map((t) => `<span class="bx-char-tag">#${escapeHtml(t)}</span>`)
+            .join("");
+
+        return `
+            <article class="bx-char-card" style="--char-accent: ${accent};" data-slug="${escapeHtml(item.slug)}" tabindex="0" role="button" aria-label="View ${escapeHtml(item.display_name)}">
+                <div class="bx-char-banner-wrap">
+                    <img class="bx-char-banner" src="${escapeHtml(portraitUrl)}" alt="${escapeHtml(item.display_name)}" loading="lazy">
+                    ${item.universe ? `<span class="bx-char-universe-badge">${escapeHtml(item.universe)}</span>` : ""}
+                </div>
+                <div class="bx-char-body">
+                    <div>
+                        <div class="bx-char-title-row">
+                            <h3 class="bx-char-name">${escapeHtml(item.display_name)}</h3>
+                            <span class="bx-char-version">v${escapeHtml(item.version)}</span>
+                        </div>
+                        <div class="bx-char-duties">${escapeHtml(item.duties)}</div>
+                    </div>
+                    <p class="bx-char-desc">${escapeHtml(item.description)}</p>
+                    <div class="bx-char-tags">${tagsHtml}</div>
+                    <div class="bx-char-foot">
+                        <span class="bx-char-author">by ${escapeHtml(authors)}</span>
+                        <span class="bx-char-open-hint">Install &amp; Details →</span>
+                    </div>
+                </div>
+            </article>
+        `;
+    };
+
+    const bindCardEvents = () => {
+        const bySlug = new Map(allItems.map((i) => [i.slug, i]));
+        gridRootEl.querySelectorAll(".bx-char-card").forEach((card) => {
+            const open = () => {
+                const item = bySlug.get(card.dataset.slug);
+                if (item) openModal(item);
+            };
+            card.addEventListener("click", open);
+            card.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    open();
+                }
+            });
+        });
+    };
+
+    const renderPills = () => {
+        const standaloneCount = allItems.filter((i) => !i.universe_slug).length;
+        const pills = [{ slug: "all", label: "All", count: allItems.length }];
+        for (const u of universesBySlug.values()) {
+            pills.push({ slug: u.slug, label: u.name, count: u.count });
+        }
+        if (standaloneCount > 0) {
+            pills.push({ slug: "_standalone", label: "Standalone", count: standaloneCount });
+        }
+
+        if (!pills.some((p) => p.slug === activeUniverse)) {
+            activeUniverse = "all";
+        }
+
+        pillsEl.innerHTML = pills.map((p) => `
+            <button
+                type="button"
+                class="bx-store-pill ${p.slug === activeUniverse ? "is-active" : ""}"
+                data-universe="${escapeHtml(p.slug)}"
+                role="tab"
+                aria-selected="${p.slug === activeUniverse ? "true" : "false"}"
+            >
+                <span>${escapeHtml(p.label)}</span>
+                <span class="bx-store-pill-count">${p.count}</span>
+            </button>
+        `).join("");
+
+        pillsEl.querySelectorAll(".bx-store-pill").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                activeUniverse = btn.dataset.universe;
+                syncUrlParams();
+                renderPills();
+                renderGrid();
+            });
+        });
+    };
+
+    const renderGrid = () => {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = allItems.filter((item) => {
+            if (activeUniverse === "_standalone" && item.universe_slug) return false;
+            if (activeUniverse !== "all" && activeUniverse !== "_standalone" && item.universe_slug !== activeUniverse) {
+                return false;
+            }
+            if (!q) return true;
+            const haystack = [
+                item.display_name,
+                item.slug,
+                item.duties,
+                item.description,
+                item.universe,
+                ...(item.authors || []),
+                ...(item.tags || []),
+            ].filter(Boolean).join(" ").toLowerCase();
+            return haystack.includes(q);
+        });
+
+        resultsMetaEl.style.display = "block";
+        resultsMetaEl.textContent = `Showing ${filtered.length} of ${allItems.length} character${allItems.length === 1 ? "" : "s"}`;
+
+        if (filtered.length === 0) {
+            gridRootEl.innerHTML = "";
+            emptyEl.style.display = "flex";
+            return;
+        }
+        emptyEl.style.display = "none";
+
+        if (groupByUniverse) {
+            const groups = new Map();
+            for (const item of filtered) {
+                const key = item.universe_slug || "_standalone";
+                if (!groups.has(key)) groups.set(key, []);
+                groups.get(key).push(item);
+            }
+
+            const sections = [];
+            for (const [key, items] of groups.entries()) {
+                const meta = universesBySlug.get(key);
+                const title = meta ? meta.name : "Standalone Characters";
+                const desc = meta ? meta.description : "Independent characters not tied to a specific universe.";
+                sections.push(`
+                    <section class="bx-universe-section">
+                        <div class="bx-universe-head">
+                            <div>
+                                <h2>${escapeHtml(title)}</h2>
+                                ${desc ? `<p>${escapeHtml(desc)}</p>` : ""}
+                            </div>
+                            <span class="bx-mini-badge is-secondary">${items.length}</span>
+                        </div>
+                        <div class="bx-char-grid">${items.map(renderCard).join("")}</div>
+                    </section>
+                `);
+            }
+            gridRootEl.innerHTML = sections.join("");
+        } else {
+            gridRootEl.innerHTML = `<div class="bx-char-grid">${filtered.map(renderCard).join("")}</div>`;
+        }
+
+        bindCardEvents();
+    };
+
+    searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value;
+        syncUrlParams();
+        renderGrid();
+    });
+
+    groupToggleBtn.addEventListener("click", () => {
+        groupByUniverse = !groupByUniverse;
+        groupToggleBtn.classList.toggle("is-active", groupByUniverse);
+        groupToggleBtn.setAttribute("aria-pressed", String(groupByUniverse));
+        renderGrid();
+    });
+
+    try {
+        const res = await fetch(`${STORE_BASE}/v1/characters.json`, { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        allItems = Array.isArray(data?.items) ? data.items : [];
+        const universes = Array.isArray(data?.universes) ? data.universes : [];
+        universesBySlug = new Map(universes.map((u) => [u.slug, u]));
+
+        loadingEl.style.display = "none";
+        controlsEl.style.display = "flex";
+        renderPills();
+        renderGrid();
+    } catch (err) {
+        console.error("Failed to load Boxxy Store characters:", err);
+        loadingEl.style.display = "none";
+        errorEl.style.display = "flex";
+    }
+});
+</script>
+{% endblock content %}
