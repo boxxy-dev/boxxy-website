@@ -169,7 +169,7 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
-    const STORE_BASE = "https:&#x2F;&#x2F;boxxy-dev.github.io&#x2F;boxxy-store".replace(/\/+$/, "");
+    const STORE_BASE = "https://boxxy-dev.github.io/boxxy-store".replace(/\/+$/, "");
     const CANONICAL_STORE_ORIGIN = "https://store.boxxy.dev";
 
     const loadingEl = document.getElementById("store-loading");
@@ -302,7 +302,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const zipSize = formatBytes(item.download?.zip_size);
         modalDlZip.href = zipUrl;
         modalDlZip.textContent = zipSize ? `Download (${zipSize})` : "Download";
-        modalSourceLink.href = item.source_url || "https:&#x2F;&#x2F;github.com&#x2F;boxxy-dev&#x2F;boxxy-store";
+        modalSourceLink.href = item.source_url || "https://github.com/boxxy-dev/boxxy-store";
 
         const sha = item.download?.zip_sha256;
         modalSha.textContent = sha ? `SHA-256 (.zip): ${sha}` : "";

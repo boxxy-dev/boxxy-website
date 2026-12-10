@@ -122,7 +122,7 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
-    const storeBase = "https:&#x2F;&#x2F;boxxy-dev.github.io&#x2F;boxxy-store".replace(/\/+$/, "");
+    const storeBase = "https://boxxy-dev.github.io/boxxy-store".replace(/\/+$/, "");
     const countEl = document.getElementById("store-characters-count");
     try {
         const res = await fetch(`${storeBase}/v1/store.json`, { cache: "no-cache" });
