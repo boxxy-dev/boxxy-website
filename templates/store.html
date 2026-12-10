@@ -69,7 +69,7 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
-    const storeBase = "{{ config.extra.store_base_url }}".replace(/\/+$/, "");
+    const storeBase = "{{ config.extra.store_base_url | safe }}".replace(/\/+$/, "");
     const countEl = document.getElementById("store-characters-count");
     try {
         const res = await fetch(`${storeBase}/v1/store.json`, { cache: "no-cache" });

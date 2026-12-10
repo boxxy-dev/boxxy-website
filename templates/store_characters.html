@@ -116,7 +116,7 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
-    const STORE_BASE = "{{ config.extra.store_base_url }}".replace(/\/+$/, "");
+    const STORE_BASE = "{{ config.extra.store_base_url | safe }}".replace(/\/+$/, "");
     const CANONICAL_STORE_ORIGIN = "https://store.boxxy.dev";
 
     const loadingEl = document.getElementById("store-loading");
@@ -249,7 +249,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const zipSize = formatBytes(item.download?.zip_size);
         modalDlZip.href = zipUrl;
         modalDlZip.textContent = zipSize ? `Download (${zipSize})` : "Download";
-        modalSourceLink.href = item.source_url || "{{ config.extra.store_repo_url }}";
+        modalSourceLink.href = item.source_url || "{{ config.extra.store_repo_url | safe }}";
 
         const sha = item.download?.zip_sha256;
         modalSha.textContent = sha ? `SHA-256 (.zip): ${sha}` : "";
