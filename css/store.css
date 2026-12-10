@@ -666,6 +666,41 @@ a.bx-store-cat-card:active {
     gap: 12px;
 }
 
+.bx-modal-inapp-callout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background-color: var(--window-bg);
+    border: 1.5px solid var(--boxxy-ink);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    color: var(--prose-body);
+    line-height: 1.5;
+}
+
+.bx-modal-cli-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.bx-modal-cli-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--prose-muted);
+}
+
+.bx-modal-target-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
 .bx-modal-terminal {
     padding: 12px 48px 12px 14px;
 }
