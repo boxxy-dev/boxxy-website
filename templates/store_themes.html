@@ -1,0 +1,583 @@
+{% extends "base.html" %}
+
+{% block title %}Themes — Boxxy Store{% endblock title %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="/css/store.css">
+{% endblock extra_head %}
+
+{% block content %}
+<main class="bx-store-page">
+    <div class="bx-store-container">
+        <div class="bx-store-subbar">
+            <div class="bx-store-subbar-left">
+                <a class="bx-store-back" href="/store">← Back to Store</a>
+                <h1>Themes</h1>
+                <p class="bx-store-subbar-lead">Browse community-built Themes v2 color schemes for Boxxy Terminal's GTK4 interface.</p>
+            </div>
+            <div class="bx-store-subbar-actions">
+                <a class="bx-tactile-btn" href="{{ config.extra.store_repo_url }}/blob/main/CONTRIBUTING.md#submitting-a-theme" target="_blank" rel="noopener">
+                    <span>Submit Theme ↗</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="bx-store-controls" id="store-controls" style="display: none;">
+            <div class="bx-store-search-row">
+                <div class="bx-store-search-wrap">
+                    <span class="bx-store-search-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </span>
+                    <input
+                        type="search"
+                        id="theme-search"
+                        class="bx-store-search"
+                        placeholder="Search by name, mode, author, or tag..."
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+            <div class="bx-store-pills" id="mode-pills" role="tablist" aria-label="Filter by mode"></div>
+        </div>
+
+        <div id="store-loading" class="bx-status-box is-centered">
+            <span class="bx-live-dot"></span>
+            <span>Loading themes catalog...</span>
+        </div>
+
+        <div id="store-error" class="bx-status-box is-centered is-error" style="display: none;">
+            <span>Could not load the Boxxy Store themes catalog. Please try again shortly.</span>
+        </div>
+
+        <div id="store-empty" class="bx-status-box is-centered" style="display: none;">
+            <span>No themes match your current filter.</span>
+        </div>
+
+        <div id="store-results-meta" class="bx-store-results-meta" style="display: none;"></div>
+        <div id="store-grid-root"></div>
+    </div>
+</main>
+
+<!-- Theme Detail & Install Modal -->
+<div class="bx-modal-backdrop" id="theme-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-theme-name">
+    <div class="bx-modal" id="theme-modal">
+        <div class="bx-modal-hero bx-theme-modal-hero">
+            <div id="modal-theme-mockup" class="bx-theme-mockup-host is-modal"></div>
+            <button type="button" class="bx-modal-close" id="modal-close-btn" aria-label="Close theme details">✕</button>
+        </div>
+        <div class="bx-modal-content">
+            <div class="bx-theme-modal-head">
+                <div>
+                    <div class="bx-theme-modal-title-row">
+                        <h2 id="modal-theme-name" class="bx-modal-title"></h2>
+                        <span id="modal-theme-mode" class="bx-theme-mode-pill"></span>
+                    </div>
+                    <div id="modal-theme-meta" class="bx-modal-meta-row"></div>
+                </div>
+                <div id="modal-theme-dots" class="bx-theme-dots is-lg" aria-label="Theme signature palette"></div>
+            </div>
+
+            <p id="modal-theme-desc" style="margin: 0; color: var(--prose-body); font-size: 0.94rem; line-height: 1.6;"></p>
+
+            <div class="bx-char-tags" id="modal-theme-tags"></div>
+
+            <div>
+                <div class="bx-modal-section-label">Install in Boxxy Terminal</div>
+                <div class="bx-modal-install-box">
+                    <div class="bx-modal-inapp-callout">
+                        <span class="bx-tag-chip is-accent">1-CLICK IN APP</span>
+                        <span>Open <strong>Boxxy Store → Themes</strong> inside Boxxy Terminal (<strong>Preferences → Themes → Browse Store…</strong> or type <code>/store</code>) to install, apply, and auto-update.</span>
+                    </div>
+                    <div class="bx-modal-cli-head">
+                        <span class="bx-modal-cli-label">Or install via terminal:</span>
+                        <div class="bx-modal-target-toggle" role="group" aria-label="Installation target">
+                            <button type="button" class="bx-store-pill is-active" data-install-target="native">Native</button>
+                            <button type="button" class="bx-store-pill" data-install-target="flatpak">Flatpak</button>
+                        </div>
+                    </div>
+                    <div class="bx-terminal-well bx-modal-terminal">
+                        <span class="bx-term-prompt" aria-hidden="true">$</span>
+                        <pre><code id="modal-install-cmd"></code></pre>
+                        <button type="button" class="bx-icon-btn bx-copy-btn" id="modal-copy-cmd" title="Copy install command" aria-label="Copy install command">
+                            <svg id="modal-copy-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <svg id="modal-check-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0d140a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </button>
+                    </div>
+                    <div class="bx-modal-dl-row">
+                        <a id="modal-dl-zip" class="bx-pill-btn is-suggested" href="#" download>Download</a>
+                        <a id="modal-source-link" class="bx-tactile-btn" href="#" target="_blank" rel="noopener">Source ↗</a>
+                    </div>
+                    <div id="modal-sha" class="bx-modal-sha"></div>
+                </div>
+            </div>
+
+            <div>
+                <div class="bx-modal-section-label">Color Tokens <span class="bx-theme-swatch-hint">(click any swatch to copy hex)</span></div>
+                <div id="modal-theme-swatches" class="bx-theme-swatch-grid"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const STORE_BASE = "{{ config.extra.store_base_url | safe }}".replace(/\/+$/, "");
+    const KNOWN_STORE_ORIGINS = [
+        "https://store.boxxy.dev",
+        "https://boxxy-dev.github.io/boxxy-store",
+    ];
+
+    const loadingEl = document.getElementById("store-loading");
+    const errorEl = document.getElementById("store-error");
+    const emptyEl = document.getElementById("store-empty");
+    const controlsEl = document.getElementById("store-controls");
+    const resultsMetaEl = document.getElementById("store-results-meta");
+    const gridRootEl = document.getElementById("store-grid-root");
+    const pillsEl = document.getElementById("mode-pills");
+    const searchInput = document.getElementById("theme-search");
+
+    const modalBackdrop = document.getElementById("theme-modal-backdrop");
+    const modalEl = document.getElementById("theme-modal");
+    const modalCloseBtn = document.getElementById("modal-close-btn");
+    const modalMockup = document.getElementById("modal-theme-mockup");
+    const modalName = document.getElementById("modal-theme-name");
+    const modalMode = document.getElementById("modal-theme-mode");
+    const modalMeta = document.getElementById("modal-theme-meta");
+    const modalDots = document.getElementById("modal-theme-dots");
+    const modalDesc = document.getElementById("modal-theme-desc");
+    const modalTags = document.getElementById("modal-theme-tags");
+    const modalInstallCmd = document.getElementById("modal-install-cmd");
+    const modalCopyCmd = document.getElementById("modal-copy-cmd");
+    const modalCopyIcon = document.getElementById("modal-copy-icon");
+    const modalCheckIcon = document.getElementById("modal-check-icon");
+    const modalDlZip = document.getElementById("modal-dl-zip");
+    const modalSourceLink = document.getElementById("modal-source-link");
+    const modalSha = document.getElementById("modal-sha");
+    const modalSwatches = document.getElementById("modal-theme-swatches");
+    let copyResetTimer = null;
+
+    const resetCopyButton = () => {
+        if (copyResetTimer) {
+            clearTimeout(copyResetTimer);
+            copyResetTimer = null;
+        }
+        modalCopyCmd.classList.remove("is-copied");
+        modalCopyCmd.title = "Copy install command";
+        modalCopyIcon.style.display = "";
+        modalCheckIcon.style.display = "none";
+    };
+
+    const escapeHtml = (unsafe) => String(unsafe ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+    const sanitizeColor = (raw, fallback = "#7ec868") =>
+        /^#[0-9a-fA-F]{6}$/.test(String(raw ?? "").trim())
+            ? String(raw).trim().toLowerCase()
+            : fallback;
+
+    const resolveStoreUrl = (url) => {
+        const raw = String(url ?? "").trim();
+        if (!raw) return "";
+        for (const origin of KNOWN_STORE_ORIGINS) {
+            if (STORE_BASE !== origin && raw.startsWith(origin + "/")) {
+                return STORE_BASE + raw.slice(origin.length);
+            }
+        }
+        return raw;
+    };
+
+    const formatBytes = (bytes) => {
+        if (typeof bytes !== "number" || !Number.isFinite(bytes)) return "";
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KiB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MiB`;
+    };
+
+    const SWATCH_KEYS = [
+        ["window_bg", "Window BG"],
+        ["window_fg", "Window FG"],
+        ["sidebar_bg", "Sidebar BG"],
+        ["card_bg", "Card BG"],
+        ["headerbar_bg", "HeaderBar BG"],
+        ["popover_bg", "Popover BG"],
+        ["accent", "Accent"],
+        ["accent_fg", "Accent FG"],
+        ["secondary", "Secondary"],
+        ["secondary_fg", "Secondary FG"],
+        ["highlight", "Highlight"],
+        ["highlight_fg", "Highlight FG"],
+        ["ink_border", "Ink Border"],
+        ["shadow", "Shadow"],
+    ];
+
+    const renderMiniMockup = (item) => {
+        const c = item.colors || {};
+        const styleVars = [
+            `--tm-win-bg:${sanitizeColor(c.window_bg, "#1d1d20")}`,
+            `--tm-win-fg:${sanitizeColor(c.window_fg, "#f2f4f2")}`,
+            `--tm-side-bg:${sanitizeColor(c.sidebar_bg, "#2e2e32")}`,
+            `--tm-side-fg:${sanitizeColor(c.sidebar_fg, "#f2f4f2")}`,
+            `--tm-card-bg:${sanitizeColor(c.card_bg, "#26262a")}`,
+            `--tm-card-fg:${sanitizeColor(c.card_fg, "#f2f4f2")}`,
+            `--tm-hdr-bg:${sanitizeColor(c.headerbar_bg, "#1d1d20")}`,
+            `--tm-hdr-fg:${sanitizeColor(c.headerbar_fg, "#f2f4f2")}`,
+            `--tm-acc:${sanitizeColor(c.accent, "#7ec868")}`,
+            `--tm-acc-fg:${sanitizeColor(c.accent_fg, "#0d140a")}`,
+            `--tm-sec:${sanitizeColor(c.secondary, "#7dc4e4")}`,
+            `--tm-sec-fg:${sanitizeColor(c.secondary_fg, "#0b1620")}`,
+            `--tm-hi:${sanitizeColor(c.highlight, "#f5b971")}`,
+            `--tm-hi-fg:${sanitizeColor(c.highlight_fg, "#201407")}`,
+            `--tm-ink:${sanitizeColor(c.ink_border, "#050505")}`,
+            `--tm-shd:${sanitizeColor(c.shadow, "#050505")}`,
+        ].join(";");
+
+        return `
+            <div class="bx-theme-mockup" style="${styleVars}" aria-hidden="true">
+                <div class="bx-tm-header">
+                    <div class="bx-tm-tabs">
+                        <span class="bx-tm-tab is-active">boxxy</span>
+                        <span class="bx-tm-tab">logs</span>
+                    </div>
+                    <div class="bx-tm-winbtns">
+                        <span class="bx-tm-winbtn"></span>
+                        <span class="bx-tm-winbtn"></span>
+                    </div>
+                </div>
+                <div class="bx-tm-body">
+                    <div class="bx-tm-sidebar">
+                        <span class="bx-tm-row is-active"></span>
+                        <span class="bx-tm-row"></span>
+                        <span class="bx-tm-row is-short"></span>
+                        <span class="bx-tm-pill is-sec">CLAW</span>
+                    </div>
+                    <div class="bx-tm-canvas">
+                        <div class="bx-tm-card">
+                            <span class="bx-tm-line is-title"></span>
+                            <span class="bx-tm-line"></span>
+                            <div class="bx-tm-actions">
+                                <span class="bx-tm-btn is-acc">Apply</span>
+                                <span class="bx-tm-btn is-hi">New</span>
+                                <span class="bx-tm-btn is-sec">Tag</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    };
+
+    const renderDots = (item) => {
+        const dots = Array.isArray(item.preview_dots) && item.preview_dots.length === 4
+            ? item.preview_dots
+            : [item.colors?.window_bg, item.colors?.accent, item.colors?.secondary, item.colors?.highlight];
+        return dots
+            .map((hex) => `<span class="bx-theme-dot" style="background-color:${sanitizeColor(hex)};" title="${escapeHtml(hex)}"></span>`)
+            .join("");
+    };
+
+    let allItems = [];
+    let activeMode = "all";
+    let searchQuery = "";
+    let installTarget = "native";
+    let currentModalItem = null;
+
+    const targetButtons = Array.from(modalEl.querySelectorAll("[data-install-target]"));
+
+    const buildInstallCommand = (item, target) => {
+        const tarUrl = resolveStoreUrl(item?.download?.tar_gz_url);
+        const tarSha = String(item?.download?.tar_gz_sha256 ?? "").trim();
+        const themesDir = target === "flatpak"
+            ? "~/.var/app/dev.boxxy.BoxxyTerminal/config/boxxy-terminal/themes"
+            : "~/.config/boxxy-terminal/themes";
+        if (/^[0-9a-f]{64}$/i.test(tarSha)) {
+            return `mkdir -p ${themesDir} && tmp=$(mktemp) && trap 'rm -f "$tmp"' EXIT && curl -fsSL "${tarUrl}" -o "$tmp" && echo "${tarSha}  $tmp" | sha256sum -c - >/dev/null && tar -xzf "$tmp" -C ${themesDir}`;
+        }
+        return `mkdir -p ${themesDir} && curl -fsSL "${tarUrl}" | tar -xz -C ${themesDir}`;
+    };
+
+    targetButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            installTarget = btn.dataset.installTarget === "flatpak" ? "flatpak" : "native";
+            targetButtons.forEach((b) => b.classList.toggle("is-active", b.dataset.installTarget === installTarget));
+            if (currentModalItem) {
+                modalInstallCmd.textContent = buildInstallCommand(currentModalItem, installTarget);
+                resetCopyButton();
+            }
+        });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mode") && ["all", "dark", "light"].includes(params.get("mode"))) {
+        activeMode = params.get("mode");
+    }
+    if (params.get("q")) {
+        searchQuery = params.get("q");
+        searchInput.value = searchQuery;
+    }
+
+    const syncUrlParams = () => {
+        const next = new URLSearchParams();
+        if (activeMode !== "all") next.set("mode", activeMode);
+        if (searchQuery.trim()) next.set("q", searchQuery.trim());
+        const qs = next.toString();
+        const hash = currentModalItem ? `#${encodeURIComponent(currentModalItem.slug)}` : "";
+        const target = (qs ? `${window.location.pathname}?${qs}` : window.location.pathname) + hash;
+        window.history.replaceState(null, "", target);
+    };
+
+    const openModal = (item, updateHash = true) => {
+        currentModalItem = item;
+        const accent = sanitizeColor(item.colors?.accent);
+        const zipUrl = resolveStoreUrl(item.download?.zip_url);
+
+        modalEl.style.setProperty("--char-accent", accent);
+        modalMockup.innerHTML = renderMiniMockup(item);
+        modalName.textContent = item.name || item.display_name || item.slug;
+        modalMode.textContent = item.mode === "light" ? "LIGHT" : "DARK";
+        modalMode.className = `bx-theme-mode-pill is-${item.mode === "light" ? "light" : "dark"}`;
+        modalDots.innerHTML = renderDots(item);
+        modalDesc.textContent = item.description || "";
+
+        const metaParts = [];
+        if (Array.isArray(item.authors) && item.authors.length) {
+            metaParts.push(`<span>By ${escapeHtml(item.authors.join(", "))}</span>`);
+        }
+        if (item.version) metaParts.push(`<span>v${escapeHtml(item.version)}</span>`);
+        if (item.license) metaParts.push(`<span>${escapeHtml(item.license)}</span>`);
+        if (item.recommended_palette) {
+            metaParts.push(`<span>Pairs with <strong>${escapeHtml(item.recommended_palette)}</strong></span>`);
+        }
+        modalMeta.innerHTML = metaParts.join(' <span aria-hidden="true">·</span> ');
+
+        modalTags.innerHTML = (item.tags || [])
+            .map((t) => `<span class="bx-char-tag">#${escapeHtml(t)}</span>`)
+            .join("");
+
+        modalInstallCmd.textContent = buildInstallCommand(item, installTarget);
+        resetCopyButton();
+
+        const zipSize = formatBytes(item.download?.zip_size);
+        modalDlZip.href = zipUrl;
+        modalDlZip.textContent = zipSize ? `Download .zip (${zipSize})` : "Download .zip";
+        modalSourceLink.href = item.source_url || "{{ config.extra.store_repo_url | safe }}";
+
+        const sha = item.download?.tar_gz_sha256 || item.download?.zip_sha256;
+        const shaKind = item.download?.tar_gz_sha256 ? ".tar.gz" : ".zip";
+        modalSha.textContent = sha ? `SHA-256 (${shaKind}): ${sha}` : "";
+
+        const colors = item.colors || {};
+        modalSwatches.innerHTML = SWATCH_KEYS.map(([key, label]) => {
+            const hex = sanitizeColor(colors[key], "#000000");
+            return `
+                <button type="button" class="bx-theme-swatch" data-hex="${escapeHtml(hex)}" title="Copy ${escapeHtml(hex)}">
+                    <span class="bx-theme-swatch-chip" style="background-color:${hex};"></span>
+                    <span class="bx-theme-swatch-meta">
+                        <span class="bx-theme-swatch-name">${escapeHtml(label)}</span>
+                        <span class="bx-theme-swatch-hex">${escapeHtml(hex)}</span>
+                    </span>
+                </button>
+            `;
+        }).join("");
+
+        modalSwatches.querySelectorAll(".bx-theme-swatch").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+                const hex = btn.dataset.hex;
+                const hexEl = btn.querySelector(".bx-theme-swatch-hex");
+                try {
+                    await navigator.clipboard.writeText(hex);
+                    hexEl.textContent = "Copied!";
+                    setTimeout(() => { hexEl.textContent = hex; }, 1200);
+                } catch (_) {}
+            });
+        });
+
+        modalBackdrop.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        if (updateHash) syncUrlParams();
+        modalCloseBtn.focus();
+    };
+
+    const closeModal = (updateHash = true) => {
+        currentModalItem = null;
+        modalBackdrop.classList.remove("is-open");
+        document.body.style.overflow = "";
+        if (updateHash) syncUrlParams();
+    };
+
+    const syncModalFromHash = () => {
+        const slug = decodeURIComponent(window.location.hash.replace(/^#/, "")).trim();
+        if (!slug) {
+            if (modalBackdrop.classList.contains("is-open")) closeModal(false);
+            return;
+        }
+        const match = allItems.find((i) => i.slug === slug);
+        if (match) openModal(match, false);
+    };
+
+    window.addEventListener("hashchange", syncModalFromHash);
+
+    modalCloseBtn.addEventListener("click", () => closeModal(true));
+    modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal(true);
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modalBackdrop.classList.contains("is-open")) {
+            closeModal(true);
+        }
+    });
+
+    modalCopyCmd.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(modalInstallCmd.textContent);
+            modalCopyCmd.classList.add("is-copied");
+            modalCopyCmd.title = "Copied!";
+            modalCopyIcon.style.display = "none";
+            modalCheckIcon.style.display = "";
+            if (copyResetTimer) clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(resetCopyButton, 1800);
+        } catch (_) {
+            modalCopyCmd.title = "Copy failed";
+        }
+    });
+
+    const renderCard = (item) => {
+        const accent = sanitizeColor(item.colors?.accent);
+        const authors = Array.isArray(item.authors) ? item.authors.join(", ") : "";
+        const tagsHtml = (item.tags || [])
+            .slice(0, 4)
+            .map((t) => `<span class="bx-char-tag">#${escapeHtml(t)}</span>`)
+            .join("");
+        const modeLabel = item.mode === "light" ? "Light" : "Dark";
+
+        return `
+            <article class="bx-char-card bx-theme-card" style="--char-accent: ${accent};" data-slug="${escapeHtml(item.slug)}" tabindex="0" role="button" aria-label="View ${escapeHtml(item.name)}">
+                <div class="bx-char-banner-wrap bx-theme-banner-wrap">
+                    ${renderMiniMockup(item)}
+                    <span class="bx-char-universe-badge">${escapeHtml(modeLabel)}</span>
+                </div>
+                <div class="bx-char-body">
+                    <div>
+                        <div class="bx-char-title-row">
+                            <h3 class="bx-char-name">${escapeHtml(item.name)}</h3>
+                            <div class="bx-theme-dots">${renderDots(item)}</div>
+                        </div>
+                        <div class="bx-char-duties">v${escapeHtml(item.version)} · ${escapeHtml(item.license || "Community")}</div>
+                    </div>
+                    <p class="bx-char-desc">${escapeHtml(item.description)}</p>
+                    <div class="bx-char-tags">${tagsHtml}</div>
+                    <div class="bx-char-foot">
+                        <span class="bx-char-author">by ${escapeHtml(authors)}</span>
+                        <span class="bx-char-open-hint">Install &amp; Details →</span>
+                    </div>
+                </div>
+            </article>
+        `;
+    };
+
+    const bindCardEvents = () => {
+        const bySlug = new Map(allItems.map((i) => [i.slug, i]));
+        gridRootEl.querySelectorAll(".bx-theme-card").forEach((card) => {
+            const open = () => {
+                const item = bySlug.get(card.dataset.slug);
+                if (item) openModal(item);
+            };
+            card.addEventListener("click", open);
+            card.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    open();
+                }
+            });
+        });
+    };
+
+    const renderPills = () => {
+        const darkCount = allItems.filter((i) => i.mode === "dark").length;
+        const lightCount = allItems.filter((i) => i.mode === "light").length;
+        const pills = [
+            { slug: "all", label: "All", count: allItems.length },
+            { slug: "dark", label: "Dark", count: darkCount },
+            { slug: "light", label: "Light", count: lightCount },
+        ];
+
+        pillsEl.innerHTML = pills.map((p) => `
+            <button
+                type="button"
+                class="bx-store-pill ${p.slug === activeMode ? "is-active" : ""}"
+                data-mode="${escapeHtml(p.slug)}"
+                role="tab"
+                aria-selected="${p.slug === activeMode ? "true" : "false"}"
+            >
+                <span>${escapeHtml(p.label)}</span>
+                <span class="bx-store-pill-count">${p.count}</span>
+            </button>
+        `).join("");
+
+        pillsEl.querySelectorAll(".bx-store-pill").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                activeMode = btn.dataset.mode;
+                syncUrlParams();
+                renderPills();
+                renderGrid();
+            });
+        });
+    };
+
+    const renderGrid = () => {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = allItems.filter((item) => {
+            if (activeMode !== "all" && item.mode !== activeMode) return false;
+            if (!q) return true;
+            const hay = [
+                item.name,
+                item.slug,
+                item.mode,
+                item.description,
+                ...(item.authors || []),
+                ...(item.tags || []),
+            ].join(" ").toLowerCase();
+            return hay.includes(q);
+        });
+
+        if (filtered.length === 0) {
+            gridRootEl.innerHTML = "";
+            resultsMetaEl.style.display = "none";
+            emptyEl.style.display = "flex";
+            return;
+        }
+
+        emptyEl.style.display = "none";
+        resultsMetaEl.style.display = "block";
+        resultsMetaEl.textContent = `Showing ${filtered.length} of ${allItems.length} theme${allItems.length === 1 ? "" : "s"}`;
+        gridRootEl.innerHTML = `<div class="bx-char-grid">${filtered.map(renderCard).join("")}</div>`;
+        bindCardEvents();
+    };
+
+    searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value;
+        syncUrlParams();
+        renderGrid();
+    });
+
+    try {
+        const res = await fetch(`${STORE_BASE}/v1/themes.json`, { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        allItems = Array.isArray(data.items) ? data.items : [];
+
+        loadingEl.style.display = "none";
+        controlsEl.style.display = "flex";
+        renderPills();
+        renderGrid();
+        syncModalFromHash();
+    } catch (_) {
+        loadingEl.style.display = "none";
+        errorEl.style.display = "flex";
+    }
+});
+</script>
+{% endblock content %}
