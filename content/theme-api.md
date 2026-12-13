@@ -423,22 +423,55 @@ Components never hardcode hex or RGB values for surfaces, borders, or semantic s
 
 ---
 
-## Community Theme `.toml` API Specification
+## Community Themes v2 Package API
 
-Users and community authors can drop `.toml` files into `~/.config/boxxy-terminal/themes/` (or `$BOXXY_CONFIG_DIR/themes/`). On first launch, Boxxy seeds `README.md`, `cotton-candy.toml`, and `bauhaus.toml` into this folder. While **Preferences → Themes** is open, Boxxy polls the folder every 500 ms (using a zero-I/O `(filename, mtime, size)` metadata stamp) and live-reloads any edits immediately.
+Users and community authors can install curated themes in one click from the [Boxxy Store](/store/themes/) or drop **Themes v2** package folders into `~/.config/boxxy-terminal/themes/` (or `~/.var/app/dev.boxxy.BoxxyTerminal/config/boxxy-terminal/themes/` on Flatpak, or `$BOXXY_CONFIG_DIR/themes/`). While **Preferences → Themes** is open, Boxxy polls the folder every 500 ms (using a zero-I/O metadata stamp) and live-reloads any edits immediately.
 
-### Full `.toml` Schema
+### Directory Layout
+
+```text
+~/.config/boxxy-terminal/themes/
+├── README.md                  # Auto-synced quickstart reference
+├── legacy-theme.toml          # Legacy v1 flat file (still supported as schema_version = 1)
+└── <slug>/                    # Themes v2 package folder (lowercase kebab-case, e.g. cotton-candy/)
+    ├── manifest.toml          # Package metadata, SemVer version, authors, tags & optional pairing
+    ├── THEME.toml             # Stable UUIDv4 id, display name, mode & [colors]
+    ├── custom.toml            # Optional local user overrides (preserved across Store updates)
+    └── LICENSE                # Optional license text
+```
+
+- **Reserved slugs:** `boxxy-dark` and `boxxy-light` are reserved for official built-in themes and cannot be shadowed.
+- **Zero-image previews:** Themes require no screenshot assets—both Boxxy Terminal's native Store UI and [boxxy.dev/store/themes/](/store/themes/) render live mini-window previews directly from the resolved color tokens.
+- **Publishing to Boxxy Store:** Follow the [Boxxy Store Theme Submission Guide](https://github.com/boxxy-dev/boxxy-store/blob/main/CONTRIBUTING.md#submitting-a-theme) to open a PR and make your theme installable and auto-updatable for everyone.
+
+### `manifest.toml` Schema (Package Metadata)
 
 ```toml
-[meta]
-name = "Cotton Candy"                                         # Optional (defaults to filename stem with spaces)
-author = "nukeop"                                             # Optional (defaults to "community")
-description = "Soft pastels in baby pink, sky blue, and lemon candy" # Optional (defaults to "")
-mode = "light"                                                # Optional: "light" or "dark" (auto-detected from window_bg WCAG luminance if omitted)
-tags = ["pastel", "pink", "cute"]                             # Optional: up to 6 tags (first 3 shown as pills in Preferences)
+schema_version = 2
+
+[package]
+version = "1.0.0"                                              # Required SemVer
+authors = ["nukeop"]                                           # Required in Store
+description = "Soft pastels in baby pink, sky blue, and lemon candy." # Max 160 chars in Store
+license = "MIT"                                                # Required in Store
+homepage = "https://example.com/cotton-candy"                  # Optional (https:// only in Store)
+tags = ["pastel", "pink", "light", "cute"]                     # 1 to 6 lowercase kebab-case tags
+min_boxxy_version = "0.1.0"                                    # Optional SemVer floor
+
+[pairing]                                                      # Optional section
+recommended_palette = "Bauhaus Light"                          # Optional terminal ANSI palette hint
+```
+
+### `THEME.toml` Schema (Identity & Color Tokens)
+
+```toml
+# Stable identity — auto-generated UUIDv4 locally if omitted; required & unique in Store
+id = "a1b4c720-8e3f-4d19-9c2a-5f6e7d8c9b05"
+name = "Cotton Candy"
+mode = "light"                                                 # "light" or "dark" (required in Store; auto-detected locally if omitted)
 
 [colors]
-# --- REQUIRED (5 fields) ---
+# --- REQUIRED (5 fields — strict #RRGGBB hex) ---
 window_bg = "#fff5f8"
 window_fg = "#1e1b24"
 accent    = "#ff7eb6"
@@ -461,9 +494,11 @@ ink_border   = "#1e1b24"   # Defaults to "#07080c" (dark mode) or "#111418" (lig
 shadow       = "#1e1b24"   # Defaults to `ink_border`
 ```
 
+> **Legacy v1 Compatibility:** Existing flat `<slug>.toml` files using `[meta]` and `[colors]` continue to load seamlessly as `schema_version = 1`. When both `<slug>/` (v2) and `<slug>.toml` (v1) exist, the v2 package folder takes precedence.
+
 ### Automatic Surface &amp; Foreground Fallback Chain
 
-A valid community theme requires **5 core colors** (`window_bg`, `window_fg`, `accent`, `secondary`, `highlight`). All secondary surfaces, ink borders, and readable foreground tokens derive automatically in `parse_community_theme_toml()`:
+A valid theme requires **5 core colors** (`window_bg`, `window_fg`, `accent`, `secondary`, `highlight`). All secondary surfaces, ink borders, and readable foreground tokens derive automatically:
 
 ```text
 window_bg ──┬──► sidebar_bg ──┬──► headerbar_bg
@@ -482,6 +517,6 @@ mode (is_dark) ► ink_border (#07080c if dark, #111418 if light) ──► shad
 ```
 
 ### Security & Validation (`sanitize_hex_color`)
-- Every color string in `[colors]` (and any user `custom_accent_color`) is validated through `sanitize_hex_color(raw: &str) -> Option<String>`.
-- Only exact 6-digit (`#RRGGBB`) or opaque 8-digit (`#RRGGBBFF`, normalized to `#rrggbb`) ASCII hexadecimal strings are accepted; translucent `#RRGGBBAA` strings are rejected so solid surface tokens can never become invisible.
+- Every color string in `[colors]` (and any user `custom_accent_color` or `custom.toml` override) is validated through `sanitize_hex_color(raw: &str) -> Option<String>`.
+- Only exact 6-digit (`#RRGGBB`) or opaque 8-digit (`#RRGGBBFF`, normalized to `#rrggbb`) ASCII hexadecimal strings are accepted locally (and strict `#RRGGBB` in Boxxy Store CI); translucent `#RRGGBBAA` strings are rejected so solid surface tokens can never become invisible.
 - Any invalid hex or CSS injection attempt (e.g., `#ffffff; @import ...` or arbitrary CSS rules) returns `None`, guaranteeing community themes can never break widget geometry or inject arbitrary CSS.
