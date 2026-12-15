@@ -41,9 +41,9 @@
 /* Store Hub Category Grid */
 .bx-store-cat-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
-    max-width: 880px;
+    max-width: 1080px;
     margin: 0 auto 44px;
 }
 
@@ -150,7 +150,7 @@ a.bx-store-cat-card:active {
 
 /* Contribute Banner */
 .bx-store-cta-box {
-    max-width: 880px;
+    max-width: 1080px;
     margin: 0 auto;
     padding: 20px 24px;
     display: flex;
@@ -1116,4 +1116,146 @@ a.bx-store-cat-card:active {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.68rem;
     color: var(--prose-muted);
+}
+
+/* ==========================================================================
+   Boxxy Store — Skills v2 Cards, Trigger Chips & Instructions Preview
+   ========================================================================== */
+
+.bx-skill-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--char-accent) 16%, var(--window-bg)),
+        var(--window-bg) 72%
+    );
+    border-bottom: 2px solid var(--char-accent);
+}
+
+.bx-skill-icon-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background-color: var(--card-bg);
+    color: var(--char-accent);
+    border: 2px solid var(--boxxy-ink);
+    box-shadow: 2px 3px 0px var(--boxxy-shadow);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bx-skill-icon-badge.is-lg {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-lg);
+}
+
+.bx-skill-card-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.bx-skill-cat-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background-color: var(--card-bg);
+    color: var(--char-accent);
+    border: 1.5px solid var(--boxxy-ink);
+    box-shadow: 1.5px 2px 0px var(--boxxy-shadow);
+}
+
+.bx-skill-pinned-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    background-color: var(--highlight);
+    color: #141414;
+    border: 1.5px solid var(--boxxy-ink);
+}
+
+.bx-skill-triggers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.bx-skill-trigger {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--window-fg);
+    background-color: color-mix(in srgb, var(--char-accent) 14%, var(--window-bg));
+    border: 1px solid color-mix(in srgb, var(--char-accent) 45%, var(--boxxy-ink));
+    border-radius: 5px;
+    padding: 2px 8px;
+}
+
+.bx-skill-trigger.is-more {
+    color: var(--prose-muted);
+    background-color: var(--window-bg);
+    border-color: var(--hairline);
+}
+
+.bx-skill-modal-head-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 26px 18px;
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--char-accent) 16%, var(--card-bg)),
+        var(--card-bg) 70%
+    );
+    border-bottom: 2px solid var(--char-accent);
+}
+
+.bx-skill-modal-head-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+}
+
+.bx-skill-modal-close {
+    position: static;
+    flex-shrink: 0;
+}
+
+.bx-skill-preview {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    max-height: 280px;
+}
+
+@media (max-width: 960px) {
+    .bx-store-cat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .bx-store-cat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bx-skill-modal-head-bar {
+        padding: 18px;
+    }
 }

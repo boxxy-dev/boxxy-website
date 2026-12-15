@@ -45,6 +45,12 @@ Spot a bug in Boxxy or want to contribute a fix? Your character can shallow-clon
 
 ---
 
+## Community Skills (Boxxy Store)
+
+You can also browse and install community **Skills v2** packages from the [Boxxy Store](/store/skills/). Every Store skill is a validated, SHA-256-verified folder (`manifest.toml` + `SKILL.md`) that drops straight into `~/.config/boxxy-terminal/boxxyclaw/skills/` and supports automatic update tracking.
+
+---
+
 ## Creating Your Own Skills
 
 You can add your own skills for anything you do repeatedly — deploying an app, cleaning up Docker, following team conventions, or running local scripts.
