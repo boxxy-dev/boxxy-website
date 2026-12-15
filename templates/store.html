@@ -9,75 +9,55 @@
 {% block content %}
 <main class="bx-store-page">
     <div class="bx-store-container">
-        <div class="bx-store-head">
-            <span class="bx-eyebrow">BOXXY COMMUNITY STORE</span>
-            <h1>Boxxy Store</h1>
-            <p>Browse community-crafted companions, themes, and extensions for Boxxy Terminal — validated, SHA-256 verified, and ready to drop into your config.</p>
-        </div>
+        <h1 class="is-sr-only">Boxxy Store</h1>
+        {% include "partials/store_switcher.html" %}
 
-        <div class="bx-store-cat-grid">
-            <a class="bx-store-cat-card" href="/store/characters">
-                <div class="bx-store-cat-top">
-                    <span class="bx-store-cat-icon" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    </span>
-                    <span class="bx-tag-chip is-accent">ACTIVE</span>
+        <!-- Characters Shelf -->
+        <section class="bx-store-shelf" aria-labelledby="shelf-characters-title">
+            <div class="bx-store-shelf-head">
+                <h2 id="shelf-characters-title">Characters</h2>
+                <a class="bx-store-see-all" id="store-characters-link" href="/store/characters/">See all →</a>
+            </div>
+            <div id="shelf-characters-body">
+                <div class="bx-store-shelf-loading">
+                    <span class="bx-live-dot"></span>
+                    <span>Loading characters…</span>
                 </div>
-                <div>
-                    <h2 class="bx-store-cat-title">Characters</h2>
-                </div>
-                <p class="bx-store-cat-desc">
-                    BoxxyClaw v2 character packages with custom portraits, avatars, greetings, and personalities you can assign to any split pane.
-                </p>
-                <div class="bx-store-cat-foot">
-                    <span class="bx-store-cat-count" id="store-characters-count">Loading catalog...</span>
-                    <span class="bx-store-cat-action">Browse Characters →</span>
-                </div>
-            </a>
+            </div>
+        </section>
 
-            <a class="bx-store-cat-card" href="/store/themes">
-                <div class="bx-store-cat-top">
-                    <span class="bx-store-cat-icon" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-                    </span>
-                    <span class="bx-tag-chip is-accent">ACTIVE</span>
+        <!-- Themes Shelf -->
+        <section class="bx-store-shelf" aria-labelledby="shelf-themes-title">
+            <div class="bx-store-shelf-head">
+                <h2 id="shelf-themes-title">Themes</h2>
+                <a class="bx-store-see-all" id="store-themes-link" href="/store/themes/">See all →</a>
+            </div>
+            <div id="shelf-themes-body">
+                <div class="bx-store-shelf-loading">
+                    <span class="bx-live-dot"></span>
+                    <span>Loading themes…</span>
                 </div>
-                <div>
-                    <h2 class="bx-store-cat-title">Themes</h2>
-                </div>
-                <p class="bx-store-cat-desc">
-                    Community Themes v2 color schemes for Boxxy Terminal's GTK4 interface — validated, SHA-256 verified, and ready to apply in one click.
-                </p>
-                <div class="bx-store-cat-foot">
-                    <span class="bx-store-cat-count" id="store-themes-count">Loading catalog...</span>
-                    <span class="bx-store-cat-action">Browse Themes →</span>
-                </div>
-            </a>
+            </div>
+        </section>
 
-            <a class="bx-store-cat-card" href="/store/skills">
-                <div class="bx-store-cat-top">
-                    <span class="bx-store-cat-icon" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="m9 10 2 2 4-4"/></svg>
-                    </span>
-                    <span class="bx-tag-chip is-accent">ACTIVE</span>
+        <!-- Skills Shelf -->
+        <section class="bx-store-shelf" aria-labelledby="shelf-skills-title">
+            <div class="bx-store-shelf-head">
+                <h2 id="shelf-skills-title">Skills</h2>
+                <a class="bx-store-see-all" id="store-skills-link" href="/store/skills/">See all →</a>
+            </div>
+            <div id="shelf-skills-body">
+                <div class="bx-store-shelf-loading">
+                    <span class="bx-live-dot"></span>
+                    <span>Loading skills…</span>
                 </div>
-                <div>
-                    <h2 class="bx-store-cat-title">Skills</h2>
-                </div>
-                <p class="bx-store-cat-desc">
-                    Community Skills v2 Markdown playbooks that teach your BoxxyClaw characters specialized workflows on demand with zero overhead when off.
-                </p>
-                <div class="bx-store-cat-foot">
-                    <span class="bx-store-cat-count" id="store-skills-count">Loading catalog...</span>
-                    <span class="bx-store-cat-action">Browse Skills →</span>
-                </div>
-            </a>
-        </div>
+            </div>
+        </section>
 
         <div class="bx-card bx-store-cta-box">
             <div class="bx-store-cta-copy">
-                <h2>Want to publish your own character, theme, or skill?</h2>
-                <p>Boxxy Store is open-source and PR-driven. Submit a Characters v2, Themes v2, or Skills v2 package directly on GitHub.</p>
+                <h2>Publish to Boxxy Store</h2>
+                <p>Open-source and PR-driven — submit a character, theme, or skill on GitHub.</p>
             </div>
             <a class="bx-tactile-btn" href="{{ config.extra.store_repo_url }}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
                 <span>Submit via GitHub ↗</span>
@@ -88,37 +68,254 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
-    const storeBase = "{{ config.extra.store_base_url | safe }}".replace(/\/+$/, "");
-    const countEl = document.getElementById("store-characters-count");
-    const themesCountEl = document.getElementById("store-themes-count");
-    const skillsCountEl = document.getElementById("store-skills-count");
-    try {
-        const res = await fetch(`${storeBase}/v1/store.json`, { cache: "no-cache" });
+    const STORE_BASE = "{{ config.extra.store_base_url | safe }}".replace(/\/+$/, "");
+    const STORE_REPO_URL = "{{ config.extra.store_repo_url | safe }}";
+    const KNOWN_STORE_ORIGINS = [
+        "https://store.boxxy.dev",
+        "https://boxxy-dev.github.io/boxxy-store",
+    ];
+    const MAX_LATEST = 4;
+
+    const SKILL_CATEGORY_META = {
+        development: { label: "Development", accent: "#7ec868" },
+        devops: { label: "DevOps", accent: "#7dc4e4" },
+        linux: { label: "Linux", accent: "#f5b971" },
+        workflow: { label: "Workflow", accent: "#c6a0f6" },
+        productivity: { label: "Productivity", accent: "#8bd5ca" },
+        security: { label: "Security", accent: "#ed8796" },
+        creative: { label: "Creative", accent: "#f5a97f" },
+    };
+
+    const SKILL_CATEGORY_ICONS = {
+        development: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+        devops: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>`,
+        linux: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+        workflow: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>`,
+        productivity: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+        security: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+        creative: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>`,
+    };
+
+    const escapeHtml = (unsafe) => String(unsafe ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+    const sanitizeColor = (raw, fallback = "#7ec868") =>
+        /^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/.test(String(raw ?? "").trim())
+            ? String(raw).trim().toLowerCase()
+            : fallback;
+
+    const resolveStoreUrl = (url) => {
+        const raw = String(url ?? "").trim();
+        if (!raw) return "";
+        for (const origin of KNOWN_STORE_ORIGINS) {
+            if (STORE_BASE !== origin && raw.startsWith(origin + "/")) {
+                return STORE_BASE + raw.slice(origin.length);
+            }
+        }
+        return raw;
+    };
+
+    const parseUpdatedTime = (item) => {
+        const ts = Date.parse(item?.updated_at ?? "");
+        return Number.isFinite(ts) ? ts : 0;
+    };
+
+    const pickLatest = (items, limit = MAX_LATEST) => {
+        if (!Array.isArray(items)) return [];
+        return items
+            .map((item, idx) => ({ item, idx, ts: parseUpdatedTime(item) }))
+            .sort((a, b) => (b.ts - a.ts) || (a.idx - b.idx))
+            .slice(0, limit)
+            .map((entry) => entry.item);
+    };
+
+    const renderThemeMiniMockup = (item) => {
+        const c = item.colors || {};
+        const styleVars = [
+            `--tm-win-bg:${sanitizeColor(c.window_bg, "#1d1d20")}`,
+            `--tm-win-fg:${sanitizeColor(c.window_fg, "#f2f4f2")}`,
+            `--tm-side-bg:${sanitizeColor(c.sidebar_bg, "#2e2e32")}`,
+            `--tm-side-fg:${sanitizeColor(c.sidebar_fg, "#f2f4f2")}`,
+            `--tm-card-bg:${sanitizeColor(c.card_bg, "#26262a")}`,
+            `--tm-card-fg:${sanitizeColor(c.card_fg, "#f2f4f2")}`,
+            `--tm-hdr-bg:${sanitizeColor(c.headerbar_bg, "#1d1d20")}`,
+            `--tm-hdr-fg:${sanitizeColor(c.headerbar_fg, "#f2f4f2")}`,
+            `--tm-acc:${sanitizeColor(c.accent, "#7ec868")}`,
+            `--tm-acc-fg:${sanitizeColor(c.accent_fg, "#0d140a")}`,
+            `--tm-sec:${sanitizeColor(c.secondary, "#7dc4e4")}`,
+            `--tm-sec-fg:${sanitizeColor(c.secondary_fg, "#0b1620")}`,
+            `--tm-hi:${sanitizeColor(c.highlight, "#f5b971")}`,
+            `--tm-hi-fg:${sanitizeColor(c.highlight_fg, "#201407")}`,
+            `--tm-ink:${sanitizeColor(c.ink_border, "#050505")}`,
+            `--tm-shd:${sanitizeColor(c.shadow, "#050505")}`,
+        ].join(";");
+
+        return `
+            <div class="bx-theme-mockup" style="${styleVars}" aria-hidden="true">
+                <div class="bx-tm-header">
+                    <div class="bx-tm-tabs">
+                        <span class="bx-tm-tab is-active">boxxy</span>
+                        <span class="bx-tm-tab">logs</span>
+                    </div>
+                    <div class="bx-tm-winbtns">
+                        <span class="bx-tm-winbtn"></span>
+                        <span class="bx-tm-winbtn"></span>
+                    </div>
+                </div>
+                <div class="bx-tm-body">
+                    <div class="bx-tm-sidebar">
+                        <span class="bx-tm-row is-active"></span>
+                        <span class="bx-tm-row"></span>
+                        <span class="bx-tm-row is-short"></span>
+                        <span class="bx-tm-pill is-sec">CLAW</span>
+                    </div>
+                    <div class="bx-tm-canvas">
+                        <div class="bx-tm-card">
+                            <span class="bx-tm-line is-title"></span>
+                            <span class="bx-tm-line"></span>
+                            <div class="bx-tm-actions">
+                                <span class="bx-tm-btn is-acc">Apply</span>
+                                <span class="bx-tm-btn is-hi">New</span>
+                                <span class="bx-tm-btn is-sec">Tag</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    };
+
+    const renderThemeDots = (item) => {
+        const dots = Array.isArray(item.preview_dots) && item.preview_dots.length === 4
+            ? item.preview_dots
+            : [item.colors?.window_bg, item.colors?.accent, item.colors?.secondary, item.colors?.highlight];
+        return dots
+            .map((hex) => `<span class="bx-theme-dot" style="background-color:${sanitizeColor(hex)};" title="${escapeHtml(hex)}"></span>`)
+            .join("");
+    };
+
+    const renderCharacterCard = (item) => {
+        const accent = sanitizeColor(item.accent_color);
+        const portraitUrl = resolveStoreUrl(item.assets?.portrait_url);
+        const href = `/store/characters/#${encodeURIComponent(item.slug)}`;
+
+        return `
+            <a class="bx-char-card" href="${href}" style="--char-accent: ${accent};">
+                <div class="bx-char-banner-wrap">
+                    <img class="bx-char-banner" src="${escapeHtml(portraitUrl)}" alt="${escapeHtml(item.display_name)}" loading="lazy">
+                    ${item.universe ? `<span class="bx-char-universe-badge">${escapeHtml(item.universe)}</span>` : ""}
+                </div>
+                <div class="bx-char-body">
+                    <h3 class="bx-char-name">${escapeHtml(item.display_name)}</h3>
+                    ${item.duties ? `<div class="bx-char-duties">${escapeHtml(item.duties)}</div>` : ""}
+                </div>
+            </a>
+        `;
+    };
+
+    const renderThemeCard = (item) => {
+        const accent = sanitizeColor(item.colors?.accent);
+        const authors = Array.isArray(item.authors) ? item.authors.join(", ") : "";
+        const href = `/store/themes/#${encodeURIComponent(item.slug)}`;
+
+        return `
+            <a class="bx-char-card bx-theme-card" href="${href}" style="--char-accent: ${accent};">
+                <div class="bx-char-banner-wrap bx-theme-banner-wrap">
+                    ${renderThemeMiniMockup(item)}
+                </div>
+                <div class="bx-char-body">
+                    <div class="bx-char-title-row">
+                        <h3 class="bx-char-name">${escapeHtml(item.name || item.display_name)}</h3>
+                        <div class="bx-theme-dots">${renderThemeDots(item)}</div>
+                    </div>
+                    ${authors ? `<div class="bx-store-card-sub">by ${escapeHtml(authors)}</div>` : ""}
+                </div>
+            </a>
+        `;
+    };
+
+    const renderSkillCard = (item) => {
+        const catMeta = SKILL_CATEGORY_META[item.category] || { label: item.category || "Skill", accent: "#7ec868" };
+        const iconSvg = SKILL_CATEGORY_ICONS[item.category] || SKILL_CATEGORY_ICONS.workflow;
+        const authors = Array.isArray(item.authors) ? item.authors.join(", ") : "";
+        const href = `/store/skills/#${encodeURIComponent(item.slug)}`;
+
+        return `
+            <a class="bx-char-card bx-skill-card" href="${href}" style="--char-accent: ${catMeta.accent};">
+                <div class="bx-skill-card-head">
+                    <span class="bx-skill-icon-badge" aria-hidden="true">${iconSvg}</span>
+                    <span class="bx-skill-cat-pill">${escapeHtml(item.category_name || catMeta.label)}</span>
+                </div>
+                <div class="bx-char-body">
+                    <h3 class="bx-char-name">${escapeHtml(item.display_name || item.name)}</h3>
+                    ${authors ? `<div class="bx-store-card-sub">by ${escapeHtml(authors)}</div>` : ""}
+                </div>
+            </a>
+        `;
+    };
+
+    const fetchJson = async (url) => {
+        const res = await fetch(url, { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const count = data?.categories?.characters?.count;
-        if (typeof count === "number") {
-            countEl.textContent = `${count} character${count === 1 ? "" : "s"} available`;
-        } else {
-            countEl.textContent = "Community catalog";
+        return res.json();
+    };
+
+    const renderShelf = ({ result, linkEl, bodyEl, plural, renderCard, submitAnchor }) => {
+        if (result.status !== "fulfilled") {
+            bodyEl.innerHTML = `<div class="bx-store-shelf-empty"><span>Could not load ${plural}.</span></div>`;
+            return;
         }
-        const themesCount = data?.categories?.themes?.count;
-        if (typeof themesCount === "number") {
-            themesCountEl.textContent = `${themesCount} theme${themesCount === 1 ? "" : "s"} available`;
-        } else {
-            themesCountEl.textContent = "Community catalog";
+
+        const items = Array.isArray(result.value?.items) ? result.value.items : [];
+        if (items.length > 0) {
+            linkEl.textContent = `See all (${items.length}) →`;
         }
-        const skillsCount = data?.categories?.skills?.count;
-        if (typeof skillsCount === "number") {
-            skillsCountEl.textContent = `${skillsCount} skill${skillsCount === 1 ? "" : "s"} available`;
-        } else {
-            skillsCountEl.textContent = "Community catalog";
+
+        if (items.length === 0) {
+            bodyEl.innerHTML = `<p class="bx-store-shelf-empty">No ${plural} published yet.</p>`;
+            return;
         }
-    } catch (_) {
-        countEl.textContent = "Community catalog";
-        themesCountEl.textContent = "Community catalog";
-        skillsCountEl.textContent = "Community catalog";
-    }
+
+        const latest = pickLatest(items, MAX_LATEST);
+        bodyEl.innerHTML = `<div class="bx-store-shelf-grid">${latest.map(renderCard).join("")}</div>`;
+    };
+
+    const [charsRes, themesRes, skillsRes] = await Promise.allSettled([
+        fetchJson(`${STORE_BASE}/v1/characters.json`),
+        fetchJson(`${STORE_BASE}/v1/themes.json`),
+        fetchJson(`${STORE_BASE}/v1/skills.json`),
+    ]);
+
+    renderShelf({
+        result: charsRes,
+        linkEl: document.getElementById("store-characters-link"),
+        bodyEl: document.getElementById("shelf-characters-body"),
+        plural: "characters",
+        renderCard: renderCharacterCard,
+        submitAnchor: "",
+    });
+
+    renderShelf({
+        result: themesRes,
+        linkEl: document.getElementById("store-themes-link"),
+        bodyEl: document.getElementById("shelf-themes-body"),
+        plural: "themes",
+        renderCard: renderThemeCard,
+        submitAnchor: "#submitting-a-theme",
+    });
+
+    renderShelf({
+        result: skillsRes,
+        linkEl: document.getElementById("store-skills-link"),
+        bodyEl: document.getElementById("shelf-skills-body"),
+        plural: "skills",
+        renderCard: renderSkillCard,
+        submitAnchor: "#submitting-a-skill",
+    });
 });
 </script>
 {% endblock content %}

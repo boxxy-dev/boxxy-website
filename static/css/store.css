@@ -4,7 +4,7 @@
 
 .bx-store-page {
     flex: 1;
-    padding: 48px 0 72px;
+    padding: 32px 0 72px;
 }
 
 .bx-store-container {
@@ -150,7 +150,6 @@ a.bx-store-cat-card:active {
 
 /* Contribute Banner */
 .bx-store-cta-box {
-    max-width: 1080px;
     margin: 0 auto;
     padding: 20px 24px;
     display: flex;
@@ -1257,5 +1256,204 @@ a.bx-store-cat-card:active {
 
     .bx-skill-modal-head-bar {
         padding: 18px;
+    }
+}
+
+/* ==========================================================================
+   Boxxy Store — Centered Borderless Category Sub-Nav
+   ========================================================================== */
+
+.bx-store-subnav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.bx-store-subnav-link {
+    position: relative;
+    padding: 0 2px 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--prose-muted);
+    transition: color 120ms ease;
+}
+
+.bx-store-subnav-link:hover {
+    color: var(--window-fg);
+}
+
+.bx-store-subnav-link.is-active {
+    color: var(--accent);
+}
+
+.bx-store-subnav-link.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: var(--accent);
+    border-radius: 2px;
+}
+
+/* ==========================================================================
+   Boxxy Store — Hub Category Shelves (Latest 4 Updated Items per Category)
+   ========================================================================== */
+
+.bx-store-shelf {
+    margin-bottom: 38px;
+}
+
+.bx-store-shelf-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.bx-store-shelf-head h2 {
+    font-family: 'Lexend', sans-serif;
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--window-fg);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.bx-store-see-all {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--prose-muted);
+    white-space: nowrap;
+    transition: color 120ms ease;
+}
+
+.bx-store-see-all:hover {
+    color: var(--accent);
+}
+
+.bx-store-shelf-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.bx-store-shelf-grid .bx-char-card {
+    text-decoration: none;
+}
+
+.bx-store-shelf-grid .bx-char-body {
+    padding: 12px 14px 13px;
+    gap: 4px;
+}
+
+.bx-store-shelf-grid .bx-char-name {
+    font-size: 0.96rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bx-store-shelf-grid .bx-char-title-row {
+    align-items: center;
+    gap: 8px;
+}
+
+.bx-store-shelf-grid .bx-char-duties {
+    font-size: 0.76rem;
+    margin-top: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bx-store-card-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--prose-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bx-store-shelf-grid .bx-theme-banner-wrap {
+    padding: 10px;
+}
+
+.bx-store-shelf-grid .bx-tm-header {
+    padding: 5px 8px;
+}
+
+.bx-store-shelf-grid .bx-tm-tab {
+    font-size: 0.54rem;
+    padding: 1px 6px;
+}
+
+.bx-store-shelf-grid .bx-tm-sidebar {
+    padding: 7px 6px;
+    gap: 5px;
+}
+
+.bx-store-shelf-grid .bx-tm-canvas {
+    padding: 7px;
+}
+
+.bx-store-shelf-grid .bx-tm-card {
+    padding: 7px 8px;
+    gap: 5px;
+}
+
+.bx-store-shelf-grid .bx-tm-btn {
+    font-size: 0.5rem;
+    padding: 1px 5px;
+}
+
+.bx-store-shelf-grid .bx-skill-card-head {
+    padding: 12px 14px;
+}
+
+.bx-store-shelf-grid .bx-skill-icon-badge {
+    width: 34px;
+    height: 34px;
+}
+
+.bx-store-shelf-empty {
+    margin: 0;
+    padding: 4px 0;
+    color: var(--prose-muted);
+    font-size: 0.86rem;
+}
+
+.bx-store-shelf-loading {
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--prose-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+}
+
+@media (max-width: 1040px) {
+    .bx-store-shelf-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .bx-store-shelf-grid {
+        grid-template-columns: 1fr;
     }
 }

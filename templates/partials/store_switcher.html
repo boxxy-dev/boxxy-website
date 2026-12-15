@@ -1,0 +1,7 @@
+{% set store_path = current_path | default(value="/store/") %}
+<nav class="bx-store-subnav" aria-label="Store categories">
+    <a class="bx-store-subnav-link{% if store_path == '/store/' %} is-active{% endif %}" href="/store/"{% if store_path == '/store/' %} aria-current="page"{% endif %}>Overview</a>
+    <a class="bx-store-subnav-link{% if store_path == '/store/characters/' %} is-active{% endif %}" href="/store/characters/"{% if store_path == '/store/characters/' %} aria-current="page"{% endif %}>Characters</a>
+    <a class="bx-store-subnav-link{% if store_path == '/store/themes/' %} is-active{% endif %}" href="/store/themes/"{% if store_path == '/store/themes/' %} aria-current="page"{% endif %}>Themes</a>
+    <a class="bx-store-subnav-link{% if store_path == '/store/skills/' %} is-active{% endif %}" href="/store/skills/"{% if store_path == '/store/skills/' %} aria-current="page"{% endif %}>Skills</a>
+</nav>

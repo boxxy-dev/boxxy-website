@@ -142,6 +142,15 @@ kbd {
     color: var(--accent);
 }
 
+.bx-page-kicker {
+    text-align: center;
+    margin: 0 auto 24px;
+}
+
+.bx-page-kicker h1 {
+    margin: 0;
+}
+
 .bx-dot-sep {
     color: #55575e;
     margin: 0 0.35rem;
@@ -2054,7 +2063,7 @@ pre:hover .pre-copy-btn,
    BOXXY NEWS (`/news/`) & NEWSROOM (`/newsroom/`)
    ========================================================================== */
 .bx-news-page {
-    padding: 52px 0 72px;
+    padding: 32px 0 72px;
 }
 
 .bx-news-container {

@@ -9,18 +9,8 @@
 {% block content %}
 <main class="bx-store-page">
     <div class="bx-store-container">
-        <div class="bx-store-subbar">
-            <div class="bx-store-subbar-left">
-                <a class="bx-store-back" href="/store">← Back to Store</a>
-                <h1>Skills</h1>
-                <p class="bx-store-subbar-lead">Browse community-built Skills v2 playbooks that teach your BoxxyClaw characters specialized workflows.</p>
-            </div>
-            <div class="bx-store-subbar-actions">
-                <a class="bx-tactile-btn" href="{{ config.extra.store_repo_url }}/blob/main/CONTRIBUTING.md#submitting-a-skill" target="_blank" rel="noopener">
-                    <span>Submit Skill ↗</span>
-                </a>
-            </div>
-        </div>
+        <h1 class="is-sr-only">Skills — Boxxy Store</h1>
+        {% include "partials/store_switcher.html" %}
 
         <div class="bx-store-controls" id="store-controls" style="display: none;">
             <div class="bx-store-search-row">
@@ -36,6 +26,9 @@
                         autocomplete="off"
                     >
                 </div>
+                <a class="bx-tactile-btn bx-store-toggle-btn" href="{{ config.extra.store_repo_url }}/blob/main/CONTRIBUTING.md#submitting-a-skill" target="_blank" rel="noopener">
+                    Submit ↗
+                </a>
             </div>
             <div class="bx-store-pills" id="category-pills" role="tablist" aria-label="Filter by category"></div>
         </div>
