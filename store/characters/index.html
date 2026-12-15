@@ -62,18 +62,15 @@
     
 <main class="bx-store-page">
     <div class="bx-store-container">
-        <div class="bx-store-subbar">
-            <div class="bx-store-subbar-left">
-                <a class="bx-store-back" href="/store">← Back to Store</a>
-                <h1>Characters</h1>
-                <p class="bx-store-subbar-lead">Download community-built BoxxyClaw v2 characters and drop them straight into Boxxy Terminal.</p>
-            </div>
-            <div class="bx-store-subbar-actions">
-                <a class="bx-tactile-btn" href="https:&#x2F;&#x2F;github.com&#x2F;boxxy-dev&#x2F;boxxy-store/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
-                    <span>Submit Character ↗</span>
-                </a>
-            </div>
-        </div>
+        <h1 class="is-sr-only">Characters — Boxxy Store</h1>
+        
+<nav class="bx-store-subnav" aria-label="Store categories">
+    <a class="bx-store-subnav-link" href="/store/">Overview</a>
+    <a class="bx-store-subnav-link is-active" href="/store/characters/" aria-current="page">Characters</a>
+    <a class="bx-store-subnav-link" href="/store/themes/">Themes</a>
+    <a class="bx-store-subnav-link" href="/store/skills/">Skills</a>
+</nav>
+
 
         <div class="bx-store-controls" id="store-controls" style="display: none;">
             <div class="bx-store-search-row">
@@ -92,6 +89,9 @@
                 <button type="button" id="group-toggle" class="bx-tactile-btn bx-store-toggle-btn" aria-pressed="false">
                     Group by Universe
                 </button>
+                <a class="bx-tactile-btn bx-store-toggle-btn" href="https:&#x2F;&#x2F;github.com&#x2F;boxxy-dev&#x2F;boxxy-store/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
+                    Submit ↗
+                </a>
             </div>
             <div class="bx-store-pills" id="universe-pills" role="tablist" aria-label="Filter by universe"></div>
         </div>
