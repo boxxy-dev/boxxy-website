@@ -513,18 +513,43 @@ function bxSelectSibling(el, cls) {
 <tr><td style="text-align: left"><strong>Popovers &amp; Dialog Sheets</strong> (<code>popover &gt; contents</code>, <code>dialog sheet</code>)</td><td style="text-align: left"><strong>Yes</strong></td><td style="text-align: left"><code>4px 5px 0px @boxxy_shadow</code></td><td style="text-align: left">Highest elevation layer floating above the window canvas.</td></tr>
 </tbody></table>
 <hr />
-<h2 id="community-theme-toml-api-specification"><a class="zola-anchor" href="#community-theme-toml-api-specification" aria-label="Anchor link for: community-theme-toml-api-specification">🔗</a>Community Theme <code>.toml</code> API Specification</h2>
-<p>Users and community authors can drop <code>.toml</code> files into <code>~/.config/boxxy-terminal/themes/</code> (or <code>$BOXXY_CONFIG_DIR/themes/</code>). On first launch, Boxxy seeds <code>README.md</code>, <code>cotton-candy.toml</code>, and <code>bauhaus.toml</code> into this folder. While <strong>Preferences → Themes</strong> is open, Boxxy polls the folder every 500 ms (using a zero-I/O <code>(filename, mtime, size)</code> metadata stamp) and live-reloads any edits immediately.</p>
-<h3 id="full-toml-schema"><a class="zola-anchor" href="#full-toml-schema" aria-label="Anchor link for: full-toml-schema">🔗</a>Full <code>.toml</code> Schema</h3>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="toml"><span class="giallo-l"><span style="color: #9399B2;">[</span><span>meta</span><span style="color: #9399B2;">]</span></span>
-<span class="giallo-l"><span>name</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;Cotton Candy&quot;</span><span style="color: #9399B2;font-style: italic;">                                         # Optional (defaults to filename stem with spaces)</span></span>
-<span class="giallo-l"><span>author</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;nukeop&quot;</span><span style="color: #9399B2;font-style: italic;">                                             # Optional (defaults to &quot;community&quot;)</span></span>
-<span class="giallo-l"><span>description</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;Soft pastels in baby pink, sky blue, and lemon candy&quot;</span><span style="color: #9399B2;font-style: italic;"> # Optional (defaults to &quot;&quot;)</span></span>
-<span class="giallo-l"><span>mode</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;light&quot;</span><span style="color: #9399B2;font-style: italic;">                                                # Optional: &quot;light&quot; or &quot;dark&quot; (auto-detected from window_bg WCAG luminance if omitted)</span></span>
-<span class="giallo-l"><span>tags</span><span style="color: #94E2D5;"> =</span><span style="color: #9399B2;"> [</span><span style="color: #A6E3A1;">&quot;pastel&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;pink&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;cute&quot;</span><span style="color: #9399B2;">]</span><span style="color: #9399B2;font-style: italic;">                             # Optional: up to 6 tags (first 3 shown as pills in Preferences)</span></span>
+<h2 id="community-themes-v2-package-api"><a class="zola-anchor" href="#community-themes-v2-package-api" aria-label="Anchor link for: community-themes-v2-package-api">🔗</a>Community Themes v2 Package API</h2>
+<p>Users and community authors can install curated themes in one click from the <a href="/store/themes/">Boxxy Store</a> or drop <strong>Themes v2</strong> package folders into <code>~/.config/boxxy-terminal/themes/</code> (or <code>~/.var/app/dev.boxxy.BoxxyTerminal/config/boxxy-terminal/themes/</code> on Flatpak, or <code>$BOXXY_CONFIG_DIR/themes/</code>). While <strong>Preferences → Themes</strong> is open, Boxxy polls the folder every 500 ms (using a zero-I/O metadata stamp) and live-reloads any edits immediately.</p>
+<h3 id="directory-layout"><a class="zola-anchor" href="#directory-layout" aria-label="Anchor link for: directory-layout">🔗</a>Directory Layout</h3>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>~/.config/boxxy-terminal/themes/</span></span>
+<span class="giallo-l"><span>├── README.md                  # Auto-synced quickstart reference</span></span>
+<span class="giallo-l"><span>├── legacy-theme.toml          # Legacy v1 flat file (still supported as schema_version = 1)</span></span>
+<span class="giallo-l"><span>└── &lt;slug&gt;/                    # Themes v2 package folder (lowercase kebab-case, e.g. cotton-candy/)</span></span>
+<span class="giallo-l"><span>    ├── manifest.toml          # Package metadata, SemVer version, authors, tags &amp; optional pairing</span></span>
+<span class="giallo-l"><span>    ├── THEME.toml             # Stable UUIDv4 id, display name, mode &amp; [colors]</span></span>
+<span class="giallo-l"><span>    ├── custom.toml            # Optional local user overrides (preserved across Store updates)</span></span>
+<span class="giallo-l"><span>    └── LICENSE                # Optional license text</span></span></code></pre>
+<ul>
+<li><strong>Reserved slugs:</strong> <code>boxxy-dark</code> and <code>boxxy-light</code> are reserved for official built-in themes and cannot be shadowed.</li>
+<li><strong>Zero-image previews:</strong> Themes require no screenshot assets—both Boxxy Terminal's native Store UI and <a href="/store/themes/">boxxy.dev/store/themes/</a> render live mini-window previews directly from the resolved color tokens.</li>
+<li><strong>Publishing to Boxxy Store:</strong> Follow the <a rel="external" href="https://github.com/boxxy-dev/boxxy-store/blob/main/CONTRIBUTING.md#submitting-a-theme">Boxxy Store Theme Submission Guide</a> to open a PR and make your theme installable and auto-updatable for everyone.</li>
+</ul>
+<h3 id="manifest-toml-schema-package-metadata"><a class="zola-anchor" href="#manifest-toml-schema-package-metadata" aria-label="Anchor link for: manifest-toml-schema-package-metadata">🔗</a><code>manifest.toml</code> Schema (Package Metadata)</h3>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="toml"><span class="giallo-l"><span>schema_version</span><span style="color: #94E2D5;"> =</span><span style="color: #FAB387;"> 2</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;">[</span><span>package</span><span style="color: #9399B2;">]</span></span>
+<span class="giallo-l"><span>version</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;1.0.0&quot;</span><span style="color: #9399B2;font-style: italic;">                                              # Required SemVer</span></span>
+<span class="giallo-l"><span>authors</span><span style="color: #94E2D5;"> =</span><span style="color: #9399B2;"> [</span><span style="color: #A6E3A1;">&quot;nukeop&quot;</span><span style="color: #9399B2;">]</span><span style="color: #9399B2;font-style: italic;">                                           # Required in Store</span></span>
+<span class="giallo-l"><span>description</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;Soft pastels in baby pink, sky blue, and lemon candy.&quot;</span><span style="color: #9399B2;font-style: italic;"> # Max 160 chars in Store</span></span>
+<span class="giallo-l"><span>license</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;MIT&quot;</span><span style="color: #9399B2;font-style: italic;">                                                # Required in Store</span></span>
+<span class="giallo-l"><span>homepage</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;https://example.com/cotton-candy&quot;</span><span style="color: #9399B2;font-style: italic;">                  # Optional (https:// only in Store)</span></span>
+<span class="giallo-l"><span>tags</span><span style="color: #94E2D5;"> =</span><span style="color: #9399B2;"> [</span><span style="color: #A6E3A1;">&quot;pastel&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;pink&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;light&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;cute&quot;</span><span style="color: #9399B2;">]</span><span style="color: #9399B2;font-style: italic;">                     # 1 to 6 lowercase kebab-case tags</span></span>
+<span class="giallo-l"><span>min_boxxy_version</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;0.1.0&quot;</span><span style="color: #9399B2;font-style: italic;">                                    # Optional SemVer floor</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;">[</span><span>pairing</span><span style="color: #9399B2;">]</span><span style="color: #9399B2;font-style: italic;">                                                      # Optional section</span></span>
+<span class="giallo-l"><span>recommended_palette</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;Bauhaus Light&quot;</span><span style="color: #9399B2;font-style: italic;">                          # Optional terminal ANSI palette hint</span></span></code></pre><h3 id="theme-toml-schema-identity-color-tokens"><a class="zola-anchor" href="#theme-toml-schema-identity-color-tokens" aria-label="Anchor link for: theme-toml-schema-identity-color-tokens">🔗</a><code>THEME.toml</code> Schema (Identity &amp; Color Tokens)</h3>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="toml"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Stable identity — auto-generated UUIDv4 locally if omitted; required &amp; unique in Store</span></span>
+<span class="giallo-l"><span>id</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;a1b4c720-8e3f-4d19-9c2a-5f6e7d8c9b05&quot;</span></span>
+<span class="giallo-l"><span>name</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;Cotton Candy&quot;</span></span>
+<span class="giallo-l"><span>mode</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;light&quot;</span><span style="color: #9399B2;font-style: italic;">                                                 # &quot;light&quot; or &quot;dark&quot; (required in Store; auto-detected locally if omitted)</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span style="color: #9399B2;">[</span><span>colors</span><span style="color: #9399B2;">]</span></span>
-<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># --- REQUIRED (5 fields) ---</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># --- REQUIRED (5 fields — strict #RRGGBB hex) ---</span></span>
 <span class="giallo-l"><span>window_bg</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#fff5f8&quot;</span></span>
 <span class="giallo-l"><span>window_fg</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span></span>
 <span class="giallo-l"><span>accent</span><span style="color: #94E2D5;">    =</span><span style="color: #A6E3A1;"> &quot;#ff7eb6&quot;</span></span>
@@ -544,8 +569,12 @@ function bxSelectSibling(el, cls) {
 <span class="giallo-l"><span>secondary_fg</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `contrast_fg_for_hex(secondary)`</span></span>
 <span class="giallo-l"><span>highlight_fg</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `contrast_fg_for_hex(highlight)`</span></span>
 <span class="giallo-l"><span>ink_border</span><span style="color: #94E2D5;">   =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to &quot;#07080c&quot; (dark mode) or &quot;#111418&quot; (light mode)</span></span>
-<span class="giallo-l"><span>shadow</span><span style="color: #94E2D5;">       =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `ink_border`</span></span></code></pre><h3 id="automatic-surface-foreground-fallback-chain"><a class="zola-anchor" href="#automatic-surface-foreground-fallback-chain" aria-label="Anchor link for: automatic-surface-foreground-fallback-chain">🔗</a>Automatic Surface &amp; Foreground Fallback Chain</h3>
-<p>A valid community theme requires <strong>5 core colors</strong> (<code>window_bg</code>, <code>window_fg</code>, <code>accent</code>, <code>secondary</code>, <code>highlight</code>). All secondary surfaces, ink borders, and readable foreground tokens derive automatically in <code>parse_community_theme_toml()</code>:</p>
+<span class="giallo-l"><span>shadow</span><span style="color: #94E2D5;">       =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `ink_border`</span></span></code></pre>
+<blockquote>
+<p><strong>Legacy v1 Compatibility:</strong> Existing flat <code>&lt;slug&gt;.toml</code> files using <code>[meta]</code> and <code>[colors]</code> continue to load seamlessly as <code>schema_version = 1</code>. When both <code>&lt;slug&gt;/</code> (v2) and <code>&lt;slug&gt;.toml</code> (v1) exist, the v2 package folder takes precedence.</p>
+</blockquote>
+<h3 id="automatic-surface-foreground-fallback-chain"><a class="zola-anchor" href="#automatic-surface-foreground-fallback-chain" aria-label="Anchor link for: automatic-surface-foreground-fallback-chain">🔗</a>Automatic Surface &amp; Foreground Fallback Chain</h3>
+<p>A valid theme requires <strong>5 core colors</strong> (<code>window_bg</code>, <code>window_fg</code>, <code>accent</code>, <code>secondary</code>, <code>highlight</code>). All secondary surfaces, ink borders, and readable foreground tokens derive automatically:</p>
 <pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>window_bg ──┬──► sidebar_bg ──┬──► headerbar_bg</span></span>
 <span class="giallo-l"><span>            │                 └──► popover_bg</span></span>
 <span class="giallo-l"><span>            └──► card_bg</span></span>
@@ -560,8 +589,8 @@ function bxSelectSibling(el, cls) {
 <span class="giallo-l"></span>
 <span class="giallo-l"><span>mode (is_dark) ► ink_border (#07080c if dark, #111418 if light) ──► shadow</span></span></code></pre><h3 id="security-validation-sanitize-hex-color"><a class="zola-anchor" href="#security-validation-sanitize-hex-color" aria-label="Anchor link for: security-validation-sanitize-hex-color">🔗</a>Security &amp; Validation (<code>sanitize_hex_color</code>)</h3>
 <ul>
-<li>Every color string in <code>[colors]</code> (and any user <code>custom_accent_color</code>) is validated through <code>sanitize_hex_color(raw: &amp;str) -&gt; Option&lt;String&gt;</code>.</li>
-<li>Only exact 6-digit (<code>#RRGGBB</code>) or opaque 8-digit (<code>#RRGGBBFF</code>, normalized to <code>#rrggbb</code>) ASCII hexadecimal strings are accepted; translucent <code>#RRGGBBAA</code> strings are rejected so solid surface tokens can never become invisible.</li>
+<li>Every color string in <code>[colors]</code> (and any user <code>custom_accent_color</code> or <code>custom.toml</code> override) is validated through <code>sanitize_hex_color(raw: &amp;str) -&gt; Option&lt;String&gt;</code>.</li>
+<li>Only exact 6-digit (<code>#RRGGBB</code>) or opaque 8-digit (<code>#RRGGBBFF</code>, normalized to <code>#rrggbb</code>) ASCII hexadecimal strings are accepted locally (and strict <code>#RRGGBB</code> in Boxxy Store CI); translucent <code>#RRGGBBAA</code> strings are rejected so solid surface tokens can never become invisible.</li>
 <li>Any invalid hex or CSS injection attempt (e.g., <code>#ffffff; @import ...</code> or arbitrary CSS rules) returns <code>None</code>, guaranteeing community themes can never break widget geometry or inject arbitrary CSS.</li>
 </ul>
 
@@ -709,12 +738,20 @@ function bxSelectSibling(el, cls) {
                 </li>
             
                 <li>
-                    <a href="#community-theme-toml-api-specification" data-toc-link="community-theme-toml-api-specification" class="">Community Theme .toml API Specification</a>
+                    <a href="#community-themes-v2-package-api" data-toc-link="community-themes-v2-package-api" class="">Community Themes v2 Package API</a>
                     
                         <ul class="bx-toc-sublist">
                             
                                 <li>
-                                    <a href="#full-toml-schema" data-toc-link="full-toml-schema">Full .toml Schema</a>
+                                    <a href="#directory-layout" data-toc-link="directory-layout">Directory Layout</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="#manifest-toml-schema-package-metadata" data-toc-link="manifest-toml-schema-package-metadata">manifest.toml Schema (Package Metadata)</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="#theme-toml-schema-identity-color-tokens" data-toc-link="theme-toml-schema-identity-color-tokens">THEME.toml Schema (Identity &amp; Color Tokens)</a>
                                 </li>
                             
                                 <li>

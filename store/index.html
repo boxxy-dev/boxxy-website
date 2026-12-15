@@ -106,12 +106,31 @@
                     <span class="bx-store-cat-action">Browse Themes →</span>
                 </div>
             </a>
+
+            <a class="bx-store-cat-card" href="/store/skills">
+                <div class="bx-store-cat-top">
+                    <span class="bx-store-cat-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="m9 10 2 2 4-4"/></svg>
+                    </span>
+                    <span class="bx-tag-chip is-accent">ACTIVE</span>
+                </div>
+                <div>
+                    <h2 class="bx-store-cat-title">Skills</h2>
+                </div>
+                <p class="bx-store-cat-desc">
+                    Community Skills v2 Markdown playbooks that teach your BoxxyClaw characters specialized workflows on demand with zero overhead when off.
+                </p>
+                <div class="bx-store-cat-foot">
+                    <span class="bx-store-cat-count" id="store-skills-count">Loading catalog...</span>
+                    <span class="bx-store-cat-action">Browse Skills →</span>
+                </div>
+            </a>
         </div>
 
         <div class="bx-card bx-store-cta-box">
             <div class="bx-store-cta-copy">
-                <h2>Want to publish your own character or theme?</h2>
-                <p>Boxxy Store is open-source and PR-driven. Submit a Characters v2 or Themes v2 package directly on GitHub.</p>
+                <h2>Want to publish your own character, theme, or skill?</h2>
+                <p>Boxxy Store is open-source and PR-driven. Submit a Characters v2, Themes v2, or Skills v2 package directly on GitHub.</p>
             </div>
             <a class="bx-tactile-btn" href="https:&#x2F;&#x2F;github.com&#x2F;boxxy-dev&#x2F;boxxy-store/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
                 <span>Submit via GitHub ↗</span>
@@ -125,6 +144,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const storeBase = "https://boxxy-dev.github.io/boxxy-store".replace(/\/+$/, "");
     const countEl = document.getElementById("store-characters-count");
     const themesCountEl = document.getElementById("store-themes-count");
+    const skillsCountEl = document.getElementById("store-skills-count");
     try {
         const res = await fetch(`${storeBase}/v1/store.json`, { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -141,9 +161,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         } else {
             themesCountEl.textContent = "Community catalog";
         }
+        const skillsCount = data?.categories?.skills?.count;
+        if (typeof skillsCount === "number") {
+            skillsCountEl.textContent = `${skillsCount} skill${skillsCount === 1 ? "" : "s"} available`;
+        } else {
+            skillsCountEl.textContent = "Community catalog";
+        }
     } catch (_) {
         countEl.textContent = "Community catalog";
         themesCountEl.textContent = "Community catalog";
+        skillsCountEl.textContent = "Community catalog";
     }
 });
 </script>

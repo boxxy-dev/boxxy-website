@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills — Boxxy Store</title>
+    <meta name="description" content="A powerful CLI tool to simplify your development workflow">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/dev.boxxy.BoxxyTerminal.png">
+    <link rel="stylesheet" href="/css/style.css">
+    
+<link rel="stylesheet" href="/css/store.css">
+
+</head>
+<body>
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <!-- Boxxy HeaderBar (`.content-header` + `AdwTabBar` geometry) -->
+    <header class="bx-headerbar">
+        <div class="bx-headerbar-inner">
+            <div class="bx-header-left">
+                <a class="bx-brand-btn" href="/">
+                    <span class="bx-brand-prompt" aria-hidden="true">&gt;_</span>
+                    <span>Boxxy Terminal</span>
+                </a>
+            </div>
+
+            <nav class="bx-tabbar" id="site-menu" aria-label="Main navigation">
+                <a href="/" class="bx-nav-tab ">Home</a>
+                <a href="/getting-started" class="bx-nav-tab ">Docs</a>
+                <a href="/store" class="bx-nav-tab is-selected">Store</a>
+                <a href="/news" class="bx-nav-tab ">News</a>
+            </nav>
+
+            <div class="bx-header-right">
+                <a class="bx-status-pill " href="/live" title="Live Community Telemetry">
+                    <span class="bx-live-dot" aria-hidden="true"></span>
+                    <span>Live</span>
+                </a>
+                <a class="bx-tactile-btn bx-star-btn" href="https://github.com/boxxy-dev/boxxy" target="_blank" rel="noopener">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <span>Star</span>
+                    <span class="bx-star-count" id="github-stars">···</span>
+                </a>
+                <button type="button" class="bx-tactile-btn bx-mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="bx-store-page">
+    <div class="bx-store-container">
+        <div class="bx-store-subbar">
+            <div class="bx-store-subbar-left">
+                <a class="bx-store-back" href="/store">← Back to Store</a>
+                <h1>Skills</h1>
+                <p class="bx-store-subbar-lead">Browse community-built Skills v2 playbooks that teach your BoxxyClaw characters specialized workflows.</p>
+            </div>
+            <div class="bx-store-subbar-actions">
+                <a class="bx-tactile-btn" href="https:&#x2F;&#x2F;github.com&#x2F;boxxy-dev&#x2F;boxxy-store/blob/main/CONTRIBUTING.md#submitting-a-skill" target="_blank" rel="noopener">
+                    <span>Submit Skill ↗</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="bx-store-controls" id="store-controls" style="display: none;">
+            <div class="bx-store-search-row">
+                <div class="bx-store-search-wrap">
+                    <span class="bx-store-search-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </span>
+                    <input
+                        type="search"
+                        id="skill-search"
+                        class="bx-store-search"
+                        placeholder="Search by name, category, trigger, author, or tag..."
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+            <div class="bx-store-pills" id="category-pills" role="tablist" aria-label="Filter by category"></div>
+        </div>
+
+        <div id="store-loading" class="bx-status-box is-centered">
+            <span class="bx-live-dot"></span>
+            <span>Loading skills catalog...</span>
+        </div>
+
+        <div id="store-error" class="bx-status-box is-centered is-error" style="display: none;">
+            <span>Could not load the Boxxy Store skills catalog. Please try again shortly.</span>
+        </div>
+
+        <div id="store-empty" class="bx-status-box is-centered" style="display: none;">
+            <span id="store-empty-text">No skills match your current filter.</span>
+        </div>
+
+        <div id="store-results-meta" class="bx-store-results-meta" style="display: none;"></div>
+        <div id="store-grid-root"></div>
+    </div>
+</main>
+
+<!-- Skill Detail & Install Modal -->
+<div class="bx-modal-backdrop" id="skill-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-skill-name">
+    <div class="bx-modal" id="skill-modal">
+        <div class="bx-skill-modal-head-bar">
+            <div class="bx-skill-modal-head-left">
+                <span id="modal-skill-icon" class="bx-skill-icon-badge is-lg" aria-hidden="true"></span>
+                <div>
+                    <div class="bx-theme-modal-title-row">
+                        <h2 id="modal-skill-name" class="bx-modal-title"></h2>
+                        <span id="modal-skill-category" class="bx-skill-cat-pill"></span>
+                        <span id="modal-skill-pinned" class="bx-skill-pinned-pill" style="display: none;">PINNED</span>
+                    </div>
+                    <div id="modal-skill-meta" class="bx-modal-meta-row"></div>
+                </div>
+            </div>
+            <button type="button" class="bx-modal-close bx-skill-modal-close" id="modal-close-btn" aria-label="Close skill details">✕</button>
+        </div>
+
+        <div class="bx-modal-content">
+            <p id="modal-skill-desc" style="margin: 0; color: var(--prose-body); font-size: 0.94rem; line-height: 1.6;"></p>
+
+            <div class="bx-char-tags" id="modal-skill-tags"></div>
+
+            <div id="modal-skill-triggers-wrap" style="display: none;">
+                <div class="bx-modal-section-label">Auto-Activation Triggers</div>
+                <div class="bx-skill-triggers" id="modal-skill-triggers"></div>
+            </div>
+
+            <div>
+                <div class="bx-modal-section-label">Install in Boxxy Terminal</div>
+                <div class="bx-modal-install-box">
+                    <div class="bx-modal-inapp-callout">
+                        <span class="bx-tag-chip is-accent">1-CLICK IN APP</span>
+                        <span>Open <strong>Boxxy Store → Skills</strong> inside Boxxy Terminal (<strong>Preferences → Skills → Browse Store…</strong> or type <code>/store</code>) to install, toggle, and auto-update.</span>
+                    </div>
+                    <div class="bx-modal-cli-head">
+                        <span class="bx-modal-cli-label">Or install via terminal:</span>
+                        <div class="bx-modal-target-toggle" role="group" aria-label="Installation target">
+                            <button type="button" class="bx-store-pill is-active" data-install-target="native">Native</button>
+                            <button type="button" class="bx-store-pill" data-install-target="flatpak">Flatpak</button>
+                        </div>
+                    </div>
+                    <div class="bx-terminal-well bx-modal-terminal">
+                        <span class="bx-term-prompt" aria-hidden="true">$</span>
+                        <pre><code id="modal-install-cmd"></code></pre>
+                        <button type="button" class="bx-icon-btn bx-copy-btn" id="modal-copy-cmd" title="Copy install command" aria-label="Copy install command">
+                            <svg id="modal-copy-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <svg id="modal-check-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0d140a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </button>
+                    </div>
+                    <div class="bx-modal-dl-row">
+                        <a id="modal-dl-zip" class="bx-pill-btn is-suggested" href="#" download>Download</a>
+                        <a id="modal-source-link" class="bx-tactile-btn" href="#" target="_blank" rel="noopener">Source ↗</a>
+                    </div>
+                    <div id="modal-sha" class="bx-modal-sha"></div>
+                </div>
+            </div>
+
+            <div id="modal-instructions-wrap" style="display: none;">
+                <div class="bx-modal-section-label">SKILL.md Preview</div>
+                <pre class="bx-modal-personality bx-skill-preview" id="modal-skill-instructions"></pre>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const STORE_BASE = "https://boxxy-dev.github.io/boxxy-store".replace(/\/+$/, "");
+    const KNOWN_STORE_ORIGINS = [
+        "https://store.boxxy.dev",
+        "https://boxxy-dev.github.io/boxxy-store",
+    ];
+
+    const CATEGORY_META = {
+        development: { label: "Development", accent: "#7ec868" },
+        devops: { label: "DevOps", accent: "#7dc4e4" },
+        linux: { label: "Linux", accent: "#f5b971" },
+        workflow: { label: "Workflow", accent: "#c6a0f6" },
+        productivity: { label: "Productivity", accent: "#8bd5ca" },
+        security: { label: "Security", accent: "#ed8796" },
+        creative: { label: "Creative", accent: "#f5a97f" },
+    };
+
+    const CATEGORY_ICONS = {
+        development: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+        devops: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>`,
+        linux: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+        workflow: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>`,
+        productivity: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+        security: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+        creative: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>`,
+    };
+
+    const loadingEl = document.getElementById("store-loading");
+    const errorEl = document.getElementById("store-error");
+    const emptyEl = document.getElementById("store-empty");
+    const emptyTextEl = document.getElementById("store-empty-text");
+    const controlsEl = document.getElementById("store-controls");
+    const resultsMetaEl = document.getElementById("store-results-meta");
+    const gridRootEl = document.getElementById("store-grid-root");
+    const pillsEl = document.getElementById("category-pills");
+    const searchInput = document.getElementById("skill-search");
+
+    const modalBackdrop = document.getElementById("skill-modal-backdrop");
+    const modalEl = document.getElementById("skill-modal");
+    const modalCloseBtn = document.getElementById("modal-close-btn");
+    const modalIcon = document.getElementById("modal-skill-icon");
+    const modalName = document.getElementById("modal-skill-name");
+    const modalCategory = document.getElementById("modal-skill-category");
+    const modalPinned = document.getElementById("modal-skill-pinned");
+    const modalMeta = document.getElementById("modal-skill-meta");
+    const modalDesc = document.getElementById("modal-skill-desc");
+    const modalTags = document.getElementById("modal-skill-tags");
+    const modalTriggersWrap = document.getElementById("modal-skill-triggers-wrap");
+    const modalTriggers = document.getElementById("modal-skill-triggers");
+    const modalInstallCmd = document.getElementById("modal-install-cmd");
+    const modalCopyCmd = document.getElementById("modal-copy-cmd");
+    const modalCopyIcon = document.getElementById("modal-copy-icon");
+    const modalCheckIcon = document.getElementById("modal-check-icon");
+    const modalDlZip = document.getElementById("modal-dl-zip");
+    const modalSourceLink = document.getElementById("modal-source-link");
+    const modalSha = document.getElementById("modal-sha");
+    const modalInstructionsWrap = document.getElementById("modal-instructions-wrap");
+    const modalInstructions = document.getElementById("modal-skill-instructions");
+    let copyResetTimer = null;
+
+    const resetCopyButton = () => {
+        if (copyResetTimer) {
+            clearTimeout(copyResetTimer);
+            copyResetTimer = null;
+        }
+        modalCopyCmd.classList.remove("is-copied");
+        modalCopyCmd.title = "Copy install command";
+        modalCopyIcon.style.display = "";
+        modalCheckIcon.style.display = "none";
+    };
+
+    const escapeHtml = (unsafe) => String(unsafe ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+    const resolveStoreUrl = (url) => {
+        const raw = String(url ?? "").trim();
+        if (!raw) return "";
+        for (const origin of KNOWN_STORE_ORIGINS) {
+            if (STORE_BASE !== origin && raw.startsWith(origin + "/")) {
+                return STORE_BASE + raw.slice(origin.length);
+            }
+        }
+        return raw;
+    };
+
+    const formatBytes = (bytes) => {
+        if (typeof bytes !== "number" || !Number.isFinite(bytes)) return "";
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KiB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MiB`;
+    };
+
+    const getCategoryMeta = (cat) => CATEGORY_META[cat] || { label: cat || "Skill", accent: "#7ec868" };
+    const getCategoryIcon = (cat) => CATEGORY_ICONS[cat] || CATEGORY_ICONS.workflow;
+
+    let allItems = [];
+    let allCategories = [];
+    let activeCategory = "all";
+    let searchQuery = "";
+    let installTarget = "native";
+    let currentModalItem = null;
+
+    const targetButtons = Array.from(modalEl.querySelectorAll("[data-install-target]"));
+
+    const buildInstallCommand = (item, target) => {
+        const tarUrl = resolveStoreUrl(item?.download?.tar_gz_url);
+        const tarSha = String(item?.download?.tar_gz_sha256 ?? "").trim();
+        const skillsDir = target === "flatpak"
+            ? "~/.var/app/dev.boxxy.BoxxyTerminal/config/boxxy-terminal/boxxyclaw/skills"
+            : "~/.config/boxxy-terminal/boxxyclaw/skills";
+        if (/^[0-9a-f]{64}$/i.test(tarSha)) {
+            return `mkdir -p ${skillsDir} && tmp=$(mktemp) && trap 'rm -f "$tmp"' EXIT && curl -fsSL "${tarUrl}" -o "$tmp" && echo "${tarSha}  $tmp" | sha256sum -c - >/dev/null && tar -xzf "$tmp" -C ${skillsDir}`;
+        }
+        return `mkdir -p ${skillsDir} && curl -fsSL "${tarUrl}" | tar -xz -C ${skillsDir}`;
+    };
+
+    targetButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            installTarget = btn.dataset.installTarget === "flatpak" ? "flatpak" : "native";
+            targetButtons.forEach((b) => b.classList.toggle("is-active", b.dataset.installTarget === installTarget));
+            if (currentModalItem) {
+                modalInstallCmd.textContent = buildInstallCommand(currentModalItem, installTarget);
+                resetCopyButton();
+            }
+        });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("category")) {
+        activeCategory = params.get("category");
+    }
+    if (params.get("q")) {
+        searchQuery = params.get("q");
+        searchInput.value = searchQuery;
+    }
+
+    const syncUrlParams = () => {
+        const next = new URLSearchParams();
+        if (activeCategory !== "all") next.set("category", activeCategory);
+        if (searchQuery.trim()) next.set("q", searchQuery.trim());
+        const qs = next.toString();
+        const hash = currentModalItem ? `#${encodeURIComponent(currentModalItem.slug)}` : "";
+        const target = (qs ? `${window.location.pathname}?${qs}` : window.location.pathname) + hash;
+        window.history.replaceState(null, "", target);
+    };
+
+    const openModal = (item, updateHash = true) => {
+        currentModalItem = item;
+        const catMeta = getCategoryMeta(item.category);
+        const zipUrl = resolveStoreUrl(item.download?.zip_url);
+
+        modalEl.style.setProperty("--char-accent", catMeta.accent);
+        modalIcon.innerHTML = getCategoryIcon(item.category);
+        modalName.textContent = item.display_name || item.name || item.slug;
+        modalCategory.textContent = item.category_name || catMeta.label;
+        modalPinned.style.display = item.pinned ? "inline-flex" : "none";
+        modalDesc.textContent = item.description || item.skill_description || "";
+
+        const metaParts = [];
+        if (Array.isArray(item.authors) && item.authors.length) {
+            metaParts.push(`<span>By ${escapeHtml(item.authors.join(", "))}</span>`);
+        }
+        if (item.version) metaParts.push(`<span>v${escapeHtml(item.version)}</span>`);
+        if (item.license) metaParts.push(`<span>${escapeHtml(item.license)}</span>`);
+        if (typeof item.instructions_lines === "number") {
+            const sizePart = typeof item.instructions_bytes === "number" ? ` · ${formatBytes(item.instructions_bytes)}` : "";
+            metaParts.push(`<span>${item.instructions_lines} lines${sizePart}</span>`);
+        }
+        modalMeta.innerHTML = metaParts.join(' <span aria-hidden="true">·</span> ');
+
+        modalTags.innerHTML = (item.tags || [])
+            .map((t) => `<span class="bx-char-tag">#${escapeHtml(t)}</span>`)
+            .join("");
+
+        const triggers = Array.isArray(item.triggers) ? item.triggers : [];
+        if (triggers.length > 0) {
+            modalTriggersWrap.style.display = "";
+            modalTriggers.innerHTML = triggers
+                .map((tr) => `<span class="bx-skill-trigger">${escapeHtml(tr)}</span>`)
+                .join("");
+        } else {
+            modalTriggersWrap.style.display = "none";
+            modalTriggers.innerHTML = "";
+        }
+
+        modalInstallCmd.textContent = buildInstallCommand(item, installTarget);
+        resetCopyButton();
+
+        const zipSize = formatBytes(item.download?.zip_size);
+        modalDlZip.href = zipUrl;
+        modalDlZip.textContent = zipSize ? `Download .zip (${zipSize})` : "Download .zip";
+        modalSourceLink.href = item.source_url || "https://github.com/boxxy-dev/boxxy-store";
+
+        const sha = item.download?.tar_gz_sha256 || item.download?.zip_sha256;
+        const shaKind = item.download?.tar_gz_sha256 ? ".tar.gz" : ".zip";
+        modalSha.textContent = sha ? `SHA-256 (${shaKind}): ${sha}` : "";
+
+        if (item.instructions_preview) {
+            modalInstructionsWrap.style.display = "";
+            modalInstructions.textContent = item.instructions_preview;
+        } else {
+            modalInstructionsWrap.style.display = "none";
+            modalInstructions.textContent = "";
+        }
+
+        modalBackdrop.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        if (updateHash) syncUrlParams();
+        modalCloseBtn.focus();
+    };
+
+    const closeModal = (updateHash = true) => {
+        currentModalItem = null;
+        modalBackdrop.classList.remove("is-open");
+        document.body.style.overflow = "";
+        if (updateHash) syncUrlParams();
+    };
+
+    const syncModalFromHash = () => {
+        const slug = decodeURIComponent(window.location.hash.replace(/^#/, "")).trim();
+        if (!slug) {
+            if (modalBackdrop.classList.contains("is-open")) closeModal(false);
+            return;
+        }
+        const match = allItems.find((i) => i.slug === slug);
+        if (match) openModal(match, false);
+    };
+
+    window.addEventListener("hashchange", syncModalFromHash);
+
+    modalCloseBtn.addEventListener("click", () => closeModal(true));
+    modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal(true);
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modalBackdrop.classList.contains("is-open")) {
+            closeModal(true);
+        }
+    });
+
+    modalCopyCmd.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(modalInstallCmd.textContent);
+            modalCopyCmd.classList.add("is-copied");
+            modalCopyCmd.title = "Copied!";
+            modalCopyIcon.style.display = "none";
+            modalCheckIcon.style.display = "";
+            if (copyResetTimer) clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(resetCopyButton, 1800);
+        } catch (_) {
+            modalCopyCmd.title = "Copy failed";
+        }
+    });
+
+    const renderCard = (item) => {
+        const catMeta = getCategoryMeta(item.category);
+        const authors = Array.isArray(item.authors) ? item.authors.join(", ") : "";
+        const tagsHtml = (item.tags || [])
+            .slice(0, 4)
+            .map((t) => `<span class="bx-char-tag">#${escapeHtml(t)}</span>`)
+            .join("");
+        const triggers = Array.isArray(item.triggers) ? item.triggers : [];
+        const triggersHtml = triggers.length > 0
+            ? `<div class="bx-skill-triggers">${triggers.slice(0, 3).map((tr) => `<span class="bx-skill-trigger">${escapeHtml(tr)}</span>`).join("")}${triggers.length > 3 ? `<span class="bx-skill-trigger is-more">+${triggers.length - 3}</span>` : ""}</div>`
+            : "";
+        const pinnedBadge = item.pinned ? `<span class="bx-skill-pinned-pill">PINNED</span>` : "";
+
+        return `
+            <article class="bx-char-card bx-skill-card" style="--char-accent: ${catMeta.accent};" data-slug="${escapeHtml(item.slug)}" tabindex="0" role="button" aria-label="View ${escapeHtml(item.display_name || item.name)}">
+                <div class="bx-skill-card-head">
+                    <span class="bx-skill-icon-badge" aria-hidden="true">${getCategoryIcon(item.category)}</span>
+                    <div class="bx-skill-card-badges">
+                        <span class="bx-skill-cat-pill">${escapeHtml(item.category_name || catMeta.label)}</span>
+                        ${pinnedBadge}
+                    </div>
+                </div>
+                <div class="bx-char-body">
+                    <div>
+                        <div class="bx-char-title-row">
+                            <h3 class="bx-char-name">${escapeHtml(item.display_name || item.name)}</h3>
+                            <span class="bx-char-version">v${escapeHtml(item.version)}</span>
+                        </div>
+                        <div class="bx-char-duties">${typeof item.instructions_lines === "number" ? `${item.instructions_lines} lines` : "Markdown playbook"} · ${escapeHtml(item.license || "Community")}</div>
+                    </div>
+                    <p class="bx-char-desc">${escapeHtml(item.description)}</p>
+                    ${triggersHtml}
+                    <div class="bx-char-tags">${tagsHtml}</div>
+                    <div class="bx-char-foot">
+                        <span class="bx-char-author">by ${escapeHtml(authors)}</span>
+                        <span class="bx-char-open-hint">Install &amp; Details →</span>
+                    </div>
+                </div>
+            </article>
+        `;
+    };
+
+    const bindCardEvents = () => {
+        const bySlug = new Map(allItems.map((i) => [i.slug, i]));
+        gridRootEl.querySelectorAll(".bx-skill-card").forEach((card) => {
+            const open = () => {
+                const item = bySlug.get(card.dataset.slug);
+                if (item) openModal(item);
+            };
+            card.addEventListener("click", open);
+            card.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    open();
+                }
+            });
+        });
+    };
+
+    const renderPills = () => {
+        const pills = [
+            { slug: "all", label: "All", count: allItems.length },
+            ...allCategories.map((c) => ({ slug: c.slug, label: c.name, count: c.count })),
+        ];
+
+        pillsEl.innerHTML = pills.map((p) => `
+            <button
+                type="button"
+                class="bx-store-pill ${p.slug === activeCategory ? "is-active" : ""}"
+                data-category="${escapeHtml(p.slug)}"
+                role="tab"
+                aria-selected="${p.slug === activeCategory ? "true" : "false"}"
+            >
+                <span>${escapeHtml(p.label)}</span>
+                <span class="bx-store-pill-count">${p.count}</span>
+            </button>
+        `).join("");
+
+        pillsEl.querySelectorAll(".bx-store-pill").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                activeCategory = btn.dataset.category;
+                syncUrlParams();
+                renderPills();
+                renderGrid();
+            });
+        });
+    };
+
+    const renderGrid = () => {
+        if (allItems.length === 0) {
+            gridRootEl.innerHTML = "";
+            resultsMetaEl.style.display = "none";
+            emptyTextEl.innerHTML = `Community Skills are now open! Be the first to submit a <strong>Skills v2</strong> package via <a href="https:&#x2F;&#x2F;github.com&#x2F;boxxy-dev&#x2F;boxxy-store/blob/main/CONTRIBUTING.md#submitting-a-skill" target="_blank" rel="noopener">GitHub ↗</a>.`;
+            emptyEl.style.display = "flex";
+            return;
+        }
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = allItems.filter((item) => {
+            if (activeCategory !== "all" && item.category !== activeCategory) return false;
+            if (!q) return true;
+            const hay = [
+                item.display_name,
+                item.name,
+                item.slug,
+                item.category,
+                item.category_name,
+                item.description,
+                item.skill_description,
+                ...(item.triggers || []),
+                ...(item.authors || []),
+                ...(item.tags || []),
+            ].join(" ").toLowerCase();
+            return hay.includes(q);
+        });
+
+        if (filtered.length === 0) {
+            gridRootEl.innerHTML = "";
+            resultsMetaEl.style.display = "none";
+            emptyTextEl.textContent = "No skills match your current filter.";
+            emptyEl.style.display = "flex";
+            return;
+        }
+
+        emptyEl.style.display = "none";
+        resultsMetaEl.style.display = "block";
+        resultsMetaEl.textContent = `Showing ${filtered.length} of ${allItems.length} skill${allItems.length === 1 ? "" : "s"}`;
+        gridRootEl.innerHTML = `<div class="bx-char-grid">${filtered.map(renderCard).join("")}</div>`;
+        bindCardEvents();
+    };
+
+    searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value;
+        syncUrlParams();
+        renderGrid();
+    });
+
+    try {
+        const res = await fetch(`${STORE_BASE}/v1/skills.json`, { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        allItems = Array.isArray(data.items) ? data.items : [];
+        allCategories = Array.isArray(data.categories) ? data.categories : [];
+
+        if (activeCategory !== "all" && !allCategories.some((c) => c.slug === activeCategory)) {
+            activeCategory = "all";
+        }
+
+        loadingEl.style.display = "none";
+        if (allItems.length > 0) {
+            controlsEl.style.display = "flex";
+            renderPills();
+        }
+        renderGrid();
+        syncModalFromHash();
+    } catch (_) {
+        loadingEl.style.display = "none";
+        errorEl.style.display = "flex";
+    }
+});
+</script>
+
+
+    <footer class="bx-footer">
+        <div class="bx-footer-inner">
+            <div class="bx-footer-left">
+                <span class="bx-footer-prompt">&gt;_</span>
+                <span>Boxxy Terminal · Built with Rust &amp; GTK4 for Linux</span>
+            </div>
+            <div class="bx-footer-links">
+                <a href="/getting-started">Docs</a>
+                <a href="/store">Store</a>
+                <a href="/theme-api">Theme API</a>
+                <a href="/news">News</a>
+                <a href="/releases">Releases</a>
+                <a href="/live">Telemetry</a>
+                <a href="https://github.com/boxxy-dev/boxxy" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
