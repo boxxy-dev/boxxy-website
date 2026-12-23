@@ -5,70 +5,36 @@ template = "docs.html"
 
 # Shaders
 
-Boxxy includes a built-in **GPU shader engine** compatible with drop-in **Ghostty** and **Shadertoy** `.glsl` fragment shaders. Layer animated backdrops behind razor-sharp native text, apply full-terminal CRT and phosphor bloom post-processing, or add event-driven cursor trails that sleep at **0% GPU** when you stop typing.
-
-> **Zero overhead when off:** While shaders are disabled, Boxxy allocates zero OpenGL contexts, zero framebuffers, and zero animation timers.
+Boxxy runs **Ghostty** and **Shadertoy** `.glsl` shaders on your GPU: animated backdrops behind your text, effects over the whole terminal, and cursor trails that sleep when you stop typing.
 
 ---
 
-## Enabling & Configuring Shaders
+## Turning Shaders On
 
-1. Open =Preferences= (`Ctrl+,`) → =Shaders= and turn on **Enable Terminal Shaders**.
-2. Choose any combination of:
-   - **Background and Post-Process** — your primary backdrop or full-terminal filter.
-   - **Chained Second Pass** — an optional second pass that receives Pass 1's output on `iChannel0`.
-   - **Cursor Effect** — an event-driven cursor trail, glow, or keystroke ripple.
-3. Adjust any live sliders, switches, or color pickers under **Shader Controls** — uniform updates stream directly to the GPU without recompiling.
+1. Open =Preferences= (`Ctrl+,`) → =Shaders=.
+2. Switch on an effect, which also turns on **Enable Shaders**. You can use one **Screen Effect** and one **Cursor Effect** at a time.
+3. Click an effect to see a live preview and change its options.
 
-You can also toggle or reload shaders anytime from the **Command Palette** (`Ctrl+Shift+P`):
-
-- **Toggle Terminal Shaders** — quickly turn all GPU shaders on or off.
-- **Toggle Shader Readability Mode** — dim bright backgrounds temporarily while reading dense logs.
-- **Reload Custom Shaders** — force a fresh recompile of custom `.glsl` files.
+The **Command Palette** (`Ctrl+Shift+P`) also has **Toggle Terminal Shaders** and **Reload Custom Shaders**.
 
 ---
 
 ## Built-in Shaders
 
-Boxxy ships with **10 built-in presets** ready to use out of the box:
-
-### Background Shaders *(crisp native text on top)*
-| Shader | Description | Cadence |
+| Shader | What it does | Moves |
 | :--- | :--- | :--- |
-| **Boxxy Aurora** | Theme-reactive aurora ribbons harmonized with Boxxy's 3-color triad | Animated |
-| **Deep Starfield** | Multi-layer parallax starfield that glides smoothly as you scroll | Animated |
-| **Cyber Grid** | Retrowave perspective horizon grid that pulses softly on keystrokes | Animated |
-| **Analog Film Grain** | Subtle monochrome grain texture for warm analog depth | Animated |
+| **Aurora** | Northern lights in your theme's colors, drifting behind the text | Always |
+| **Starfield** | A slow drift through deep space, with a faint nebula and a rare shooting star | Always |
+| **CRT** | A curved glass tube with scanlines and glowing phosphor | Never |
+| **Command Glitch** | The screen tears for a moment when a command fails | On a failed command |
+| **Cursor Blaze** | The cursor sweeps to its new place and leaves a glowing trail | With the cursor |
+| **Cursor Sparks** | Sparks fly off the cursor, more of them the farther it jumps | With the cursor |
 
-### Post-Process Shaders *(full terminal via `iChannel0`)*
-| Shader | Description | Cadence |
-| :--- | :--- | :--- |
-| **CRT Classic** | Curved glass CRT filter with scanlines, subtle RGB mask, and phosphor persistence | Animated |
-| **Phosphor Bloom** | Soft glowing bloom around bright syntax-highlighted text | Static *(0% idle GPU)* |
-| **Command Glitch** | `OSC 133` shell-reactive chromatic glitch burst when a command exits with an error | Event-Driven |
+Aurora, Starfield, CRT and Command Glitch are screen effects. The other two are cursor effects.
 
-### Cursor Shaders *(0% GPU when idle)*
-| Shader | Description | Cadence |
-| :--- | :--- | :--- |
-| **Cursor Blaze** | Smooth Ghostty-style directional comet trail when jumping across lines or words | Event-Driven |
-| **Cursor Glow** | Soft ambient halo around the active cursor that pulses gently on keystrokes | Event-Driven |
-| **Cursor Ripple** | Expanding ring ripple triggered whenever the cursor jumps or you type | Event-Driven |
+### Saving Power
 
----
-
-## Execution Stages & Power Saving
-
-Boxxy runs shaders in two distinct rendering stages so you never have to trade text clarity for visual flair:
-
-- **Background:** Renders behind the terminal while native Pango glyphs and Kitty graphics render crisp and unblurred on top.
-- **Full Content:** Captures the terminal at full HiDPI resolution into `iChannel0` (only when terminal content actually changes) so CRT curvature, scanlines, and bloom can transform text and background together.
-
-To keep laptops cool and quiet, Boxxy automatically gates animation ticks:
-
-- **Animation Policy** (`Focused`, `All Panes`, or `Static`) — by default, unfocused split panes hold their last rendered frame at 0 Hz.
-- **Pause Animations on Battery** — freezes continuous shader timers automatically when running on battery power.
-- **Event-Driven Sleep** — cursor and command-reactive shaders wake on keystrokes, cursor jumps, or `OSC 133` command completions and remove their frame timer as soon as the effect settles.
-- **Pause Cursor Effect in Fullscreen TUIs** — automatically suspends cursor trails inside alternate-screen apps like `vim` or `btop`.
+Only shaders that always move keep the GPU busy, and only in the focused window. The others rest until something happens. **Pause on Battery** makes moving backgrounds stand still while you are unplugged.
 
 ---
 
@@ -80,7 +46,7 @@ Drop any `.glsl` fragment shader defining `void mainImage(out vec4 fragColor, in
 ~/.config/boxxy-terminal/shaders/
 ```
 
-*(Click **Open Shaders Folder** in =Preferences= → =Shaders= to open it directly.)* With **Live Hot-Reload** enabled, saving edits to any `.glsl` file automatically recompiles and updates every open terminal pane.
+*(Click **Open Folder** in =Preferences= → =Shaders= to open it directly.)* When you save a `.glsl` file, every open terminal pane picks up the change.
 
 ### Optional Metadata & Live Preferences Controls
 
@@ -150,7 +116,7 @@ Don't want to hand-write GLSL from scratch? Enable the built-in **Boxxy Shader C
 
 ## CLI Tools
 
-List all discovered shaders or validate custom `.glsl` files directly from the command line (checks both OpenGL 3.3 Core and OpenGL ES 3.0 compilation):
+List all discovered shaders or validate custom `.glsl` files directly from the command line:
 
 ```bash
 # List all built-in and custom shaders with status and cadence

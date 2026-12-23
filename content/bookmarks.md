@@ -5,7 +5,7 @@ template = "docs.html"
 
 # Bookmarks
 
-Stop digging through shell history for the same SSH tunnels, Docker cleanups, or deploy commands. **Bookmarks** let you save reusable =Bash= and =Python= scripts and run them in one click from the sidebar, the Bookmarks gallery, or the Command Palette (`Ctrl+Shift+P`).
+Stop digging through shell history for the same SSH tunnels, Docker cleanups, or deploy commands. **Bookmarks** let you save reusable =Bash= and =Python= scripts and run them in one click from the sidebar or the Command Palette (`Ctrl+Shift+P`).
 
 ---
 
@@ -35,6 +35,6 @@ You can also ask any =BoxxyClaw= character to create a bookmark during a chat an
 
 ## Running & Organizing
 
-- **Left Sidebar:** Switch to =Bookmarks= in the sidebar (`Ctrl+Shift+J`) for one-click execution, variable count badges, and drag-and-drop reordering.
-- **Bookmarks Gallery & Command Palette:** Open the full **Bookmarks** tab to search and preview your scripts, or press `Ctrl+Shift+P` to fuzzy-find and run any bookmark straight from the keyboard.
+- **Left Sidebar:** Switch to =Bookmarks= in the sidebar (`Ctrl+Shift+J`) to search, run with one click, and drag to reorder. The `⋮` menu has more, such as **Run in New Tab**.
+- **Command Palette:** Press `Ctrl+Shift+P` to fuzzy-find and run any bookmark straight from the keyboard.
 - **Plain Local Files:** Your scripts live right on disk at `~/.config/boxxy-terminal/bookmarks/` (as standard `.sh` and `.py` files alongside `bookmarks.json`), making them easy to back up or version-control with your dotfiles.

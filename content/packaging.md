@@ -19,9 +19,19 @@ Because upstream moves quickly, **distro packages should stay up to date** with 
 
 ## Build Requirements
 
-- **Toolchain:** =Rust 2024 (v1.98+)= and `pkg-config`
-- **GTK Stack:** =GLib 2.76+=, =GTK 4.22+=, =Libadwaita 1.9+=, and =GtkSourceView 5=
-- **Media:** =GStreamer= (`gstreamer`, `gst-plugins-base`, `gst-plugins-good`, `gst-libav`)
+- **Toolchain:** =Rust 2024 (v1.98+)=, a C and C++ compiler, `make`, `cmake`, `pkg-config` and `nasm`
+- **Development files:** `wayland` and `libxkbcommon`
+- **Rune:** comes from Git at the revision in `Cargo.lock`, so offline builds have to vendor Git dependencies too
+
+Since Boxxy 2, GTK, Libadwaita and GtkSourceView are no longer needed.
+
+### Runtime Libraries
+
+Boxxy loads these when it starts instead of linking to them, so automatic dependency scanners miss them. Please list them by hand:
+
+- **Graphics and windows:** `vulkan-loader`, `wayland`, `libxkbcommon`, `libX11`, `libxcb`
+- **Fonts:** `fontconfig`, `freetype`
+- **Sound and video:** `alsa-lib`, `libpulse`, `glib`, and =GStreamer= (`gstreamer`, `gst-plugins-base`, `gst-plugins-good`, `gst-libav`)
 
 ---
 
@@ -74,7 +84,7 @@ boxxy-terminal +completions nushell
 
 Boxxy includes a privacy-first, open-source [Telemetry](/telemetry) system (`enable_telemetry: true` by default). It collects zero PII and feeds the public [Live Dashboard](/live), including `distro` installation metrics. Users can disable it at any time in **Preferences → About**, which immediately stops exporting and purges any unsent local events.
 
-**We recommend keeping telemetry enabled by default** so distro users are represented and issues surface faster. If your distribution's policy requires telemetry to be off by default, change `enable_telemetry: false` in `Settings::default()` inside `crates/preferences/src/config.rs` — this preserves the toggle in Preferences so users can still opt in if they choose.
+**We recommend keeping telemetry enabled by default** so distro users are represented and issues surface faster. If your distribution's policy requires telemetry to be off by default, change `enable_telemetry: false` in `Settings::default()` inside `crates/settings/src/settings.rs` — this preserves the toggle in Preferences so users can still opt in if they choose.
 
 ---
 
@@ -86,4 +96,4 @@ Boxxy includes **Boxxy News**, a lightweight in-app announcement feed for releas
 - **Quiet first run:** Existing posts sync silently on first launch with zero toast notifications.
 - **User-configurable:** Users can toggle background checks anytime in **Preferences → About**.
 
-Because Boxxy News has no tracking and helps keep users informed under our continuous release model, **please leave it enabled by default**. If your distribution enforces strict offline-by-default rules, the default lives in `default_enable_broadcasts()` in `crates/preferences/src/config.rs`.
+Because Boxxy News has no tracking and helps keep users informed under our continuous release model, **please leave it enabled by default**. If your distribution enforces strict offline-by-default rules, the default lives in `default_enable_broadcasts()` in `crates/settings/src/settings.rs`.

@@ -19,27 +19,79 @@
             <span class="bx-crumb-current">Boxxy Theme API</span>
         </div>
 
-        <div class="bx-theme-banner">
-            <div class="bx-theme-dots" aria-hidden="true">
-                <i style="background:#1d1d20" title="window_bg"></i>
-                <i style="background:#7ec868" title="accent"></i>
-                <i style="background:#7dc4e4" title="secondary"></i>
-                <i style="background:#f5b971" title="highlight"></i>
-            </div>
-            <span class="bx-eyebrow">DESIGN SYSTEM · LAYERED GTK4 CSS</span>
-            <div class="bx-theme-banner-title" role="heading" aria-level="1">Boxxy Theme Engine &amp; API</div>
-            <p>Explore Boxxy's surface tokens, 2px neo-brutalist ink borders, 3-color identity triad, and live interactive GTK4 widgets.</p>
-        </div>
+        <h1>Boxxy Theme API</h1>
+        <p class="bx-lead">Pick five colors and Boxxy works out the rest. No CSS, no build step, just two small text files.</p>
 
-        {% if page %}
-            {{ page.content | safe }}
-        {% elif section %}
-            {{ section.content | safe }}
-        {% endif %}
+        <section class="bx-builder" id="theme-builder" aria-label="Theme builder">
+            <div class="bx-builder-bar">
+                <span class="bx-builder-label">Start from</span>
+                <button type="button" class="bx-builder-preset" data-preset="boxxy-dark">Boxxy Dark</button>
+                <button type="button" class="bx-builder-preset" data-preset="boxxy-light">Boxxy Light</button>
+                <button type="button" class="bx-builder-preset" data-preset="cotton-candy">Cotton Candy</button>
+                <button type="button" class="bx-builder-preset" data-preset="bauhaus">Bauhaus</button>
+            </div>
+
+            <div class="bx-builder-grid">
+                <div class="bx-builder-fields">
+                    <label class="bx-builder-name">
+                        <span>Theme name</span>
+                        <input type="text" id="theme-name" value="My Theme" maxlength="48" autocomplete="off">
+                    </label>
+                    {% set keys = ["window_bg", "window_fg", "accent", "secondary", "highlight", "sidebar_bg", "card_bg"] %}
+                    {% set labels = ["Background", "Text", "Accent", "Secondary", "Highlight", "Sidebar", "Cards"] %}
+                    {% for key in keys %}
+                    {% set label = labels | nth(n=loop.index0) %}
+                    <div class="bx-builder-color">
+                        <input type="color" data-color="{{ key }}" aria-label="{{ label }} color">
+                        <span>{{ label }}{% if loop.index0 > 4 %} <em>optional</em>{% endif %}</span>
+                        <input type="text" data-hex="{{ key }}" aria-label="{{ label }} hex value" maxlength="7" spellcheck="false" autocomplete="off">
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="bx-preview" id="theme-preview" aria-hidden="true">
+                    <div class="bx-preview-header">
+                        <span class="bx-preview-tab is-selected">boxxy</span>
+                        <span class="bx-preview-tab">cargo test</span>
+                    </div>
+                    <div class="bx-preview-body">
+                        <div class="bx-preview-sidebar">
+                            <span class="bx-preview-row is-selected">Fix the build</span>
+                            <span class="bx-preview-row">Weekend plans</span>
+                            <span class="bx-preview-row">Dotfiles</span>
+                        </div>
+                        <div class="bx-preview-main">
+                            <span>Pick a character to start.</span>
+                            <div class="bx-preview-card">
+                                <strong>Niko Una</strong>
+                                <span class="bx-preview-tags">
+                                    <span class="bx-preview-pill is-secondary">@main.rs</span>
+                                    <span class="bx-preview-pill is-highlight">New</span>
+                                </span>
+                            </div>
+                            <span class="bx-preview-buttons">
+                                <span class="bx-preview-button is-accent">Accept</span>
+                                <span class="bx-preview-button">Cancel</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="bx-builder-file" id="theme-file-path">my-theme/THEME.toml</p>
+            <pre><code id="theme-file"></code></pre>
+            <p class="bx-builder-file" id="manifest-file-path">my-theme/manifest.toml</p>
+            <pre><code id="manifest-file"></code></pre>
+            <noscript><p>The builder needs JavaScript. You can also write both files by hand with the color list below.</p></noscript>
+        </section>
+
+        {{ page.content | safe }}
 
         {% include "partials/docs_pager.html" %}
     </article>
 
     {% include "partials/docs_toc.html" %}
 </div>
+
+<script src="/js/theme-builder.js"></script>
 {% endblock content %}

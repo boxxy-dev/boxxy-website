@@ -23,11 +23,17 @@ We welcome contributions! For the best results, check the root `AGENTS.md` and c
 
 ## Requirements, Building & Testing
 
-Boxxy is built with =Rust 2024 (v1.98+)= and requires =GTK 4.22+=, =Libadwaita 1.9+=, =GtkSourceView 5=, and =GStreamer= (with base, good, and libav plugins). For standard development and local testing, use =Cargo= directly:
+Boxxy is written in =Rust 2024 (v1.98+)= on [Rune](https://github.com/anomalyco/rune), which Cargo downloads for you. You also need a C and C++ compiler, =CMake=, =pkg-config=, =NASM=, and the development files of =Wayland= and =libxkbcommon=. On Fedora:
+
+```bash
+sudo dnf install gcc gcc-c++ make cmake pkgconf-pkg-config nasm wayland-devel libxkbcommon-devel
+```
+
+Then use =Cargo= directly:
 
 ```bash
 cargo build -p boxxy-agent -p boxxy-app
-cargo test
+cargo test --workspace
 ```
 
 Please note that a standard Cargo build runs natively on your host; if you are working on sandbox-specific features, test inside a =Flatpak= build as well.
@@ -56,7 +62,7 @@ flatpak-builder --user --install --force-clean build-dir flatpak/dev.boxxy.Boxxy
 
 ## Developing Boxxy Inside Boxxy (`--dev` Mode)
 
-You can use your daily =Stable Boxxy= installation to develop, run, and test source builds of Boxxy side-by-side without colliding on GTK or D-Bus singletons.
+You can use your daily =Stable Boxxy= installation to develop, run, and test source builds of Boxxy side-by-side without the two getting in each other's way.
 
 Passing `--dev` (or setting `BOXXY_DEV=1`) launches an isolated host daemon (`dev.boxxy.BoxxyAgent.Devel`) and client window (`dev.boxxy.BoxxyTerminal.Devel`), marked with a warning-colored `[dev]` badge in the headerbar while disabling self-updates and telemetry.
 
@@ -83,7 +89,7 @@ cargo dev-app
   # Optional Pane 1 (foreground logs): BOXXY_DEBUG_CONTEXT=1 cargo dev-agent-ephemeral
   cargo dev-ephemeral
   ```
-- **Named Parallel Instances (`--instance <slug>` / `BOXXY_INSTANCE=<slug>`):** Spawns completely separate D-Bus/GTK namespaces (`[dev:<slug>]`) when testing multiple branches or Git worktrees simultaneously.
+- **Named Parallel Instances (`--instance <slug>` / `BOXXY_INSTANCE=<slug>`):** Spawns completely separate instances (`[dev:<slug>]`) when testing multiple branches or Git worktrees simultaneously.
 
 ---
 

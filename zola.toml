@@ -1,7 +1,7 @@
 # The URL the site will be built for
 base_url = "https://boxxy.dev"
 title = "Boxxy Terminal"
-description = "A powerful CLI tool to simplify your development workflow"
+description = "A GPU-rendered Linux terminal powered by AI characters"
 
 # Whether to automatically compile all Sass files in the sass directory
 compile_sass = false

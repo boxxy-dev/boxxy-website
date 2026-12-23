@@ -60,12 +60,13 @@ boxxy-terminal +keybinds
 | :--- | :--- |
 | New Tab / Close Tab | `Ctrl+Shift+T` / `Ctrl+Shift+Q` |
 | Next / Previous Tab | `Ctrl+Tab` / `Ctrl+Shift+Tab` *(or `Ctrl+PageDown` / `PageUp`)* |
+| Tab Overview | `Ctrl+Shift+G` |
 | Jump to Tab 1–10 | `Alt+1` – `Alt+9`, `Alt+0` |
 
 ---
 
 ## Customizing & Smart Shortcuts
 
-- **Click-to-Record UI:** Open =Preferences= → =Shortcuts= to rebind any action, assign multiple chords, or revert individual rows in one click. Actions without a default shortcut (like **Toggle Maximize Pane**, **Equalize Splits**, **Copy Last Command Output**, **Bookmarks**, or **Background Shells**) can also be bound here.
+- **Click-to-Record UI:** Open =Preferences= → =Shortcuts= to rebind any action, assign multiple chords, or revert individual rows in one click. Actions without a default shortcut (like **Toggle Header Bar**, **Toggle Maximize Pane**, **Equalize Splits**, **Copy Last Command Output**, **Bookmarks**, or **Background Shells**) can also be bound here.
 - **Smart Shortcuts (`performable:`):** Toggle **Smart Shortcut** on actions like Copy to make them context-aware — for example, binding `performable:Ctrl+C` copies when text is selected and sends a normal `^C` interrupt when nothing is selected.
 - **Dotfile-Friendly Config:** Only your customized bindings are written to `~/.config/boxxy-terminal/keybindings.toml`, so untouched shortcuts automatically stay up to date, and edits hot-reload when the window regains focus.

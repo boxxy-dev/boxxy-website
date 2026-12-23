@@ -16,7 +16,7 @@ Instead of repeating the same rules over and over, drop a Markdown playbook into
 Boxxy ships with **four official skills** ready to use. They are **turned off by default** so they never clutter everyday coding turns — enable any of them anytime in =Preferences= (`Ctrl+,`) → =Skills=.
 
 ### Boxxy Theme Creator
-Design a custom look for Boxxy just by describing a vibe or palette. Your character writes a ready-to-use `.toml` theme straight into your themes folder so you can pick it immediately in =Preferences= → =Themes=.
+Design a custom look for Boxxy just by describing a vibe or palette. Your character writes a ready-to-use theme straight into your themes folder, and you pick it in =Preferences= → =Themes=.
 
 > **Try asking:** *"Create a Boxxy theme inspired by Studio Ghibli"*
 
@@ -55,7 +55,7 @@ You can also browse and install community **Skills v2** packages from the [Boxxy
 
 You can add your own skills for anything you do repeatedly — deploying an app, cleaning up Docker, following team conventions, or running local scripts.
 
-Open =Preferences= → =Skills= and click **Open Skills Folder** (located at `~/.config/boxxy-terminal/boxxyclaw/skills/`), then create a folder with a `SKILL.md` file inside:
+Open =Preferences= → =Skills= and click **Open Folder** (located at `~/.config/boxxy-terminal/boxxyclaw/skills/`), then create a folder with a `SKILL.md` file inside:
 
 ```
 ~/.config/boxxy-terminal/boxxyclaw/skills/

@@ -212,6 +212,8 @@ Characters in =BoxxyClaw= can schedule timers, interval laps, background command
 
 Desktop companions can chat directly with any AI character inside a native shell overlay (such as Character Spotlight or Top-Bar Quick Chat), stay synchronized live with an open Boxxy Terminal pane, and hand off any conversation—even mid-turn—into Boxxy Terminal with one click.
 
+*Just want a shortcut or a panel button for chatting? You don't need this API: run `boxxy-terminal +spotlight` to open Boxxy's own [Spotlight](@/spotlight.md).*
+
 | Method / Signal | Signature | Type | Description |
 | :--- | :--- | :--- | :--- |
 | `OpenCompanionSession` | `(s, b) -> (s)` | Method | Accepts `(character_id, force_new)` and returns JSON `Result<CompanionSessionSnapshot, String>`. If the character is active in a Boxxy Terminal pane (`HolderKind::Pane`), attaches live (`surface_owner: "pane"`). Otherwise attaches to an active/parked companion session or opens/resumes one from SQLite (`force_new: true` starts a brand-new session without disturbing an in-flight turn). |

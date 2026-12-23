@@ -30,7 +30,7 @@ Here is the exhaustive list of the metrics we track when telemetry is enabled:
 
 | Category | Metric Name | Description | Data Attributes Collected |
 | :--- | :--- | :--- | :--- |
-| **Growth & Usage** | `app.launch` | Triggered once per application startup. | `os`, `arch`, `pkg_type` (`flatpak`, `native`, `distro`), `version`, `shell` (e.g., `bash`, `zsh`, `fish`), `desktop` (e.g., `GNOME`, `KDE`), `theme` (`Boxxy Dark`, `Boxxy Light`, `Boxxy Community`, `Adwaita`) |
+| **Growth & Usage** | `app.launch` | Triggered once per application startup. | `os`, `arch`, `pkg_type` (`flatpak`, `native`, `distro`), `version`, `shell` (e.g., `bash`, `zsh`, `fish`), `desktop` (e.g., `GNOME`, `KDE`), `theme` (`Boxxy Dark`, `Boxxy Light`, `Boxxy Community`, and `Adwaita` from Boxxy 1) |
 | **AI Usage** | `ai.tokens` | The number of tokens consumed during an AI interaction (`Ollama` and `Custom Endpoints` model names are redacted as `redacted`). | `model_provider`, `model_name`, `role` (`input`/`output`), `feature` |
 | **AI Performance** | `ai.invocations` | A count of AI requests initiated by the user (`Ollama` and `Custom Endpoints` model names are redacted as `redacted`). | `model_provider`, `model_name`, `feature` |
 | **AI Quality** | `ai.latency` | The time it takes (in milliseconds) to receive a response from the AI model. | `model_provider`, `model_name`, `feature` |
