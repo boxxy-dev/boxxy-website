@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terminal — Boxxy Terminal</title>
-    <meta name="description" content="A powerful CLI tool to simplify your development workflow">
+    <meta name="description" content="A GPU-rendered Linux terminal powered by AI characters">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,6 +94,7 @@
             <a href="/keybindings" class="bx-nav-row ">Keybindings</a>
             <a href="/vi-mode" class="bx-nav-row ">Vi Mode</a>
             <a href="/shaders" class="bx-nav-row ">Shaders</a>
+            <a href="/spotlight" class="bx-nav-row ">Spotlight</a>
             <a href="/reminders" class="bx-nav-row ">Reminders</a>
             <a href="/bookmarks" class="bx-nav-row ">Bookmarks</a>
             <a href="/run-in-background" class="bx-nav-row ">Run in Background</a>
@@ -129,13 +130,13 @@
 
         
             <h1 id="terminal"><a class="zola-anchor" href="#terminal" aria-label="Anchor link for: terminal">🔗</a>Terminal</h1>
-<p>Boxxy is, first and foremost, a fast Linux terminal built in Rust for <strong>GTK 4.24+</strong>. Even if you never turn on the AI features, you get a crisp, responsive terminal designed for everyday speed and clean desktop integration.</p>
+<p>Boxxy is, first and foremost, a fast, GPU-rendered Linux terminal written in Rust. Even if you never turn on the AI features, you get a crisp, responsive terminal designed for everyday speed and clean desktop integration.</p>
 <hr />
 <h2 id="fast-rust-engine-boxxy-vte"><a class="zola-anchor" href="#fast-rust-engine-boxxy-vte" aria-label="Anchor link for: fast-rust-engine-boxxy-vte">🔗</a>Fast Rust Engine (<code>boxxy-vte</code>)</h2>
 <p>At the core of Boxxy is a custom, 100% Rust terminal engine built for smooth rendering and modern shell features:</p>
 <ul>
-<li><strong>GPU-Accelerated Rendering:</strong> Uses GTK4's scene graph with optional native Wayland frosted-glass blur for crisp text and silky scrolling.</li>
-<li><strong>Kitty Graphics &amp; Built-In Image Viewer:</strong> Render images directly in the terminal grid, or inspect high-res images in Boxxy's built-in multi-tab <strong>Image Viewer</strong> with fast thumbnail decoding, pan/zoom, and clipboard copy.</li>
+<li><strong>GPU-Accelerated Rendering:</strong> Draws everything on the GPU with <a rel="external" href="https://github.com/anomalyco/rune">Rune</a> for crisp text and smooth scrolling, and rests completely when nothing changes.</li>
+<li><strong>Kitty Graphics &amp; Image Previews:</strong> Render images directly in the terminal grid, and preview linked images and videos without leaving Boxxy.</li>
 <li><strong>Smart Shell Integration:</strong> Full support for <strong>OSC 133</strong> prompt markers, <strong>OSC 7</strong> directory tracking, <strong>OSC 8</strong> clickable hyperlinks (with media previews on hover), and <strong>OSC 9;4</strong> progress bars (from Cargo, Flatpak, and more) rendered natively in the UI.</li>
 <li><strong>Reflow, Search &amp; Wayland Clipboard:</strong> Smooth text reflow on window resize, fast Unicode-aware regex search, full-scrollback selection with edge autoscrolling, and reliable Wayland clipboard persistence.</li>
 </ul>
@@ -150,8 +151,8 @@
 <hr />
 <h2 id="themes-appearance"><a class="zola-anchor" href="#themes-appearance" aria-label="Anchor link for: themes-appearance">🔗</a>Themes &amp; Appearance</h2>
 <ul>
-<li><strong>Boxxy Themes:</strong> Switch between official =Boxxy Dark= and =Boxxy Light=, pick a custom <strong>Accent Color</strong>, load hot-reloaded community <code>.toml</code> themes, or follow your system's Adwaita style. See the <a href="https://boxxy.dev/theme-api/">Boxxy Theme API</a>.</li>
-<li><strong>Terminal Palettes &amp; Glass:</strong> Choose from community iTerm2 terminal color schemes, adjust window opacity with frosted-glass blur, or set tab-wide background images.</li>
+<li><strong>Boxxy Themes:</strong> Switch between official =Boxxy Dark= and =Boxxy Light=, pick a custom <strong>Accent Color</strong>, install community themes from the <a href="/store/themes/">Boxxy Store</a>, or follow your system's light and dark mode. To make your own, see the <a href="https://boxxy.dev/theme-api/">Boxxy Theme API</a>.</li>
+<li><strong>Terminal Palettes &amp; Glass:</strong> Choose from 889 terminal color schemes in the <strong>Colors</strong> tab of the sidebar, make the terminal translucent with frosted-glass blur (on compositors that support it), or set a background image.</li>
 </ul>
 <hr />
 <h2 id="bookmarks-shortcuts-cli"><a class="zola-anchor" href="#bookmarks-shortcuts-cli" aria-label="Anchor link for: bookmarks-shortcuts-cli">🔗</a>Bookmarks, Shortcuts &amp; CLI</h2>
@@ -159,7 +160,7 @@
 <li><strong>Interactive Bookmarks:</strong> Save reusable =Bash= and =Python= scripts with <code>{{{variable}}}</code> placeholders and run them through a quick in-terminal form. <a href="https://boxxy.dev/bookmarks/">Learn how Bookmarks work →</a></li>
 <li><strong>Command Palette &amp; Custom Shortcuts:</strong> Press <code>Ctrl+Shift+P</code> to jump to any action, or click-to-record your own keybindings (and Smart Shortcuts) in =Preferences= → =Shortcuts=. <a href="https://boxxy.dev/keybindings/">See all default Keybindings →</a></li>
 <li><strong>Built-In Vi Mode:</strong> Press <code>Ctrl+Shift+Space</code> to navigate scrollback with Vim motions, select text in character/line/block visual modes, jump between prompts, open links, or send output straight to =BoxxyClaw=. <a href="https://boxxy.dev/vi-mode/">See the Vi Mode guide →</a></li>
-<li><strong>Modern CLI:</strong> Open tabs, directories, or commands from anywhere (<code>-t</code>, <code>-d</code>, <code>-e</code>, <code>--hold</code>), or run headless utilities like <code>boxxy-terminal +doctor</code>, <code>+env</code>, and <code>+agent status</code>.</li>
+<li><strong>Modern CLI:</strong> Open tabs, directories, or commands from anywhere (<code>-t</code>, <code>-d</code>, <code>-e</code>), or run headless utilities like <code>boxxy-terminal +doctor</code>, <code>+env</code>, and <code>+agent status</code>.</li>
 <li><strong>Desktop Integration:</strong> Right-click any folder in <strong>GNOME Files (Nautilus)</strong> to <strong>Open With Boxxy</strong>, and keep an eye on background shells from your panel with the <a href="https://boxxy.dev/desktop-integrations/">GNOME Shell &amp; COSMIC companions</a>.</li>
 </ul>
 
@@ -207,6 +208,8 @@
                         </a>
                     
                 </div>
+            
+        
             
         
             
@@ -285,7 +288,7 @@
         <div class="bx-footer-inner">
             <div class="bx-footer-left">
                 <span class="bx-footer-prompt">&gt;_</span>
-                <span>Boxxy Terminal · Built with Rust &amp; GTK4 for Linux</span>
+                <span>Boxxy Terminal · Built with Rust &amp; Rune for Linux</span>
             </div>
             <div class="bx-footer-links">
                 <a href="/getting-started">Docs</a>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Keybindings — Boxxy Terminal</title>
-    <meta name="description" content="A powerful CLI tool to simplify your development workflow">
+    <meta name="description" content="A GPU-rendered Linux terminal powered by AI characters">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,6 +94,7 @@
             <a href="/keybindings" class="bx-nav-row is-selected">Keybindings</a>
             <a href="/vi-mode" class="bx-nav-row ">Vi Mode</a>
             <a href="/shaders" class="bx-nav-row ">Shaders</a>
+            <a href="/spotlight" class="bx-nav-row ">Spotlight</a>
             <a href="/reminders" class="bx-nav-row ">Reminders</a>
             <a href="/bookmarks" class="bx-nav-row ">Bookmarks</a>
             <a href="/run-in-background" class="bx-nav-row ">Run in Background</a>
@@ -167,12 +168,13 @@
 <table><thead><tr><th style="text-align: left">Action</th><th style="text-align: left">Default Shortcut</th></tr></thead><tbody>
 <tr><td style="text-align: left">New Tab / Close Tab</td><td style="text-align: left"><code>Ctrl+Shift+T</code> / <code>Ctrl+Shift+Q</code></td></tr>
 <tr><td style="text-align: left">Next / Previous Tab</td><td style="text-align: left"><code>Ctrl+Tab</code> / <code>Ctrl+Shift+Tab</code> <em>(or <code>Ctrl+PageDown</code> / <code>PageUp</code>)</em></td></tr>
+<tr><td style="text-align: left">Tab Overview</td><td style="text-align: left"><code>Ctrl+Shift+G</code></td></tr>
 <tr><td style="text-align: left">Jump to Tab 1–10</td><td style="text-align: left"><code>Alt+1</code> – <code>Alt+9</code>, <code>Alt+0</code></td></tr>
 </tbody></table>
 <hr />
 <h2 id="customizing-smart-shortcuts"><a class="zola-anchor" href="#customizing-smart-shortcuts" aria-label="Anchor link for: customizing-smart-shortcuts">🔗</a>Customizing &amp; Smart Shortcuts</h2>
 <ul>
-<li><strong>Click-to-Record UI:</strong> Open =Preferences= → =Shortcuts= to rebind any action, assign multiple chords, or revert individual rows in one click. Actions without a default shortcut (like <strong>Toggle Maximize Pane</strong>, <strong>Equalize Splits</strong>, <strong>Copy Last Command Output</strong>, <strong>Bookmarks</strong>, or <strong>Background Shells</strong>) can also be bound here.</li>
+<li><strong>Click-to-Record UI:</strong> Open =Preferences= → =Shortcuts= to rebind any action, assign multiple chords, or revert individual rows in one click. Actions without a default shortcut (like <strong>Toggle Header Bar</strong>, <strong>Toggle Maximize Pane</strong>, <strong>Equalize Splits</strong>, <strong>Copy Last Command Output</strong>, <strong>Bookmarks</strong>, or <strong>Background Shells</strong>) can also be bound here.</li>
 <li><strong>Smart Shortcuts (<code>performable:</code>):</strong> Toggle <strong>Smart Shortcut</strong> on actions like Copy to make them context-aware — for example, binding <code>performable:Ctrl+C</code> copies when text is selected and sends a normal <code>^C</code> interrupt when nothing is selected.</li>
 <li><strong>Dotfile-Friendly Config:</strong> Only your customized bindings are written to <code>~/.config/boxxy-terminal/keybindings.toml</code>, so untouched shortcuts automatically stay up to date, and edits hot-reload when the window regains focus.</li>
 </ul>
@@ -223,6 +225,8 @@
                         </a>
                     
                 </div>
+            
+        
             
         
             
@@ -304,7 +308,7 @@
         <div class="bx-footer-inner">
             <div class="bx-footer-left">
                 <span class="bx-footer-prompt">&gt;_</span>
-                <span>Boxxy Terminal · Built with Rust &amp; GTK4 for Linux</span>
+                <span>Boxxy Terminal · Built with Rust &amp; Rune for Linux</span>
             </div>
             <div class="bx-footer-links">
                 <a href="/getting-started">Docs</a>

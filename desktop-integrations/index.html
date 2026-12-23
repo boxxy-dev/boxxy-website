@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Desktop Integrations — Boxxy Terminal</title>
-    <meta name="description" content="A powerful CLI tool to simplify your development workflow">
+    <meta name="description" content="A GPU-rendered Linux terminal powered by AI characters">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,6 +94,7 @@
             <a href="/keybindings" class="bx-nav-row ">Keybindings</a>
             <a href="/vi-mode" class="bx-nav-row ">Vi Mode</a>
             <a href="/shaders" class="bx-nav-row ">Shaders</a>
+            <a href="/spotlight" class="bx-nav-row ">Spotlight</a>
             <a href="/reminders" class="bx-nav-row ">Reminders</a>
             <a href="/bookmarks" class="bx-nav-row ">Bookmarks</a>
             <a href="/run-in-background" class="bx-nav-row ">Run in Background</a>
@@ -300,6 +301,7 @@
 <hr />
 <h2 id="5-companion-chat-live-terminal-handoff-api"><a class="zola-anchor" href="#5-companion-chat-live-terminal-handoff-api" aria-label="Anchor link for: 5-companion-chat-live-terminal-handoff-api">🔗</a>5. Companion Chat &amp; Live Terminal Handoff API</h2>
 <p>Desktop companions can chat directly with any AI character inside a native shell overlay (such as Character Spotlight or Top-Bar Quick Chat), stay synchronized live with an open Boxxy Terminal pane, and hand off any conversation—even mid-turn—into Boxxy Terminal with one click.</p>
+<p><em>Just want a shortcut or a panel button for chatting? You don't need this API: run <code>boxxy-terminal +spotlight</code> to open Boxxy's own <a href="https://boxxy.dev/spotlight/">Spotlight</a>.</em></p>
 <table><thead><tr><th style="text-align: left">Method / Signal</th><th style="text-align: left">Signature</th><th style="text-align: left">Type</th><th style="text-align: left">Description</th></tr></thead><tbody>
 <tr><td style="text-align: left"><code>OpenCompanionSession</code></td><td style="text-align: left"><code>(s, b) -&gt; (s)</code></td><td style="text-align: left">Method</td><td style="text-align: left">Accepts <code>(character_id, force_new)</code> and returns JSON <code>Result&lt;CompanionSessionSnapshot, String&gt;</code>. If the character is active in a Boxxy Terminal pane (<code>HolderKind::Pane</code>), attaches live (<code>surface_owner: "pane"</code>). Otherwise attaches to an active/parked companion session or opens/resumes one from SQLite (<code>force_new: true</code> starts a brand-new session without disturbing an in-flight turn).</td></tr>
 <tr><td style="text-align: left"><code>ParkCompanionHolder</code></td><td style="text-align: left"><code>(s) -&gt; ()</code></td><td style="text-align: left">Method</td><td style="text-align: left">Accepts <code>holder_id</code>. Call when hiding an overlay or locking the screen: detaches <code>owner_bus_name</code> on active <code>HolderKind::Companion</code> sessions so they stay alive across reopens without blocking background Dreaming, tears down unused 0-turn claims, and no-ops on <code>HolderKind::Pane</code>.</td></tr>
@@ -436,6 +438,8 @@
         
             
         
+            
+        
     </div>
 
     
@@ -507,7 +511,7 @@
         <div class="bx-footer-inner">
             <div class="bx-footer-left">
                 <span class="bx-footer-prompt">&gt;_</span>
-                <span>Boxxy Terminal · Built with Rust &amp; GTK4 for Linux</span>
+                <span>Boxxy Terminal · Built with Rust &amp; Rune for Linux</span>
             </div>
             <div class="bx-footer-links">
                 <a href="/getting-started">Docs</a>

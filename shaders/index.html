@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shaders — Boxxy Terminal</title>
-    <meta name="description" content="A powerful CLI tool to simplify your development workflow">
+    <meta name="description" content="A GPU-rendered Linux terminal powered by AI characters">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,6 +94,7 @@
             <a href="/keybindings" class="bx-nav-row ">Keybindings</a>
             <a href="/vi-mode" class="bx-nav-row ">Vi Mode</a>
             <a href="/shaders" class="bx-nav-row is-selected">Shaders</a>
+            <a href="/spotlight" class="bx-nav-row ">Spotlight</a>
             <a href="/reminders" class="bx-nav-row ">Reminders</a>
             <a href="/bookmarks" class="bx-nav-row ">Bookmarks</a>
             <a href="/run-in-background" class="bx-nav-row ">Run in Background</a>
@@ -120,7 +121,7 @@
         <div class="bx-crumb">
             <span>Docs</span>
             <span class="bx-crumb-sep">/</span>
-            <span>Getting Started</span>
+            <span>What Boxxy Can Do</span>
             
                 <span class="bx-crumb-sep">/</span>
                 <span class="bx-crumb-current">Shaders</span>
@@ -129,70 +130,33 @@
 
         
             <h1 id="shaders"><a class="zola-anchor" href="#shaders" aria-label="Anchor link for: shaders">🔗</a>Shaders</h1>
-<p>Boxxy includes a built-in <strong>GPU shader engine</strong> compatible with drop-in <strong>Ghostty</strong> and <strong>Shadertoy</strong> <code>.glsl</code> fragment shaders. Layer animated backdrops behind razor-sharp native text, apply full-terminal CRT and phosphor bloom post-processing, or add event-driven cursor trails that sleep at <strong>0% GPU</strong> when you stop typing.</p>
-<blockquote>
-<p><strong>Zero overhead when off:</strong> While shaders are disabled, Boxxy allocates zero OpenGL contexts, zero framebuffers, and zero animation timers.</p>
-</blockquote>
+<p>Boxxy runs <strong>Ghostty</strong> and <strong>Shadertoy</strong> <code>.glsl</code> shaders on your GPU: animated backdrops behind your text, effects over the whole terminal, and cursor trails that sleep when you stop typing.</p>
 <hr />
-<h2 id="enabling-configuring-shaders"><a class="zola-anchor" href="#enabling-configuring-shaders" aria-label="Anchor link for: enabling-configuring-shaders">🔗</a>Enabling &amp; Configuring Shaders</h2>
+<h2 id="turning-shaders-on"><a class="zola-anchor" href="#turning-shaders-on" aria-label="Anchor link for: turning-shaders-on">🔗</a>Turning Shaders On</h2>
 <ol>
-<li>Open =Preferences= (<code>Ctrl+,</code>) → =Shaders= and turn on <strong>Enable Terminal Shaders</strong>.</li>
-<li>Choose any combination of:
-<ul>
-<li><strong>Background and Post-Process</strong> — your primary backdrop or full-terminal filter.</li>
-<li><strong>Chained Second Pass</strong> — an optional second pass that receives Pass 1's output on <code>iChannel0</code>.</li>
-<li><strong>Cursor Effect</strong> — an event-driven cursor trail, glow, or keystroke ripple.</li>
-</ul>
-</li>
-<li>Adjust any live sliders, switches, or color pickers under <strong>Shader Controls</strong> — uniform updates stream directly to the GPU without recompiling.</li>
+<li>Open =Preferences= (<code>Ctrl+,</code>) → =Shaders=.</li>
+<li>Switch on an effect, which also turns on <strong>Enable Shaders</strong>. You can use one <strong>Screen Effect</strong> and one <strong>Cursor Effect</strong> at a time.</li>
+<li>Click an effect to see a live preview and change its options.</li>
 </ol>
-<p>You can also toggle or reload shaders anytime from the <strong>Command Palette</strong> (<code>Ctrl+Shift+P</code>):</p>
-<ul>
-<li><strong>Toggle Terminal Shaders</strong> — quickly turn all GPU shaders on or off.</li>
-<li><strong>Toggle Shader Readability Mode</strong> — dim bright backgrounds temporarily while reading dense logs.</li>
-<li><strong>Reload Custom Shaders</strong> — force a fresh recompile of custom <code>.glsl</code> files.</li>
-</ul>
+<p>The <strong>Command Palette</strong> (<code>Ctrl+Shift+P</code>) also has <strong>Toggle Terminal Shaders</strong> and <strong>Reload Custom Shaders</strong>.</p>
 <hr />
 <h2 id="built-in-shaders"><a class="zola-anchor" href="#built-in-shaders" aria-label="Anchor link for: built-in-shaders">🔗</a>Built-in Shaders</h2>
-<p>Boxxy ships with <strong>10 built-in presets</strong> ready to use out of the box:</p>
-<h3 id="background-shaders-crisp-native-text-on-top"><a class="zola-anchor" href="#background-shaders-crisp-native-text-on-top" aria-label="Anchor link for: background-shaders-crisp-native-text-on-top">🔗</a>Background Shaders <em>(crisp native text on top)</em></h3>
-<table><thead><tr><th style="text-align: left">Shader</th><th style="text-align: left">Description</th><th style="text-align: left">Cadence</th></tr></thead><tbody>
-<tr><td style="text-align: left"><strong>Boxxy Aurora</strong></td><td style="text-align: left">Theme-reactive aurora ribbons harmonized with Boxxy's 3-color triad</td><td style="text-align: left">Animated</td></tr>
-<tr><td style="text-align: left"><strong>Deep Starfield</strong></td><td style="text-align: left">Multi-layer parallax starfield that glides smoothly as you scroll</td><td style="text-align: left">Animated</td></tr>
-<tr><td style="text-align: left"><strong>Cyber Grid</strong></td><td style="text-align: left">Retrowave perspective horizon grid that pulses softly on keystrokes</td><td style="text-align: left">Animated</td></tr>
-<tr><td style="text-align: left"><strong>Analog Film Grain</strong></td><td style="text-align: left">Subtle monochrome grain texture for warm analog depth</td><td style="text-align: left">Animated</td></tr>
+<table><thead><tr><th style="text-align: left">Shader</th><th style="text-align: left">What it does</th><th style="text-align: left">Moves</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Aurora</strong></td><td style="text-align: left">Northern lights in your theme's colors, drifting behind the text</td><td style="text-align: left">Always</td></tr>
+<tr><td style="text-align: left"><strong>Starfield</strong></td><td style="text-align: left">A slow drift through deep space, with a faint nebula and a rare shooting star</td><td style="text-align: left">Always</td></tr>
+<tr><td style="text-align: left"><strong>CRT</strong></td><td style="text-align: left">A curved glass tube with scanlines and glowing phosphor</td><td style="text-align: left">Never</td></tr>
+<tr><td style="text-align: left"><strong>Command Glitch</strong></td><td style="text-align: left">The screen tears for a moment when a command fails</td><td style="text-align: left">On a failed command</td></tr>
+<tr><td style="text-align: left"><strong>Cursor Blaze</strong></td><td style="text-align: left">The cursor sweeps to its new place and leaves a glowing trail</td><td style="text-align: left">With the cursor</td></tr>
+<tr><td style="text-align: left"><strong>Cursor Sparks</strong></td><td style="text-align: left">Sparks fly off the cursor, more of them the farther it jumps</td><td style="text-align: left">With the cursor</td></tr>
 </tbody></table>
-<h3 id="post-process-shaders-full-terminal-via-ichannel0"><a class="zola-anchor" href="#post-process-shaders-full-terminal-via-ichannel0" aria-label="Anchor link for: post-process-shaders-full-terminal-via-ichannel0">🔗</a>Post-Process Shaders <em>(full terminal via <code>iChannel0</code>)</em></h3>
-<table><thead><tr><th style="text-align: left">Shader</th><th style="text-align: left">Description</th><th style="text-align: left">Cadence</th></tr></thead><tbody>
-<tr><td style="text-align: left"><strong>CRT Classic</strong></td><td style="text-align: left">Curved glass CRT filter with scanlines, subtle RGB mask, and phosphor persistence</td><td style="text-align: left">Animated</td></tr>
-<tr><td style="text-align: left"><strong>Phosphor Bloom</strong></td><td style="text-align: left">Soft glowing bloom around bright syntax-highlighted text</td><td style="text-align: left">Static <em>(0% idle GPU)</em></td></tr>
-<tr><td style="text-align: left"><strong>Command Glitch</strong></td><td style="text-align: left"><code>OSC 133</code> shell-reactive chromatic glitch burst when a command exits with an error</td><td style="text-align: left">Event-Driven</td></tr>
-</tbody></table>
-<h3 id="cursor-shaders-0-gpu-when-idle"><a class="zola-anchor" href="#cursor-shaders-0-gpu-when-idle" aria-label="Anchor link for: cursor-shaders-0-gpu-when-idle">🔗</a>Cursor Shaders <em>(0% GPU when idle)</em></h3>
-<table><thead><tr><th style="text-align: left">Shader</th><th style="text-align: left">Description</th><th style="text-align: left">Cadence</th></tr></thead><tbody>
-<tr><td style="text-align: left"><strong>Cursor Blaze</strong></td><td style="text-align: left">Smooth Ghostty-style directional comet trail when jumping across lines or words</td><td style="text-align: left">Event-Driven</td></tr>
-<tr><td style="text-align: left"><strong>Cursor Glow</strong></td><td style="text-align: left">Soft ambient halo around the active cursor that pulses gently on keystrokes</td><td style="text-align: left">Event-Driven</td></tr>
-<tr><td style="text-align: left"><strong>Cursor Ripple</strong></td><td style="text-align: left">Expanding ring ripple triggered whenever the cursor jumps or you type</td><td style="text-align: left">Event-Driven</td></tr>
-</tbody></table>
-<hr />
-<h2 id="execution-stages-power-saving"><a class="zola-anchor" href="#execution-stages-power-saving" aria-label="Anchor link for: execution-stages-power-saving">🔗</a>Execution Stages &amp; Power Saving</h2>
-<p>Boxxy runs shaders in two distinct rendering stages so you never have to trade text clarity for visual flair:</p>
-<ul>
-<li><strong>Background:</strong> Renders behind the terminal while native Pango glyphs and Kitty graphics render crisp and unblurred on top.</li>
-<li><strong>Full Content:</strong> Captures the terminal at full HiDPI resolution into <code>iChannel0</code> (only when terminal content actually changes) so CRT curvature, scanlines, and bloom can transform text and background together.</li>
-</ul>
-<p>To keep laptops cool and quiet, Boxxy automatically gates animation ticks:</p>
-<ul>
-<li><strong>Animation Policy</strong> (<code>Focused</code>, <code>All Panes</code>, or <code>Static</code>) — by default, unfocused split panes hold their last rendered frame at 0 Hz.</li>
-<li><strong>Pause Animations on Battery</strong> — freezes continuous shader timers automatically when running on battery power.</li>
-<li><strong>Event-Driven Sleep</strong> — cursor and command-reactive shaders wake on keystrokes, cursor jumps, or <code>OSC 133</code> command completions and remove their frame timer as soon as the effect settles.</li>
-<li><strong>Pause Cursor Effect in Fullscreen TUIs</strong> — automatically suspends cursor trails inside alternate-screen apps like <code>vim</code> or <code>btop</code>.</li>
-</ul>
+<p>Aurora, Starfield, CRT and Command Glitch are screen effects. The other two are cursor effects.</p>
+<h3 id="saving-power"><a class="zola-anchor" href="#saving-power" aria-label="Anchor link for: saving-power">🔗</a>Saving Power</h3>
+<p>Only shaders that always move keep the GPU busy, and only in the focused window. The others rest until something happens. <strong>Pause on Battery</strong> makes moving backgrounds stand still while you are unplugged.</p>
 <hr />
 <h2 id="custom-shaders-ghostty-shadertoy"><a class="zola-anchor" href="#custom-shaders-ghostty-shadertoy" aria-label="Anchor link for: custom-shaders-ghostty-shadertoy">🔗</a>Custom Shaders (Ghostty &amp; Shadertoy)</h2>
 <p>Drop any <code>.glsl</code> fragment shader defining <code>void mainImage(out vec4 fragColor, in vec2 fragCoord)</code> into:</p>
 <pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>~/.config/boxxy-terminal/shaders/</span></span></code></pre>
-<p><em>(Click <strong>Open Shaders Folder</strong> in =Preferences= → =Shaders= to open it directly.)</em> With <strong>Live Hot-Reload</strong> enabled, saving edits to any <code>.glsl</code> file automatically recompiles and updates every open terminal pane.</p>
+<p><em>(Click <strong>Open Folder</strong> in =Preferences= → =Shaders= to open it directly.)</em> When you save a <code>.glsl</code> file, every open terminal pane picks up the change.</p>
 <h3 id="optional-metadata-live-preferences-controls"><a class="zola-anchor" href="#optional-metadata-live-preferences-controls" aria-label="Anchor link for: optional-metadata-live-preferences-controls">🔗</a>Optional Metadata &amp; Live Preferences Controls</h3>
 <p>Plain Ghostty and Shadertoy shaders work unmodified. To give your custom shader a friendly name, description, and live interactive controls in =Preferences= → =Shaders=, add an optional <code>/*! boxxy-shader ... */</code> TOML header and <code>// control</code> comments right above your <code>uniform</code> declarations:</p>
 <pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="glsl"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;">/*! boxxy-shader</span></span>
@@ -252,7 +216,7 @@
 </blockquote>
 <hr />
 <h2 id="cli-tools"><a class="zola-anchor" href="#cli-tools" aria-label="Anchor link for: cli-tools">🔗</a>CLI Tools</h2>
-<p>List all discovered shaders or validate custom <code>.glsl</code> files directly from the command line (checks both OpenGL 3.3 Core and OpenGL ES 3.0 compilation):</p>
+<p>List all discovered shaders or validate custom <code>.glsl</code> files directly from the command line:</p>
 <pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># List all built-in and custom shaders with status and cadence</span></span>
 <span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">boxxy-terminal</span><span style="color: #A6E3A1;"> +shader list</span></span>
 <span class="giallo-l"></span>
@@ -305,12 +269,14 @@
                 </div>
                 <div class="bx-pager-col is-right">
                     
-                        <a href="&#x2F;reminders&#x2F;" class="bx-pager-btn is-next">
+                        <a href="&#x2F;spotlight&#x2F;" class="bx-pager-btn is-next">
                             <span class="bx-pager-dir">Next →</span>
-                            <span class="bx-pager-title">Reminders</span>
+                            <span class="bx-pager-title">Spotlight</span>
                         </a>
                     
                 </div>
+            
+        
             
         
             
@@ -352,7 +318,7 @@
         <ul class="bx-toc-list">
             
                 <li>
-                    <a href="#enabling-configuring-shaders" data-toc-link="enabling-configuring-shaders" class="is-active">Enabling &amp; Configuring Shaders</a>
+                    <a href="#turning-shaders-on" data-toc-link="turning-shaders-on" class="is-active">Turning Shaders On</a>
                     
                 </li>
             
@@ -362,23 +328,10 @@
                         <ul class="bx-toc-sublist">
                             
                                 <li>
-                                    <a href="#background-shaders-crisp-native-text-on-top" data-toc-link="background-shaders-crisp-native-text-on-top">Background Shaders (crisp native text on top)</a>
-                                </li>
-                            
-                                <li>
-                                    <a href="#post-process-shaders-full-terminal-via-ichannel0" data-toc-link="post-process-shaders-full-terminal-via-ichannel0">Post-Process Shaders (full terminal via iChannel0)</a>
-                                </li>
-                            
-                                <li>
-                                    <a href="#cursor-shaders-0-gpu-when-idle" data-toc-link="cursor-shaders-0-gpu-when-idle">Cursor Shaders (0% GPU when idle)</a>
+                                    <a href="#saving-power" data-toc-link="saving-power">Saving Power</a>
                                 </li>
                             
                         </ul>
-                    
-                </li>
-            
-                <li>
-                    <a href="#execution-stages-power-saving" data-toc-link="execution-stages-power-saving" class="">Execution Stages &amp; Power Saving</a>
                     
                 </li>
             
@@ -421,7 +374,7 @@
         <div class="bx-footer-inner">
             <div class="bx-footer-left">
                 <span class="bx-footer-prompt">&gt;_</span>
-                <span>Boxxy Terminal · Built with Rust &amp; GTK4 for Linux</span>
+                <span>Boxxy Terminal · Built with Rust &amp; Rune for Linux</span>
             </div>
             <div class="bx-footer-links">
                 <a href="/getting-started">Docs</a>

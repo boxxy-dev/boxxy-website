@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Development — Boxxy Terminal</title>
-    <meta name="description" content="A powerful CLI tool to simplify your development workflow">
+    <meta name="description" content="A GPU-rendered Linux terminal powered by AI characters">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,6 +94,7 @@
             <a href="/keybindings" class="bx-nav-row ">Keybindings</a>
             <a href="/vi-mode" class="bx-nav-row ">Vi Mode</a>
             <a href="/shaders" class="bx-nav-row ">Shaders</a>
+            <a href="/spotlight" class="bx-nav-row ">Spotlight</a>
             <a href="/reminders" class="bx-nav-row ">Reminders</a>
             <a href="/bookmarks" class="bx-nav-row ">Bookmarks</a>
             <a href="/run-in-background" class="bx-nav-row ">Run in Background</a>
@@ -138,9 +139,11 @@
 <p>We welcome contributions! For the best results, check the root <code>AGENTS.md</code> and crate-level <code>AGENTS.md</code> files before opening an issue or pull request so your changes match Boxxy's modular crate boundaries.</p>
 <hr />
 <h2 id="requirements-building-testing"><a class="zola-anchor" href="#requirements-building-testing" aria-label="Anchor link for: requirements-building-testing">🔗</a>Requirements, Building &amp; Testing</h2>
-<p>Boxxy is built with =Rust 2024 (v1.98+)= and requires =GTK 4.22+=, =Libadwaita 1.9+=, =GtkSourceView 5=, and =GStreamer= (with base, good, and libav plugins). For standard development and local testing, use =Cargo= directly:</p>
+<p>Boxxy is written in =Rust 2024 (v1.98+)= on <a rel="external" href="https://github.com/anomalyco/rune">Rune</a>, which Cargo downloads for you. You also need a C and C++ compiler, =CMake=, =pkg-config=, =NASM=, and the development files of =Wayland= and =libxkbcommon=. On Fedora:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">sudo</span><span style="color: #A6E3A1;"> dnf install gcc gcc-c++ make cmake pkgconf-pkg-config nasm wayland-devel libxkbcommon-devel</span></span></code></pre>
+<p>Then use =Cargo= directly:</p>
 <pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">cargo</span><span style="color: #A6E3A1;"> build -p boxxy-agent -p boxxy-app</span></span>
-<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">cargo</span><span style="color: #A6E3A1;"> test</span></span></code></pre>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">cargo</span><span style="color: #A6E3A1;"> test --workspace</span></span></code></pre>
 <p>Please note that a standard Cargo build runs natively on your host; if you are working on sandbox-specific features, test inside a =Flatpak= build as well.</p>
 <h3 id="building-the-flatpak"><a class="zola-anchor" href="#building-the-flatpak" aria-label="Anchor link for: building-the-flatpak">🔗</a>Building the Flatpak</h3>
 <p>To build and test the =Flatpak= bundle locally, follow these steps:</p>
@@ -157,7 +160,7 @@
 <pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">flatpak-builder</span><span style="color: #A6E3A1;"> --user --install --force-clean build-dir flatpak/dev.boxxy.BoxxyTerminal.yml</span></span></code></pre>
 <hr />
 <h2 id="developing-boxxy-inside-boxxy-dev-mode"><a class="zola-anchor" href="#developing-boxxy-inside-boxxy-dev-mode" aria-label="Anchor link for: developing-boxxy-inside-boxxy-dev-mode">🔗</a>Developing Boxxy Inside Boxxy (<code>--dev</code> Mode)</h2>
-<p>You can use your daily =Stable Boxxy= installation to develop, run, and test source builds of Boxxy side-by-side without colliding on GTK or D-Bus singletons.</p>
+<p>You can use your daily =Stable Boxxy= installation to develop, run, and test source builds of Boxxy side-by-side without the two getting in each other's way.</p>
 <p>Passing <code>--dev</code> (or setting <code>BOXXY_DEV=1</code>) launches an isolated host daemon (<code>dev.boxxy.BoxxyAgent.Devel</code>) and client window (<code>dev.boxxy.BoxxyTerminal.Devel</code>), marked with a warning-colored <code>[dev]</code> badge in the headerbar while disabling self-updates and telemetry.</p>
 <h3 id="two-pane-split-workflow"><a class="zola-anchor" href="#two-pane-split-workflow" aria-label="Anchor link for: two-pane-split-workflow">🔗</a>Two-Pane Split Workflow</h3>
 <p>Open two split panes inside Stable Boxxy and use the workspace Cargo aliases:</p>
@@ -170,7 +173,7 @@
 <li><strong>Seeded Dev Profile (Default — <code>--dev</code>):</strong> Uses <code>~/.config/boxxy-terminal-dev/</code>. On first launch, it automatically copies your <code>settings.json</code>, API keys, themes, profile avatar, bookmarks, characters, and skills from <code>~/.config/boxxy-terminal/</code> while keeping a separate SQLite database (<code>boxxy.db</code>) so schema changes never affect Stable. To pull updated settings from Stable later, run:<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">cargo</span><span style="color: #A6E3A1;"> dev-sync</span></span></code></pre></li>
 <li><strong>Clean Factory Defaults (<code>--ephemeral</code>):</strong> Starts with a fresh, lock-coordinated temporary directory (<code>$XDG_RUNTIME_DIR/boxxy-terminal-ephemeral-dev</code>) to test default settings and first-run behavior:<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Optional Pane 1 (foreground logs): BOXXY_DEBUG_CONTEXT=1 cargo dev-agent-ephemeral</span></span>
 <span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">cargo</span><span style="color: #A6E3A1;"> dev-ephemeral</span></span></code></pre></li>
-<li><strong>Named Parallel Instances (<code>--instance &lt;slug&gt;</code> / <code>BOXXY_INSTANCE=&lt;slug&gt;</code>):</strong> Spawns completely separate D-Bus/GTK namespaces (<code>[dev:&lt;slug&gt;]</code>) when testing multiple branches or Git worktrees simultaneously.</li>
+<li><strong>Named Parallel Instances (<code>--instance &lt;slug&gt;</code> / <code>BOXXY_INSTANCE=&lt;slug&gt;</code>):</strong> Spawns completely separate instances (<code>[dev:&lt;slug&gt;]</code>) when testing multiple branches or Git worktrees simultaneously.</li>
 </ul>
 <hr />
 <h2 id="context-debugging"><a class="zola-anchor" href="#context-debugging" aria-label="Anchor link for: context-debugging">🔗</a>Context Debugging</h2>
@@ -212,6 +215,8 @@
                         </a>
                     
                 </div>
+            
+        
             
         
             
@@ -327,7 +332,7 @@
         <div class="bx-footer-inner">
             <div class="bx-footer-left">
                 <span class="bx-footer-prompt">&gt;_</span>
-                <span>Boxxy Terminal · Built with Rust &amp; GTK4 for Linux</span>
+                <span>Boxxy Terminal · Built with Rust &amp; Rune for Linux</span>
             </div>
             <div class="bx-footer-links">
                 <a href="/getting-started">Docs</a>

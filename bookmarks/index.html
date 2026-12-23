@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bookmarks — Boxxy Terminal</title>
-    <meta name="description" content="A powerful CLI tool to simplify your development workflow">
+    <meta name="description" content="A GPU-rendered Linux terminal powered by AI characters">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,6 +94,7 @@
             <a href="/keybindings" class="bx-nav-row ">Keybindings</a>
             <a href="/vi-mode" class="bx-nav-row ">Vi Mode</a>
             <a href="/shaders" class="bx-nav-row ">Shaders</a>
+            <a href="/spotlight" class="bx-nav-row ">Spotlight</a>
             <a href="/reminders" class="bx-nav-row ">Reminders</a>
             <a href="/bookmarks" class="bx-nav-row is-selected">Bookmarks</a>
             <a href="/run-in-background" class="bx-nav-row ">Run in Background</a>
@@ -129,7 +130,7 @@
 
         
             <h1 id="bookmarks"><a class="zola-anchor" href="#bookmarks" aria-label="Anchor link for: bookmarks">🔗</a>Bookmarks</h1>
-<p>Stop digging through shell history for the same SSH tunnels, Docker cleanups, or deploy commands. <strong>Bookmarks</strong> let you save reusable =Bash= and =Python= scripts and run them in one click from the sidebar, the Bookmarks gallery, or the Command Palette (<code>Ctrl+Shift+P</code>).</p>
+<p>Stop digging through shell history for the same SSH tunnels, Docker cleanups, or deploy commands. <strong>Bookmarks</strong> let you save reusable =Bash= and =Python= scripts and run them in one click from the sidebar or the Command Palette (<code>Ctrl+Shift+P</code>).</p>
 <hr />
 <h2 id="dynamic-variables"><a class="zola-anchor" href="#dynamic-variables" aria-label="Anchor link for: dynamic-variables">🔗</a>Dynamic Variables</h2>
 <p>Wrap any value in triple curly braces — <code>{{{name}}}</code> — to turn a static script into a reusable template:</p>
@@ -148,8 +149,8 @@
 <hr />
 <h2 id="running-organizing"><a class="zola-anchor" href="#running-organizing" aria-label="Anchor link for: running-organizing">🔗</a>Running &amp; Organizing</h2>
 <ul>
-<li><strong>Left Sidebar:</strong> Switch to =Bookmarks= in the sidebar (<code>Ctrl+Shift+J</code>) for one-click execution, variable count badges, and drag-and-drop reordering.</li>
-<li><strong>Bookmarks Gallery &amp; Command Palette:</strong> Open the full <strong>Bookmarks</strong> tab to search and preview your scripts, or press <code>Ctrl+Shift+P</code> to fuzzy-find and run any bookmark straight from the keyboard.</li>
+<li><strong>Left Sidebar:</strong> Switch to =Bookmarks= in the sidebar (<code>Ctrl+Shift+J</code>) to search, run with one click, and drag to reorder. The <code>⋮</code> menu has more, such as <strong>Run in New Tab</strong>.</li>
+<li><strong>Command Palette:</strong> Press <code>Ctrl+Shift+P</code> to fuzzy-find and run any bookmark straight from the keyboard.</li>
 <li><strong>Plain Local Files:</strong> Your scripts live right on disk at <code>~/.config/boxxy-terminal/bookmarks/</code> (as standard <code>.sh</code> and <code>.py</code> files alongside <code>bookmarks.json</code>), making them easy to back up or version-control with your dotfiles.</li>
 </ul>
 
@@ -161,6 +162,8 @@
 
 <div class="bx-article-footer">
     <div class="bx-pager">
+        
+            
         
             
         
@@ -270,7 +273,7 @@
         <div class="bx-footer-inner">
             <div class="bx-footer-left">
                 <span class="bx-footer-prompt">&gt;_</span>
-                <span>Boxxy Terminal · Built with Rust &amp; GTK4 for Linux</span>
+                <span>Boxxy Terminal · Built with Rust &amp; Rune for Linux</span>
             </div>
             <div class="bx-footer-links">
                 <a href="/getting-started">Docs</a>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Telemetry — Boxxy Terminal</title>
-    <meta name="description" content="A powerful CLI tool to simplify your development workflow">
+    <meta name="description" content="A GPU-rendered Linux terminal powered by AI characters">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,6 +94,7 @@
             <a href="/keybindings" class="bx-nav-row ">Keybindings</a>
             <a href="/vi-mode" class="bx-nav-row ">Vi Mode</a>
             <a href="/shaders" class="bx-nav-row ">Shaders</a>
+            <a href="/spotlight" class="bx-nav-row ">Spotlight</a>
             <a href="/reminders" class="bx-nav-row ">Reminders</a>
             <a href="/bookmarks" class="bx-nav-row ">Bookmarks</a>
             <a href="/run-in-background" class="bx-nav-row ">Run in Background</a>
@@ -149,7 +150,7 @@
 <p>We focus on collecting high-impact, low-cardinality metrics to provide value while keeping the data footprint extremely small.</p>
 <p>Here is the exhaustive list of the metrics we track when telemetry is enabled:</p>
 <table><thead><tr><th style="text-align: left">Category</th><th style="text-align: left">Metric Name</th><th style="text-align: left">Description</th><th style="text-align: left">Data Attributes Collected</th></tr></thead><tbody>
-<tr><td style="text-align: left"><strong>Growth &amp; Usage</strong></td><td style="text-align: left"><code>app.launch</code></td><td style="text-align: left">Triggered once per application startup.</td><td style="text-align: left"><code>os</code>, <code>arch</code>, <code>pkg_type</code> (<code>flatpak</code>, <code>native</code>, <code>distro</code>), <code>version</code>, <code>shell</code> (e.g., <code>bash</code>, <code>zsh</code>, <code>fish</code>), <code>desktop</code> (e.g., <code>GNOME</code>, <code>KDE</code>), <code>theme</code> (<code>Boxxy Dark</code>, <code>Boxxy Light</code>, <code>Boxxy Community</code>, <code>Adwaita</code>)</td></tr>
+<tr><td style="text-align: left"><strong>Growth &amp; Usage</strong></td><td style="text-align: left"><code>app.launch</code></td><td style="text-align: left">Triggered once per application startup.</td><td style="text-align: left"><code>os</code>, <code>arch</code>, <code>pkg_type</code> (<code>flatpak</code>, <code>native</code>, <code>distro</code>), <code>version</code>, <code>shell</code> (e.g., <code>bash</code>, <code>zsh</code>, <code>fish</code>), <code>desktop</code> (e.g., <code>GNOME</code>, <code>KDE</code>), <code>theme</code> (<code>Boxxy Dark</code>, <code>Boxxy Light</code>, <code>Boxxy Community</code>, and <code>Adwaita</code> from Boxxy 1)</td></tr>
 <tr><td style="text-align: left"><strong>AI Usage</strong></td><td style="text-align: left"><code>ai.tokens</code></td><td style="text-align: left">The number of tokens consumed during an AI interaction (<code>Ollama</code> and <code>Custom Endpoints</code> model names are redacted as <code>redacted</code>).</td><td style="text-align: left"><code>model_provider</code>, <code>model_name</code>, <code>role</code> (<code>input</code>/<code>output</code>), <code>feature</code></td></tr>
 <tr><td style="text-align: left"><strong>AI Performance</strong></td><td style="text-align: left"><code>ai.invocations</code></td><td style="text-align: left">A count of AI requests initiated by the user (<code>Ollama</code> and <code>Custom Endpoints</code> model names are redacted as <code>redacted</code>).</td><td style="text-align: left"><code>model_provider</code>, <code>model_name</code>, <code>feature</code></td></tr>
 <tr><td style="text-align: left"><strong>AI Quality</strong></td><td style="text-align: left"><code>ai.latency</code></td><td style="text-align: left">The time it takes (in milliseconds) to receive a response from the AI model.</td><td style="text-align: left"><code>model_provider</code>, <code>model_name</code>, <code>feature</code></td></tr>
@@ -233,6 +234,8 @@
         
             
         
+            
+        
     </div>
 
     
@@ -284,7 +287,7 @@
         <div class="bx-footer-inner">
             <div class="bx-footer-left">
                 <span class="bx-footer-prompt">&gt;_</span>
-                <span>Boxxy Terminal · Built with Rust &amp; GTK4 for Linux</span>
+                <span>Boxxy Terminal · Built with Rust &amp; Rune for Linux</span>
             </div>
             <div class="bx-footer-links">
                 <a href="/getting-started">Docs</a>

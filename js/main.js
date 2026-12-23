@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
         nixos: document.getElementById('install-pane-nixos'),
     };
     const installMetaLabels = {
-        native: 'Native Nightlies · Requires GTK 4.24+',
+        native: 'Native Nightlies · x86_64 · glibc 2.43+',
         flatpak: 'Flatpak Nightlies · User repository',
         nixos: 'Nix Flake · Direct from GitHub (not in nixpkgs yet)',
     };

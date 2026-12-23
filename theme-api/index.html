@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Boxxy Theme API — Boxxy Terminal</title>
-    <meta name="description" content="A powerful CLI tool to simplify your development workflow">
+    <meta name="description" content="A GPU-rendered Linux terminal powered by AI characters">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,6 +91,7 @@
             <a href="/keybindings" class="bx-nav-row ">Keybindings</a>
             <a href="/vi-mode" class="bx-nav-row ">Vi Mode</a>
             <a href="/shaders" class="bx-nav-row ">Shaders</a>
+            <a href="/spotlight" class="bx-nav-row ">Spotlight</a>
             <a href="/reminders" class="bx-nav-row ">Reminders</a>
             <a href="/bookmarks" class="bx-nav-row ">Bookmarks</a>
             <a href="/run-in-background" class="bx-nav-row ">Run in Background</a>
@@ -122,479 +123,181 @@
             <span class="bx-crumb-current">Boxxy Theme API</span>
         </div>
 
-        <div class="bx-theme-banner">
-            <div class="bx-theme-dots" aria-hidden="true">
-                <i style="background:#1d1d20" title="window_bg"></i>
-                <i style="background:#7ec868" title="accent"></i>
-                <i style="background:#7dc4e4" title="secondary"></i>
-                <i style="background:#f5b971" title="highlight"></i>
+        <h1>Boxxy Theme API</h1>
+        <p class="bx-lead">Pick five colors and Boxxy works out the rest. No CSS, no build step, just two small text files.</p>
+
+        <section class="bx-builder" id="theme-builder" aria-label="Theme builder">
+            <div class="bx-builder-bar">
+                <span class="bx-builder-label">Start from</span>
+                <button type="button" class="bx-builder-preset" data-preset="boxxy-dark">Boxxy Dark</button>
+                <button type="button" class="bx-builder-preset" data-preset="boxxy-light">Boxxy Light</button>
+                <button type="button" class="bx-builder-preset" data-preset="cotton-candy">Cotton Candy</button>
+                <button type="button" class="bx-builder-preset" data-preset="bauhaus">Bauhaus</button>
             </div>
-            <span class="bx-eyebrow">DESIGN SYSTEM · LAYERED GTK4 CSS</span>
-            <div class="bx-theme-banner-title" role="heading" aria-level="1">Boxxy Theme Engine &amp; API</div>
-            <p>Explore Boxxy's surface tokens, 2px neo-brutalist ink borders, 3-color identity triad, and live interactive GTK4 widgets.</p>
-        </div>
 
-        
-            <h1 id="boxxy-theme-engine-api"><a class="zola-anchor" href="#boxxy-theme-engine-api" aria-label="Anchor link for: boxxy-theme-engine-api">🔗</a>Boxxy Theme Engine &amp; API</h1>
-<p>Boxxy separates <strong>Terminal Palettes</strong> (the 16 ANSI colors inside your shell grid) from <strong>Application Chrome Themes</strong> (tabs, sidebars, menus, dialogs, and the Claw drawer). Every Boxxy theme pairs crisp 2px ink borders with a <strong>3-color identity triad</strong> — <strong><code>accent</code></strong> (primary selection &amp; active controls), <strong><code>secondary</code></strong> (tags, metadata pills, and <code>@file</code> mentions), and <strong><code>highlight</code></strong> (discovery badges, search matches, and <code>:character</code> mentions) — using perceptual <strong>OKLCH</strong> lightness clamping so text stays readable on every surface.</p>
-<p>Even if you prefer <strong>Legacy Adwaita</strong> (<code>System Follow</code>, <code>System Dark</code>, <code>System Light</code>), Boxxy brings the same <code>secondary</code> (Iris Lavender) and <code>highlight</code> (Solar Amber / Tangerine) colors to Adwaita while keeping primary accents synced with your desktop's live system accent color.</p>
-<p>Try the <strong>Live Theme &amp; Accent Playground</strong> below to switch themes or test custom accent colors in real time.</p>
-<div id="bx-theme-scope" class="bx-theme-root">
-<div class="bx-playground-toolbar">
-  <div class="bx-playground-group">
-    <span class="bx-playground-label">Theme Preset:</span>
-    <button type="button" class="bx-preset-chip is-active" onclick="bxSetTheme('boxxy-dark', this)">Boxxy Dark</button>
-    <button type="button" class="bx-preset-chip" onclick="bxSetTheme('boxxy-light', this)">Boxxy Light</button>
-    <button type="button" class="bx-preset-chip" onclick="bxSetTheme('cotton-candy', this)">Cotton Candy</button>
-    <button type="button" class="bx-preset-chip" onclick="bxSetTheme('bauhaus', this)">Bauhaus</button>
-  </div>
-  <div class="bx-playground-group">
-    <span class="bx-playground-label">Accent Override:</span>
-    <button type="button" class="bx-accent-swatch" style="background:#7ec868" title="Peanut Green (#7ec868)" onclick="bxSetAccent('#7ec868','#0d140a',this)"></button>
-    <button type="button" class="bx-accent-swatch" style="background:#00acc1" title="Boxxy Cyan (#00acc1)" onclick="bxSetAccent('#00acc1','#0d1117',this)"></button>
-    <button type="button" class="bx-accent-swatch" style="background:#e87a64" title="Ember Coral (#e87a64)" onclick="bxSetAccent('#e87a64','#111418',this)"></button>
-    <button type="button" class="bx-accent-swatch" style="background:#a78bfa" title="Aurora Violet (#a78bfa)" onclick="bxSetAccent('#a78bfa','#111418',this)"></button>
-    <button type="button" class="bx-accent-swatch" style="background:#ff7eb6" title="Bubblegum Pink (#ff7eb6)" onclick="bxSetAccent('#ff7eb6','#111418',this)"></button>
-    <button type="button" class="bx-accent-swatch" style="background:#f59e0b" title="Solar Amber (#f59e0b)" onclick="bxSetAccent('#f59e0b','#111418',this)"></button>
-  </div>
-</div>
-<hr />
-<h2 id="live-widget-gallery"><a class="zola-anchor" href="#live-widget-gallery" aria-label="Anchor link for: live-widget-gallery">🔗</a>Live Widget Gallery</h2>
-<h3 id="1-headerbar-terminal-tabs-unified-window-controls"><a class="zola-anchor" href="#1-headerbar-terminal-tabs-unified-window-controls" aria-label="Anchor link for: 1-headerbar-terminal-tabs-unified-window-controls">🔗</a>1. HeaderBar, Terminal Tabs &amp; Unified Window Controls</h3>
-<p>The main window headerbar (<code>.content-header</code>) places the tab bar and new-tab button (<code>+</code>) between the Sidebar Toggle on the left and the Background Shells pill and Window Controls on the right.</p>
-<ul>
-<li><strong>Flush Terminal Tabs:</strong> Selected tabs fill with <code>@accent_bg_color</code> inside a 2px <code>@boxxy_ink</code> border with <code>box-shadow: none</code>, keeping the compact tab strip crisp without clipping.</li>
-<li><strong>Matching Square Header Buttons:</strong> Sidebar toggle and window control buttons share one unified square button size across the headerbar and dialogs.</li>
-</ul>
-<div class="bx-widget-stage">
-  <div class="bx-widget-caption">
-    <span>.content-header + tabbar tab + windowcontrols &gt; button</span>
-    <span>Click tabs or buttons to test active states</span>
-  </div>
-  <div class="bx-demo-headerbar">
-    <div class="bx-demo-header-side">
-      <button type="button" class="bx-demo-icon-btn" title="Toggle Sidebar"><span class="bx-icon" style="--icon: url('/icons/dock-left.svg')"></span></button>
-    </div>
-    <div class="bx-demo-tabbar">
-      <div class="bx-demo-tab is-selected" onclick="bxSelectTab(this)">
-        <span>boxxy-terminal</span>
-        <span class="bx-demo-tab-close"><span class="bx-icon" style="--icon: url('/icons/cross-small.svg'); width: 13px; height: 13px;"></span></span>
-      </div>
-      <div class="bx-demo-tab" onclick="bxSelectTab(this)">
-        <span>nvim · themes</span>
-        <span class="bx-demo-tab-close"><span class="bx-icon" style="--icon: url('/icons/cross-small.svg'); width: 13px; height: 13px;"></span></span>
-      </div>
-      <div class="bx-demo-tab" onclick="bxSelectTab(this)">
-        <span>cargo test</span>
-        <span class="bx-demo-tab-close"><span class="bx-icon" style="--icon: url('/icons/cross-small.svg'); width: 13px; height: 13px;"></span></span>
-      </div>
-      <button type="button" class="bx-demo-new-tab-btn" title="New Tab"><span class="bx-icon" style="--icon: url('/icons/plus.svg'); width: 14px; height: 14px;"></span></button>
-    </div>
-    <div class="bx-demo-header-side">
-      <span class="bx-demo-detached-pill" title="Background Shells (.detached-shells-pill)">&gt;_ 1</span>
-      <button type="button" class="bx-demo-icon-btn" title="Close (windowcontrols > button)"><span class="bx-icon" style="--icon: url('/icons/window-close.svg'); width: 14px; height: 14px;"></span></button>
-    </div>
-  </div>
-</div>
-<h3 id="2-sidebar-viewswitcher-navigation-capsule-pills"><a class="zola-anchor" href="#2-sidebar-viewswitcher-navigation-capsule-pills" aria-label="Anchor link for: 2-sidebar-viewswitcher-navigation-capsule-pills">🔗</a>2. Sidebar ViewSwitcher &amp; Navigation Capsule Pills</h3>
-<p>Unlike terminal tabs, the sidebar header switcher buttons (<code>viewswitcher &gt; button</code>) and selected sidebar rows (<code>.navigation-sidebar &gt; row:selected</code>) float on <code>@sidebar_bg_color</code> and cast tactile <code>2px 3px 0px @boxxy_shadow</code> offset drop-shadows.</p>
-<div class="bx-widget-stage">
-  <div class="bx-widget-caption">
-    <span>viewswitcher &gt; button + .navigation-sidebar &gt; row</span>
-    <span>Click switcher buttons or list rows</span>
-  </div>
-  <div class="bx-demo-sidebar">
-    <div class="bx-demo-viewswitcher">
-      <div class="bx-demo-switcher-btn is-checked" onclick="bxSelectSibling(this, 'is-checked')">
-        <span class="bx-icon" style="--icon: url('/icons/boxxyclaw.svg')"></span>
-        <span>Claw</span>
-      </div>
-      <div class="bx-demo-switcher-btn" onclick="bxSelectSibling(this, 'is-checked')">
-        <span class="bx-icon" style="--icon: url('/icons/bookmark.svg')"></span>
-        <span>Bookmarks</span>
-      </div>
-      <div class="bx-demo-switcher-btn" onclick="bxSelectSibling(this, 'is-checked')">
-        <span class="bx-icon" style="--icon: url('/icons/appearance.svg')"></span>
-        <span>Colors</span>
-      </div>
-    </div>
-    <div class="bx-demo-nav-list">
-      <div class="bx-demo-nav-row is-selected" onclick="bxSelectSibling(this, 'is-selected')">
-        <span>Polishing Boxxy Theme Engine</span>
-        <span style="font-size:0.74rem;opacity:0.8">Niko · 2m</span>
-      </div>
-      <div class="bx-demo-nav-row" onclick="bxSelectSibling(this, 'is-selected')">
-        <span>Trending GitHub CLI Apps</span>
-        <span style="font-size:0.74rem;opacity:0.65">Niko · 1h</span>
-      </div>
-      <div class="bx-demo-nav-row" onclick="bxSelectSibling(this, 'is-selected')">
-        <span>Workspace Refactoring Plan</span>
-        <span style="font-size:0.74rem;opacity:0.65">Levi · 4h</span>
-      </div>
-    </div>
-  </div>
-</div>
-<h3 id="3-tactile-buttons-identity-triad-badges-flat-utility-controls"><a class="zola-anchor" href="#3-tactile-buttons-identity-triad-badges-flat-utility-controls" aria-label="Anchor link for: 3-tactile-buttons-identity-triad-badges-flat-utility-controls">🔗</a>3. Tactile Buttons, Identity Triad Badges &amp; Flat Utility Controls</h3>
-<p>Raised buttons (<code>.suggested-action</code>, <code>.secondary-action</code>, <code>.destructive-action</code>) and dialog footer <code>.pill</code> CTAs cast crisp offset <code>@boxxy_shadow</code> drop-shadows and physically press down by <code>1px</code> when clicked. Quiet <code>.flat</code> utility buttons stay transparent at rest and reveal a clean recessed cutout on hover.</p>
-<div class="bx-widget-stage">
-  <div class="bx-widget-caption">
-    <span>accent (.suggested-action) · secondary (.secondary-action) · highlight (.whats-new-badge &amp; live lap) · button.flat cutout</span>
-    <span>Switch theme presets above to see all 3 color roles update live</span>
-  </div>
-  <div class="bx-demo-btn-row">
-    <button type="button" class="bx-demo-btn">Standard Button</button>
-    <button type="button" class="bx-demo-btn is-suggested">Accept &amp; Run (.suggested-action)</button>
-    <button type="button" class="bx-demo-btn is-secondary">Okay (.secondary-action)</button>
-    <button type="button" class="bx-demo-btn is-destructive">Reject (.destructive-action)</button>
-    <button type="button" class="bx-demo-btn is-suggested is-pill">Read What's New (.pill)</button>
-    <button type="button" class="bx-demo-btn is-flat"><span class="bx-icon" style="--icon: url('/icons/copy.svg'); width: 14px; height: 14px;"></span> Ask Another AI (button.flat)</button>
-    <span class="bx-demo-highlight-badge"><span class="bx-icon" style="--icon: url('/icons/fresh-update.svg'); width: 13px; height: 13px;"></span> FRESH UPDATE</span>
-  </div>
-  <div class="bx-demo-round-strip">
-    <div class="bx-demo-round-top">
-      <span style="font-weight:700;font-size:0.86rem;display:inline-flex;align-items:center;gap:6px;"><span class="bx-icon" style="--icon: url('/icons/bell.svg'); width: 14px; height: 14px;"></span> Boxing</span>
-      <span class="bx-demo-lap-pill">● LAP 2/6</span>
-    </div>
-    <div class="bx-demo-round-top">
-      <div class="bx-demo-pips" title="Done = accent, Active = highlight, Upcoming = window_bg">
-        <span class="bx-demo-pip is-done"></span>
-        <span class="bx-demo-pip is-active"></span>
-        <span class="bx-demo-pip"></span>
-        <span class="bx-demo-pip"></span>
-        <span class="bx-demo-pip"></span>
-        <span class="bx-demo-pip"></span>
-      </div>
-      <span style="font-size:0.78rem;font-weight:800;color:var(--accent-bg)">00:19 left</span>
-    </div>
-  </div>
-</div>
-<h3 id="4-terminal-context-menu-popover-terminal-menu"><a class="zola-anchor" href="#4-terminal-context-menu-popover-terminal-menu" aria-label="Anchor link for: 4-terminal-context-menu-popover-terminal-menu">🔗</a>4. Terminal Context Menu (<code>popover.terminal-menu</code>)</h3>
-<p>The terminal context menu (<code>popover.terminal-menu &gt; contents</code>) uses <code>@popover_bg_color</code>, which matches <code>@sidebar_bg_color</code> (<code>#2e2e32</code> in <code>Boxxy Dark</code>), while inner linked button strips (<code>popover.menu box.linked</code>) use <code>@card_bg_color</code> (<code>#26262a</code>) for crisp contrast. Both text items (<code>modelbutton</code>) and segmented buttons (<code>box.linked &gt; button.model</code>) share the exact <code>min-height: 24px; padding: 5px 10px;</code> geometry.</p>
-<div class="bx-widget-stage">
-  <div class="bx-widget-caption">
-    <span>popover.terminal-menu &gt; contents (@popover_bg_color == @sidebar_bg_color)</span>
-    <span>Hover menu rows and segmented buttons</span>
-  </div>
-  <div class="bx-demo-popover">
-    <div class="bx-demo-linked-strip">
-      <button type="button" class="bx-demo-linked-btn">Copy</button>
-      <button type="button" class="bx-demo-linked-btn">Copy Link</button>
-    </div>
-    <div class="bx-demo-modelbutton">Paste</div>
-    <div class="bx-demo-modelbutton">Select All</div>
-    <div class="bx-demo-modelbutton">Reset</div>
-    <div class="bx-demo-linked-strip">
-      <button type="button" class="bx-demo-linked-btn" title="Split Vertical"><span class="bx-icon" style="--icon: url('/icons/split-vertical.svg')"></span></button>
-      <button type="button" class="bx-demo-linked-btn" title="Split Horizontal"><span class="bx-icon" style="--icon: url('/icons/split-horizontal.svg')"></span></button>
-      <button type="button" class="bx-demo-linked-btn" title="Maximize Pane"><span class="bx-icon" style="--icon: url('/icons/split-maximize.svg')"></span></button>
-      <button type="button" class="bx-demo-linked-btn" title="Close Pane"><span class="bx-icon" style="--icon: url('/icons/split-close.svg')"></span></button>
-    </div>
-    <div class="bx-demo-modelbutton">Open in Files</div>
-    <div class="bx-demo-modelbutton is-hovered">Command Palette</div>
-    <div class="bx-demo-modelbutton">Preferences</div>
-  </div>
-</div>
-<h3 id="5-preference-rows-boxed-lists-boxed-list-boxed-list-separate"><a class="zola-anchor" href="#5-preference-rows-boxed-lists-boxed-list-boxed-list-separate" aria-label="Anchor link for: 5-preference-rows-boxed-lists-boxed-list-boxed-list-separate">🔗</a>5. Preference Rows &amp; Boxed Lists (<code>.boxed-list</code>, <code>.boxed-list-separate</code>)</h3>
-<p>Preference cards sit on <code>@card_bg_color</code> with <code>8px</code> corners, a <code>2px solid @boxxy_ink</code> frame, and crisp ink row dividers. Hovering an activatable row recesses it into <code>@window_bg_color</code>, while theme tag pills use <code>@boxxy_secondary_bg_color</code> alongside the 4 signature theme preview dots (<code>[window_bg, accent, secondary, highlight]</code>).</p>
-<div class="bx-widget-stage">
-  <div class="bx-widget-caption">
-    <span>.boxed-list (border-radius: 8px; border: 2px solid @boxxy_ink) + ActionRow + SwitchRow</span>
-    <span>Hover rows to see the recessed @window_bg_color cutout</span>
-  </div>
-  <div class="bx-demo-boxed-list">
-    <div class="bx-demo-action-row">
-      <div class="bx-demo-row-titles">
-        <span class="bx-demo-row-title">Boxxy Dark</span>
-        <span class="bx-demo-row-subtitle">Carbon dark surfaces with peanut green accents, sky cyan tags, and warm solar highlights.</span>
-      </div>
-      <div class="bx-demo-row-suffix">
-        <span class="bx-demo-tag-pill">dark</span>
-        <span class="bx-demo-tag-pill">default</span>
-        <span class="bx-demo-dot" style="background:#1d1d20" title="window_bg"></span>
-        <span class="bx-demo-dot" style="background:#7ec868" title="accent"></span>
-        <span class="bx-demo-dot" style="background:#7dc4e4" title="secondary"></span>
-        <span class="bx-demo-dot" style="background:#f5b971" title="highlight"></span>
-        <span style="font-weight:900;margin-left:4px">✓</span>
-      </div>
-    </div>
-    <div class="bx-demo-action-row">
-      <div class="bx-demo-row-titles">
-        <span class="bx-demo-row-title">Smart Tab Naming</span>
-        <span class="bx-demo-row-subtitle">Automatically show active command or directory in tab titles</span>
-      </div>
-      <div class="bx-demo-row-suffix">
-        <div class="bx-demo-switch is-checked" onclick="this.classList.toggle('is-checked')">
-          <div class="bx-demo-switch-knob"></div>
-        </div>
-      </div>
-    </div>
-    <div class="bx-demo-action-row">
-      <div class="bx-demo-row-titles">
-        <span class="bx-demo-row-title">Open Themes Folder</span>
-        <span class="bx-demo-row-subtitle">Add or edit .toml community themes in your file manager</span>
-      </div>
-      <div class="bx-demo-row-suffix">
-        <span style="font-size:1.05rem">📂</span>
-      </div>
-    </div>
-  </div>
-</div>
-<h3 id="6-search-entries-claw-msgbar-searchentry-boxxy-msgbar"><a class="zola-anchor" href="#6-search-entries-claw-msgbar-searchentry-boxxy-msgbar" aria-label="Anchor link for: 6-search-entries-claw-msgbar-searchentry-boxxy-msgbar">🔗</a>6. Search Entries &amp; Claw MsgBar (<code>searchentry</code>, <code>.boxxy-msgbar</code>)</h3>
-<p>Input fields and the Claw message bar rest on <code>@card_bg_color</code> with a <code>2px solid @boxxy_ink</code> outline that highlights with <code>@accent_color</code> on focus, while <code>@file</code> attachments and <code>:character</code> mentions pick up contrast-clamped <code>secondary</code> and <code>highlight</code> colors.</p>
-<div class="bx-widget-stage">
-  <div class="bx-widget-caption">
-    <span>searchentry / .claw-drawer .boxxy-msgbar (:focus-within -&gt; @accent_color)</span>
-    <span>Click inside the input to see the focus outline</span>
-  </div>
-  <div class="bx-demo-entry">
-    <span style="font-weight:800;opacity:0.75">＋</span>
-    <input type="text" value="Ask Niko, attach @crates/themes/src/app_theme/mod.rs, or invite :levi..." aria-label="Demo MsgBar Input" />
-  </div>
-</div>
-</div>
-<script>
-const BX_THEMES = {
-  'boxxy-dark': {
-    '--window-bg': '#1d1d20', '--window-fg': '#f2f4f2',
-    '--sidebar-bg': '#2e2e32', '--sidebar-fg': '#f2f4f2',
-    '--card-bg': '#26262a', '--card-fg': '#f2f4f2',
-    '--headerbar-bg': '#1d1d20', '--headerbar-fg': '#f2f4f2',
-    '--popover-bg': '#2e2e32', '--popover-fg': '#f2f4f2',
-    '--accent-bg': '#7ec868', '--accent-fg': '#0d140a',
-    '--secondary-bg': '#7dc4e4', '--secondary-fg': '#0b1620',
-    '--highlight-bg': '#f5b971', '--highlight-fg': '#201407',
-    '--boxxy-ink': '#050505', '--boxxy-shadow': '#050505',
-    '--destructive-bg': '#c01c28', '--destructive-fg': '#ffffff'
-  },
-  'boxxy-light': {
-    '--window-bg': '#ecfafb', '--window-fg': '#111418',
-    '--sidebar-bg': '#ffffff', '--sidebar-fg': '#111418',
-    '--card-bg': '#ffffff', '--card-fg': '#111418',
-    '--headerbar-bg': '#ffffff', '--headerbar-fg': '#111418',
-    '--popover-bg': '#ffffff', '--popover-fg': '#111418',
-    '--accent-bg': '#00acc1', '--accent-fg': '#0d1117',
-    '--secondary-bg': '#a594f9', '--secondary-fg': '#111418',
-    '--highlight-bg': '#ff9f43', '--highlight-fg': '#111418',
-    '--boxxy-ink': '#111418', '--boxxy-shadow': '#111418',
-    '--destructive-bg': '#e01b24', '--destructive-fg': '#ffffff'
-  },
-  'cotton-candy': {
-    '--window-bg': '#fff5f8', '--window-fg': '#1e1b24',
-    '--sidebar-bg': '#fce8ef', '--sidebar-fg': '#1e1b24',
-    '--card-bg': '#ffffff', '--card-fg': '#1e1b24',
-    '--headerbar-bg': '#fce8ef', '--headerbar-fg': '#1e1b24',
-    '--popover-bg': '#fce8ef', '--popover-fg': '#1e1b24',
-    '--accent-bg': '#ff7eb6', '--accent-fg': '#1e1b24',
-    '--secondary-bg': '#7cc6fe', '--secondary-fg': '#1e1b24',
-    '--highlight-bg': '#ffe066', '--highlight-fg': '#1e1b24',
-    '--boxxy-ink': '#1e1b24', '--boxxy-shadow': '#1e1b24',
-    '--destructive-bg': '#e01b24', '--destructive-fg': '#ffffff'
-  },
-  'bauhaus': {
-    '--window-bg': '#f7f3e8', '--window-fg': '#141413',
-    '--sidebar-bg': '#ede6d3', '--sidebar-fg': '#141413',
-    '--card-bg': '#fffdf7', '--card-fg': '#141413',
-    '--headerbar-bg': '#ede6d3', '--headerbar-fg': '#141413',
-    '--popover-bg': '#ede6d3', '--popover-fg': '#141413',
-    '--accent-bg': '#e63946', '--accent-fg': '#ffffff',
-    '--secondary-bg': '#1d4ed8', '--secondary-fg': '#ffffff',
-    '--highlight-bg': '#f4b400', '--highlight-fg': '#141413',
-    '--boxxy-ink': '#141413', '--boxxy-shadow': '#141413',
-    '--destructive-bg': '#e01b24', '--destructive-fg': '#ffffff'
-  }
-};
+            <div class="bx-builder-grid">
+                <div class="bx-builder-fields">
+                    <label class="bx-builder-name">
+                        <span>Theme name</span>
+                        <input type="text" id="theme-name" value="My Theme" maxlength="48" autocomplete="off">
+                    </label>
+                    
+                    
+                    
+                    
+                    <div class="bx-builder-color">
+                        <input type="color" data-color="window_bg" aria-label="Background color">
+                        <span>Background</span>
+                        <input type="text" data-hex="window_bg" aria-label="Background hex value" maxlength="7" spellcheck="false" autocomplete="off">
+                    </div>
+                    
+                    
+                    <div class="bx-builder-color">
+                        <input type="color" data-color="window_fg" aria-label="Text color">
+                        <span>Text</span>
+                        <input type="text" data-hex="window_fg" aria-label="Text hex value" maxlength="7" spellcheck="false" autocomplete="off">
+                    </div>
+                    
+                    
+                    <div class="bx-builder-color">
+                        <input type="color" data-color="accent" aria-label="Accent color">
+                        <span>Accent</span>
+                        <input type="text" data-hex="accent" aria-label="Accent hex value" maxlength="7" spellcheck="false" autocomplete="off">
+                    </div>
+                    
+                    
+                    <div class="bx-builder-color">
+                        <input type="color" data-color="secondary" aria-label="Secondary color">
+                        <span>Secondary</span>
+                        <input type="text" data-hex="secondary" aria-label="Secondary hex value" maxlength="7" spellcheck="false" autocomplete="off">
+                    </div>
+                    
+                    
+                    <div class="bx-builder-color">
+                        <input type="color" data-color="highlight" aria-label="Highlight color">
+                        <span>Highlight</span>
+                        <input type="text" data-hex="highlight" aria-label="Highlight hex value" maxlength="7" spellcheck="false" autocomplete="off">
+                    </div>
+                    
+                    
+                    <div class="bx-builder-color">
+                        <input type="color" data-color="sidebar_bg" aria-label="Sidebar color">
+                        <span>Sidebar <em>optional</em></span>
+                        <input type="text" data-hex="sidebar_bg" aria-label="Sidebar hex value" maxlength="7" spellcheck="false" autocomplete="off">
+                    </div>
+                    
+                    
+                    <div class="bx-builder-color">
+                        <input type="color" data-color="card_bg" aria-label="Cards color">
+                        <span>Cards <em>optional</em></span>
+                        <input type="text" data-hex="card_bg" aria-label="Cards hex value" maxlength="7" spellcheck="false" autocomplete="off">
+                    </div>
+                    
+                </div>
 
-function bxSetTheme(id, btn) {
-  const scope = document.getElementById('bx-theme-scope');
-  const vars = BX_THEMES[id];
-  if (!scope || !vars) return;
-  Object.entries(vars).forEach(([k, v]) => scope.style.setProperty(k, v));
-  document.querySelectorAll('.bx-preset-chip').forEach(el => el.classList.remove('is-active'));
-  document.querySelectorAll('.bx-accent-swatch').forEach(el => el.classList.remove('is-active'));
-  if (btn) btn.classList.add('is-active');
-}
+                <div class="bx-preview" id="theme-preview" aria-hidden="true">
+                    <div class="bx-preview-header">
+                        <span class="bx-preview-tab is-selected">boxxy</span>
+                        <span class="bx-preview-tab">cargo test</span>
+                    </div>
+                    <div class="bx-preview-body">
+                        <div class="bx-preview-sidebar">
+                            <span class="bx-preview-row is-selected">Fix the build</span>
+                            <span class="bx-preview-row">Weekend plans</span>
+                            <span class="bx-preview-row">Dotfiles</span>
+                        </div>
+                        <div class="bx-preview-main">
+                            <span>Pick a character to start.</span>
+                            <div class="bx-preview-card">
+                                <strong>Niko Una</strong>
+                                <span class="bx-preview-tags">
+                                    <span class="bx-preview-pill is-secondary">@main.rs</span>
+                                    <span class="bx-preview-pill is-highlight">New</span>
+                                </span>
+                            </div>
+                            <span class="bx-preview-buttons">
+                                <span class="bx-preview-button is-accent">Accept</span>
+                                <span class="bx-preview-button">Cancel</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-function bxSetAccent(hex, fg, btn) {
-  const scope = document.getElementById('bx-theme-scope');
-  if (!scope) return;
-  scope.style.setProperty('--accent-bg', hex);
-  scope.style.setProperty('--accent-fg', fg);
-  document.querySelectorAll('.bx-accent-swatch').forEach(el => el.classList.remove('is-active'));
-  if (btn) btn.classList.add('is-active');
-}
+            <p class="bx-builder-file" id="theme-file-path">my-theme/THEME.toml</p>
+            <pre><code id="theme-file"></code></pre>
+            <p class="bx-builder-file" id="manifest-file-path">my-theme/manifest.toml</p>
+            <pre><code id="manifest-file"></code></pre>
+            <noscript><p>The builder needs JavaScript. You can also write both files by hand with the color list below.</p></noscript>
+        </section>
 
-function bxSelectTab(el) {
-  el.parentElement.querySelectorAll('.bx-demo-tab').forEach(t => t.classList.remove('is-selected'));
-  el.classList.add('is-selected');
-}
-
-function bxSelectSibling(el, cls) {
-  Array.from(el.parentElement.children).forEach(c => c.classList.remove(cls));
-  el.classList.add(cls);
-}
-</script>
-<hr />
-<h2 id="the-4-layer-gtk-cssprovider-cascade"><a class="zola-anchor" href="#the-4-layer-gtk-cssprovider-cascade" aria-label="Anchor link for: the-4-layer-gtk-cssprovider-cascade">🔗</a>The 4-Layer GTK CssProvider Cascade</h2>
-<p>Boxxy styles application chrome using four prioritized GTK 4 CssProvider layers so custom themes can be toggled or hot-reloaded at runtime without restarting the application:</p>
-<table><thead><tr><th style="text-align: left">Layer</th><th style="text-align: left">GTK Priority</th><th style="text-align: left">Source</th><th style="text-align: left">Lifecycle</th><th style="text-align: left">Responsibility</th></tr></thead><tbody>
-<tr><td style="text-align: left"><strong>Layer 1 (Base)</strong></td><td style="text-align: left">600 (PRIORITY_APPLICATION)</td><td style="text-align: left"><code>resources/style.css</code></td><td style="text-align: left">Always loaded</td><td style="text-align: left">Base widget geometry, spacing, layout rules, and static fallback <code>@define-color</code> tokens.</td></tr>
-<tr><td style="text-align: left"><strong>Layer 1b (Palette)</strong></td><td style="text-align: left">610 (PRIORITY_APPLICATION + 10)</td><td style="text-align: left"><code>build.rs</code> (<code>generate_gtk_css</code>)</td><td style="text-align: left">Loaded when a terminal palette is selected</td><td style="text-align: left">Terminal-coupled <code>.terminal-header</code> and <code>.claw-drawer</code> colors when running in Legacy Adwaita mode.</td></tr>
-<tr><td style="text-align: left"><strong>Layer 2 (Skeleton)</strong></td><td style="text-align: left">800 (PRIORITY_USER)</td><td style="text-align: left"><code>resources/themes/boxxy_skeleton.css</code></td><td style="text-align: left">Loaded only in Boxxy Theme mode</td><td style="text-align: left">Playful neo-brutalist outlines (<code>@boxxy_ink</code>), tactile offset drop-shadows (<code>@boxxy_shadow</code>), capsule navigation pills, and active button press states.</td></tr>
-<tr><td style="text-align: left"><strong>Layer 3 (Theme Tokens)</strong></td><td style="text-align: left">810 (PRIORITY_USER + 10)</td><td style="text-align: left"><code>to_gtk_css()</code> / <code>generate_adwaita_tokens_css()</code></td><td style="text-align: left">Always loaded</td><td style="text-align: left">Defines full theme tokens in Boxxy Theme mode, and supplies <code>secondary</code> (<code>#a594f9</code>) &amp; <code>highlight</code> (<code>#f5b971</code> / <code>#ff9f43</code>) in Legacy Adwaita while leaving <code>@accent_*</code> synced with your OS accent color.</td></tr>
-<tr><td style="text-align: left"><strong>Layer 4 (Accent Override)</strong></td><td style="text-align: left">820 (PRIORITY_USER + 20)</td><td style="text-align: left"><code>generate_accent_override_css()</code></td><td style="text-align: left">Loaded when a custom accent is set in Boxxy mode</td><td style="text-align: left">Overrides <code>@accent_color</code>, <code>@accent_bg_color</code>, and auto-contrasted <code>@accent_fg_color</code> independently of <code>secondary</code> and <code>highlight</code>.</td></tr>
-</tbody></table>
-<hr />
-<h2 id="official-built-in-palettes-boxxy-dark-boxxy-light"><a class="zola-anchor" href="#official-built-in-palettes-boxxy-dark-boxxy-light" aria-label="Anchor link for: official-built-in-palettes-boxxy-dark-boxxy-light">🔗</a>Official Built-in Palettes (<code>Boxxy Dark</code> &amp; <code>Boxxy Light</code>)</h2>
-<table><thead><tr><th style="text-align: left">Token (<code>AppThemeColors</code>)</th><th style="text-align: left"><code>Boxxy Dark</code> (<code>boxxy-dark</code>)</th><th style="text-align: left"><code>Boxxy Light</code> (<code>boxxy-light</code>)</th><th style="text-align: left">Surface Role</th></tr></thead><tbody>
-<tr><td style="text-align: left"><span class="bx-var-name">window_bg</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#1d1d20"></span>#1d1d20</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#ecfafb"></span>#ecfafb</span></td><td style="text-align: left">Primary window, dialog, and Claw overlay drawer canvas background.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">window_fg</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#f2f4f2"></span>#f2f4f2</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#111418"></span>#111418</span></td><td style="text-align: left">Primary text and icon foreground on <code>window_bg</code>.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">sidebar_bg</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#2e2e32"></span>#2e2e32</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#ffffff"></span>#ffffff</span></td><td style="text-align: left">Left sidebar (Claw, Bookmarks, Colors) and Preferences navigation sidebar.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">sidebar_fg</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#f2f4f2"></span>#f2f4f2</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#111418"></span>#111418</span></td><td style="text-align: left">Text and icon foreground on <code>sidebar_bg</code>.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">card_bg</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#26262a"></span>#26262a</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#ffffff"></span>#ffffff</span></td><td style="text-align: left">Tactile buttons, unselected tabs, preference cards, entries, and linked button strips inside menus.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">card_fg</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#f2f4f2"></span>#f2f4f2</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#111418"></span>#111418</span></td><td style="text-align: left">Text and icon foreground on <code>card_bg</code>.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">headerbar_bg</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#1d1d20"></span>#1d1d20</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#ffffff"></span>#ffffff</span></td><td style="text-align: left">Main content headerbar, dialog headerbars, and non-frosted terminal headerbar.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">headerbar_fg</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#f2f4f2"></span>#f2f4f2</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#111418"></span>#111418</span></td><td style="text-align: left">Text and icon foreground on <code>headerbar_bg</code>.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">popover_bg</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#2e2e32"></span>#2e2e32</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#ffffff"></span>#ffffff</span></td><td style="text-align: left">Matches <code>sidebar_bg</code>. Used by the terminal right-click menu, command palette, and autocomplete popover.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">popover_fg</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#f2f4f2"></span>#f2f4f2</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#111418"></span>#111418</span></td><td style="text-align: left">Text and icon foreground on <code>popover_bg</code>.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">accent</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#7ec868"></span>#7ec868</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#00acc1"></span>#00acc1</span></td><td style="text-align: left"><strong>Primary interaction:</strong> Selected tabs, active sidebar rows, active switcher buttons, <code>.suggested-action</code> buttons, checked switches, focus rings, and <code>@boxxy_surface_hover</code>.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">accent_fg</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#0d140a"></span>#0d140a</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#0d1117"></span>#0d1117</span></td><td style="text-align: left">High-contrast ink text and icons rendered on top of <code>accent</code> surfaces.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">secondary</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#7dc4e4"></span>#7dc4e4</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#a594f9"></span>#a594f9</span></td><td style="text-align: left"><strong>Supporting identity:</strong> <code>.secondary-action</code> (<code>Okay</code> button), <code>.claw-round-phase-work</code> (<code>● LAP X/N</code> pill), <code>.detached-shells-pill</code>, theme tag pills, bookmark variable chips, task kind badges, and <code>@file</code> input tags.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">secondary_fg</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#0b1620"></span>#0b1620</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#111418"></span>#111418</span></td><td style="text-align: left">High-contrast ink text and icons rendered on top of solid <code>secondary</code> surfaces.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">highlight</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#f5b971"></span>#f5b971</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#ff9f43"></span>#ff9f43</span></td><td style="text-align: left"><strong>Attention &amp; discovery:</strong> <code>.whats-new-badge</code> (<code>FRESH UPDATE</code>), <code>.claw-round-pip-active</code> (live active lap capsule), <code>.avatar-vibe-badge</code>, search matches, and <code>:character</code> mention tags.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">highlight_fg</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#201407"></span>#201407</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#111418"></span>#111418</span></td><td style="text-align: left">High-contrast ink text and icons rendered on top of solid <code>highlight</code> badges.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">ink_border</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#050505"></span>#050505</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#111418"></span>#111418</span></td><td style="text-align: left">Crisp 2px neo-brutalist outlines and structural pane dividers (<code>@boxxy_ink</code>).</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">shadow</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#050505"></span>#050505</span></td><td style="text-align: left"><span class="bx-color-chip"><span class="bx-color-chip-box" style="background:#111418"></span>#111418</span></td><td style="text-align: left">Solid offset drop-shadows (<code>@boxxy_shadow</code>).</td></tr>
-</tbody></table>
-<hr />
-<h2 id="complete-define-color-variable-catalog-component-mapping"><a class="zola-anchor" href="#complete-define-color-variable-catalog-component-mapping" aria-label="Anchor link for: complete-define-color-variable-catalog-component-mapping">🔗</a>Complete <code>@define-color</code> Variable Catalog &amp; Component Mapping</h2>
-<p>Components never hardcode hex or RGB values for surfaces, borders, or semantic states. Every stylesheet rule references the semantic <code>@define-color</code> variables below:</p>
-<table><thead><tr><th style="text-align: left">CSS Variable</th><th style="text-align: left">Source Field / Formula</th><th style="text-align: left">Where It Is Used</th></tr></thead><tbody>
-<tr><td style="text-align: left"><span class="bx-var-name">@window_bg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.window_bg</span></td><td style="text-align: left">Main window background, dialog sheets (<code>@dialog_bg_color</code>), Claw overlay drawer background (<code>.claw-drawer</code>), OSD overlays, bookmark preview frames, and avatar status badges.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@window_fg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.window_fg</span></td><td style="text-align: left">Primary text inside windows, dialogs (<code>@dialog_fg_color</code>), Claw overlay conversation rows, and OSD overlays.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@sidebar_bg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.sidebar_bg</span></td><td style="text-align: left">Left workspace sidebar (<code>.sidebar-toolbar</code>, <code>.sidebar-pane</code>) and the Preferences navigation sidebar.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@sidebar_fg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.sidebar_fg</span></td><td style="text-align: left">All text, icons, and <code>.sidebar-header</code> inside the left sidebar and Preferences sidebar.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@headerbar_bg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.headerbar_bg</span></td><td style="text-align: left">Main window headerbar (<code>.content-header</code>), <code>.terminal-header</code>, and dialog headerbars.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@headerbar_fg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.headerbar_fg</span></td><td style="text-align: left">Titles, buttons, and icons inside <code>.terminal-header</code>, <code>.content-header</code>, and dialog headerbars.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@card_bg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.card_bg</span></td><td style="text-align: left">Unselected terminal tabs, standard tactile buttons, preference boxed-list groups, search &amp; text entries, Claw message bar (<code>.boxxy-msgbar</code>), diagnosis/diff viewer cards, character selector pills, status pills, and linked button strips inside menus (<code>popover.menu box.linked</code>).</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@card_fg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.card_fg</span></td><td style="text-align: left">Text, labels, and icons inside all <code>@card_bg_color</code> widgets above.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@popover_bg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.popover_bg</span></td><td style="text-align: left">Terminal right-click menu (<code>popover.terminal-menu</code>), dropdown menus (<code>popover.menu</code>), command palette, search popover, and <code>@file</code> autocomplete popover.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@popover_fg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.popover_fg</span></td><td style="text-align: left">Menu items (<code>modelbutton</code>) and labels inside all popovers.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@accent_bg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.accent</span></td><td style="text-align: left">Selected terminal tab, selected sidebar row, active sidebar switcher button, pressed tactile buttons, <code>.suggested-action</code> buttons, hovered popover menu items, checked switches &amp; checkboxes, completed interval lap dots, and selected character pills.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@accent_fg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.accent_fg</span></td><td style="text-align: left">High-contrast text and icons inside all <code>@accent_bg_color</code> and <code>@boxxy_surface_hover</code> surfaces.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@accent_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.accent</span></td><td style="text-align: left">Focus outlines on search entries, text inputs, and the Claw message bar (<code>.boxxy-msgbar:focus-within</code>), plus task countdown timers and inline links.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@boxxy_secondary_bg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.secondary</span></td><td style="text-align: left">Solid comic fill for <code>button.secondary-action</code> (<code>Okay</code> button), <code>.claw-round-phase-work</code> (<code>● LAP X/N</code>), <code>.detached-shells-pill</code>, <code>.boxxy-theme-tag-pill</code>, <code>.bookmark-var-chip</code>, <code>.claw-task-kind-badge</code>, and <code>.boxxy-badge-secondary</code>.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@boxxy_secondary_fg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.secondary_fg</span></td><td style="text-align: left">High-contrast text and icons inside <code>@boxxy_secondary_bg_color</code> buttons and pills.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@boxxy_secondary_color</span></td><td style="text-align: left"><span class="bx-source-name">OKLCH clamped on card_bg</span></td><td style="text-align: left">Contrast-safe standalone secondary text/border color on <code>@card_bg_color</code> and live <code>@file</code> input highlighting.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@boxxy_secondary_subtle</span></td><td style="text-align: left"><span class="bx-source-name">alpha(@boxxy_secondary_bg_color, 0.16)</span></td><td style="text-align: left">Subtle translucent secondary wash for Default GTK fallback chips.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@boxxy_highlight_bg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.highlight</span></td><td style="text-align: left">Solid discovery &amp; spotlight fill for <code>.whats-new-badge</code>, <code>.claw-round-pip-active</code> (current live lap), <code>.avatar-vibe-badge</code>, <code>.detached-shells-pill.warning</code>, and <code>.boxxy-badge-highlight</code>.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@boxxy_highlight_fg_color</span></td><td style="text-align: left"><span class="bx-source-name">colors.highlight_fg</span></td><td style="text-align: left">High-contrast text and symbolic icons inside <code>@boxxy_highlight_bg_color</code> badges.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@boxxy_highlight_color</span></td><td style="text-align: left"><span class="bx-source-name">OKLCH clamped on card_bg</span></td><td style="text-align: left">Contrast-safe standalone discovery text/border color on <code>@card_bg_color</code> and live <code>:character</code> mention highlighting.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@boxxy_search_match_bg</span></td><td style="text-align: left"><span class="bx-source-name">alpha(@boxxy_highlight_bg_color, 0.32)</span></td><td style="text-align: left"><code>.boxxy-search-match</code> text and filter match highlight background.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@boxxy_ink</span></td><td style="text-align: left"><span class="bx-source-name">colors.ink_border</span></td><td style="text-align: left">2px solid outlines on tabs, sidebar rows, tactile buttons, window controls, entries, boxed lists, cards, popovers, dialogs, switches, checkboxes, and structural pane dividers.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@boxxy_shadow</span></td><td style="text-align: left"><span class="bx-source-name">colors.shadow</span></td><td style="text-align: left">Hard-edge offset drop-shadows (<code>2px 3px 0px</code>, <code>3px 4px 0px</code>, <code>4px 5px 0px</code>) on tactile buttons, selected sidebar pills, boxed lists, cards, popovers, and dialogs.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@boxxy_surface_hover</span></td><td style="text-align: left"><span class="bx-source-name">mix(@card_bg_color, @accent_bg_color, 0.82)</span></td><td style="text-align: left">Vibrant hover background (82% accent + 18% card, paired with <code>@accent_fg_color</code> ink text) for unselected tabs, shadowed <code>.navigation-sidebar &gt; row</code> items, raised tactile buttons, character selector pills, and What's New stat tiles.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@destructive_bg_color</span></td><td style="text-align: left"><span class="bx-source-name">Dark: #c01c28 · Light: #e01b24</span></td><td style="text-align: left">Destructive action buttons (<code>.destructive-action</code>), error progress bars, avatar remove badge hover, and diff deletion ratio bars.</td></tr>
-<tr><td style="text-align: left"><span class="bx-var-name">@success_bg_color</span></td><td style="text-align: left"><span class="bx-source-name">Dark: #26a269 · Light: #2ec27e</span></td><td style="text-align: left">Terminal progress bars, model ready status titles, and diff addition counters/bars.</td></tr>
-</tbody></table>
-<hr />
-<h2 id="visual-hierarchy-shadow-vs-non-shadow-matrix"><a class="zola-anchor" href="#visual-hierarchy-shadow-vs-non-shadow-matrix" aria-label="Anchor link for: visual-hierarchy-shadow-vs-non-shadow-matrix">🔗</a>Visual Hierarchy: Shadow vs. Non-Shadow Matrix</h2>
-<table><thead><tr><th style="text-align: left">Component</th><th style="text-align: left">Has <code>@boxxy_shadow</code>?</th><th style="text-align: left">Shadow Offset</th><th style="text-align: left">Rationale</th></tr></thead><tbody>
-<tr><td style="text-align: left"><strong>Sidebar &amp; Dialog Switcher Buttons</strong> (<code>viewswitcher &gt; button</code>, <code>stackswitcher &gt; button</code>)</td><td style="text-align: left"><strong>Yes</strong></td><td style="text-align: left"><code>2px 3px 0px @boxxy_shadow</code></td><td style="text-align: left">Top-level mode switchers (Claw, Bookmarks, Colors in the sidebar; Characters and Dreams in Models Selection) sit in spacious headers with inter-button gaps (<code>2px</code> / <code>6px</code>) and act as tactile physical toggles.</td></tr>
-<tr><td style="text-align: left"><strong>Hero / Advertising CTA Buttons</strong> (<code>button.pill:not(.flat)</code>)</td><td style="text-align: left"><strong>Yes</strong></td><td style="text-align: left"><code>3px 4px 0px @boxxy_shadow</code> (<code>4px 5px 0px</code> on <code>:hover</code>)</td><td style="text-align: left">Primary dialog footer actions (<code>Done</code>, <code>Save</code>, <code>Apply</code>, <code>Read What's New</code>, <code>Cancel</code>/<code>Close</code>) use boxy-rounded <code>10px</code> corners, <code>6px 22px</code> padding, and a slight hover lift (<code>translate(-1px, -1px)</code>).</td></tr>
-<tr><td style="text-align: left"><strong>Sidebar &amp; Command Palette Rows</strong> (<code>.navigation-sidebar &gt; row:selected</code>, <code>:hover</code>, <code>.menu-open</code>)</td><td style="text-align: left"><strong>Yes</strong></td><td style="text-align: left"><code>2px 3px 0px @boxxy_shadow</code></td><td style="text-align: left">Lifts the active or hovered conversation, command palette item, bookmark, or preferences category above the flat list. Depresses to <code>1px 1px 0px</code> on click.</td></tr>
-<tr><td style="text-align: left"><strong>Terminal Tabs</strong> (<code>tabbar tab</code>, <code>tabbar tab:selected</code>)</td><td style="text-align: left"><strong>No</strong> (<code>box-shadow: none</code>)</td><td style="text-align: left"><code>none</code></td><td style="text-align: left">Tabs live inside the compact 28px tab bar strip. Keeping <code>box-shadow: none</code> (while retaining the 2px <code>@boxxy_ink</code> outline and <code>@accent_bg_color</code> active fill) prevents bottom shadow clipping inside <code>AdwTabBox</code>.</td></tr>
-<tr><td style="text-align: left"><strong>Standalone Tactile Buttons</strong> (<code>headerbar button</code>, <code>windowcontrols &gt; button</code>, <code>dialog button</code>)</td><td style="text-align: left"><strong>Yes</strong></td><td style="text-align: left"><code>2px 3px 0px @boxxy_shadow</code></td><td style="text-align: left">Primary interactive buttons. Depress by <code>translate(1px, 1px)</code> with <code>1px 1px 0px @boxxy_shadow</code> when clicked.</td></tr>
-<tr><td style="text-align: left"><strong>Popover Linked Button Container</strong> (<code>popover.menu box.linked</code>)</td><td style="text-align: left"><strong>Yes (Container only)</strong></td><td style="text-align: left"><code>2px 3px 0px @boxxy_shadow</code></td><td style="text-align: left">The outer segmented bar (<code>Copy | Copy Link</code>, split/close bar) casts a single unified shadow.</td></tr>
-<tr><td style="text-align: left"><strong>Individual Linked Buttons</strong> (<code>popover.menu box.linked &gt; button.model</code>)</td><td style="text-align: left"><strong>No</strong> (<code>box-shadow: none</code>)</td><td style="text-align: left"><code>none</code></td><td style="text-align: left">Inner segments are separated by <code>border-right: 2px solid @boxxy_ink</code> inside the shared container; per-segment shadows would overlap adjacent buttons.</td></tr>
-<tr><td style="text-align: left"><strong>Dropdown &amp; Menu List Rows</strong> (<code>dropdown &gt; popover.menu &gt; contents listview &gt; row</code>, <code>popover.menu modelbutton</code>)</td><td style="text-align: left"><strong>On Hover (<code>2px 2px 0px @boxxy_shadow</code>)</strong></td><td style="text-align: left"><code>2px 2px 0px @boxxy_shadow</code></td><td style="text-align: left">Hovered menu and dropdown items snap instantly (<code>transition: none</code>) into <code>@accent_bg_color</code> with a <code>2px solid @boxxy_ink</code> border and <code>2px 2px 0px</code> offset shadow.</td></tr>
-<tr><td style="text-align: left"><strong>Preference Boxed Lists</strong> (<code>.boxed-list</code>, <code>.boxed-list-separate</code>, <code>preferencesgroup listbox</code>)</td><td style="text-align: left"><strong>Yes</strong></td><td style="text-align: left"><code>2px 3px 0px @boxxy_shadow</code></td><td style="text-align: left">Structured <code>8px</code>-radius preference groups with a <code>2px solid @boxxy_ink</code> frame, recessed <code>1.5px solid alpha(@boxxy_ink, 0.55)</code> row grooves, and recessed <code>@window_bg_color</code> <code>row.activatable:hover</code> states.</td></tr>
-<tr><td style="text-align: left"><strong>Flat Utility Buttons, Links &amp; Commit Rows</strong> (<code>button.flat</code>, <code>.boxxy-link</code>, <code>.whats-new-commit-row</code>)</td><td style="text-align: left"><strong>No</strong> (<code>box-shadow: none</code>)</td><td style="text-align: left"><code>none</code></td><td style="text-align: left">Quiet inline utility actions stay transparent at rest and snap into a shadowless recessed surface cutout (<code>@window_bg_color</code> / <code>@card_bg_color</code>) + <code>1.5px</code> <code>@boxxy_ink</code> hairline on <code>:hover</code>, never competing with raised buttons.</td></tr>
-<tr><td style="text-align: left"><strong>Scale Sliders &amp; Squared Scrollbars</strong> (<code>scale &gt; trough &gt; slider</code>, <code>scrollbar.overlay-indicator</code>)</td><td style="text-align: left"><strong>Yes (Slider) / Inset (Scrollbar)</strong></td><td style="text-align: left"><code>1.5px 2px 0px @boxxy_shadow</code></td><td style="text-align: left"><code>scale</code> uses a <code>24×20px</code> <code>@card_fg_color</code> block grabber (<code>border-radius: 6px</code>). Overlay scrollbars use a squared <code>3px</code>-radius thumb with zero-allocation <code>inset 0 0 0 1.5px @boxxy_ink</code> borders.</td></tr>
-<tr><td style="text-align: left"><strong>Popovers &amp; Dialog Sheets</strong> (<code>popover &gt; contents</code>, <code>dialog sheet</code>)</td><td style="text-align: left"><strong>Yes</strong></td><td style="text-align: left"><code>4px 5px 0px @boxxy_shadow</code></td><td style="text-align: left">Highest elevation layer floating above the window canvas.</td></tr>
-</tbody></table>
-<hr />
-<h2 id="community-themes-v2-package-api"><a class="zola-anchor" href="#community-themes-v2-package-api" aria-label="Anchor link for: community-themes-v2-package-api">🔗</a>Community Themes v2 Package API</h2>
-<p>Users and community authors can install curated themes in one click from the <a href="/store/themes/">Boxxy Store</a> or drop <strong>Themes v2</strong> package folders into <code>~/.config/boxxy-terminal/themes/</code> (or <code>~/.var/app/dev.boxxy.BoxxyTerminal/config/boxxy-terminal/themes/</code> on Flatpak, or <code>$BOXXY_CONFIG_DIR/themes/</code>). While <strong>Preferences → Themes</strong> is open, Boxxy polls the folder every 500 ms (using a zero-I/O metadata stamp) and live-reloads any edits immediately.</p>
-<h3 id="directory-layout"><a class="zola-anchor" href="#directory-layout" aria-label="Anchor link for: directory-layout">🔗</a>Directory Layout</h3>
+        <h1 id="boxxy-theme-api"><a class="zola-anchor" href="#boxxy-theme-api" aria-label="Anchor link for: boxxy-theme-api">🔗</a>Boxxy Theme API</h1>
+<h2 id="install-your-theme"><a class="zola-anchor" href="#install-your-theme" aria-label="Anchor link for: install-your-theme">🔗</a>Install Your Theme</h2>
+<p>A theme is a folder with two small files. Its name is the theme's id, in lowercase with dashes:</p>
 <pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>~/.config/boxxy-terminal/themes/</span></span>
-<span class="giallo-l"><span>├── README.md                  # Auto-synced quickstart reference</span></span>
-<span class="giallo-l"><span>├── legacy-theme.toml          # Legacy v1 flat file (still supported as schema_version = 1)</span></span>
-<span class="giallo-l"><span>└── &lt;slug&gt;/                    # Themes v2 package folder (lowercase kebab-case, e.g. cotton-candy/)</span></span>
-<span class="giallo-l"><span>    ├── manifest.toml          # Package metadata, SemVer version, authors, tags &amp; optional pairing</span></span>
-<span class="giallo-l"><span>    ├── THEME.toml             # Stable UUIDv4 id, display name, mode &amp; [colors]</span></span>
-<span class="giallo-l"><span>    ├── custom.toml            # Optional local user overrides (preserved across Store updates)</span></span>
-<span class="giallo-l"><span>    └── LICENSE                # Optional license text</span></span></code></pre>
-<ul>
-<li><strong>Reserved slugs:</strong> <code>boxxy-dark</code> and <code>boxxy-light</code> are reserved for official built-in themes and cannot be shadowed.</li>
-<li><strong>Zero-image previews:</strong> Themes require no screenshot assets—both Boxxy Terminal's native Store UI and <a href="/store/themes/">boxxy.dev/store/themes/</a> render live mini-window previews directly from the resolved color tokens.</li>
-<li><strong>Publishing to Boxxy Store:</strong> Follow the <a rel="external" href="https://github.com/boxxy-dev/boxxy-store/blob/main/CONTRIBUTING.md#submitting-a-theme">Boxxy Store Theme Submission Guide</a> to open a PR and make your theme installable and auto-updatable for everyone.</li>
-</ul>
-<h3 id="manifest-toml-schema-package-metadata"><a class="zola-anchor" href="#manifest-toml-schema-package-metadata" aria-label="Anchor link for: manifest-toml-schema-package-metadata">🔗</a><code>manifest.toml</code> Schema (Package Metadata)</h3>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="toml"><span class="giallo-l"><span>schema_version</span><span style="color: #94E2D5;"> =</span><span style="color: #FAB387;"> 2</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span style="color: #9399B2;">[</span><span>package</span><span style="color: #9399B2;">]</span></span>
-<span class="giallo-l"><span>version</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;1.0.0&quot;</span><span style="color: #9399B2;font-style: italic;">                                              # Required SemVer</span></span>
-<span class="giallo-l"><span>authors</span><span style="color: #94E2D5;"> =</span><span style="color: #9399B2;"> [</span><span style="color: #A6E3A1;">&quot;nukeop&quot;</span><span style="color: #9399B2;">]</span><span style="color: #9399B2;font-style: italic;">                                           # Required in Store</span></span>
-<span class="giallo-l"><span>description</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;Soft pastels in baby pink, sky blue, and lemon candy.&quot;</span><span style="color: #9399B2;font-style: italic;"> # Max 160 chars in Store</span></span>
-<span class="giallo-l"><span>license</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;MIT&quot;</span><span style="color: #9399B2;font-style: italic;">                                                # Required in Store</span></span>
-<span class="giallo-l"><span>homepage</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;https://example.com/cotton-candy&quot;</span><span style="color: #9399B2;font-style: italic;">                  # Optional (https:// only in Store)</span></span>
-<span class="giallo-l"><span>tags</span><span style="color: #94E2D5;"> =</span><span style="color: #9399B2;"> [</span><span style="color: #A6E3A1;">&quot;pastel&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;pink&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;light&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;cute&quot;</span><span style="color: #9399B2;">]</span><span style="color: #9399B2;font-style: italic;">                     # 1 to 6 lowercase kebab-case tags</span></span>
-<span class="giallo-l"><span>min_boxxy_version</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;0.1.0&quot;</span><span style="color: #9399B2;font-style: italic;">                                    # Optional SemVer floor</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span style="color: #9399B2;">[</span><span>pairing</span><span style="color: #9399B2;">]</span><span style="color: #9399B2;font-style: italic;">                                                      # Optional section</span></span>
-<span class="giallo-l"><span>recommended_palette</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;Bauhaus Light&quot;</span><span style="color: #9399B2;font-style: italic;">                          # Optional terminal ANSI palette hint</span></span></code></pre><h3 id="theme-toml-schema-identity-color-tokens"><a class="zola-anchor" href="#theme-toml-schema-identity-color-tokens" aria-label="Anchor link for: theme-toml-schema-identity-color-tokens">🔗</a><code>THEME.toml</code> Schema (Identity &amp; Color Tokens)</h3>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="toml"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Stable identity — auto-generated UUIDv4 locally if omitted; required &amp; unique in Store</span></span>
-<span class="giallo-l"><span>id</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;a1b4c720-8e3f-4d19-9c2a-5f6e7d8c9b05&quot;</span></span>
-<span class="giallo-l"><span>name</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;Cotton Candy&quot;</span></span>
-<span class="giallo-l"><span>mode</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;light&quot;</span><span style="color: #9399B2;font-style: italic;">                                                 # &quot;light&quot; or &quot;dark&quot; (required in Store; auto-detected locally if omitted)</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span style="color: #9399B2;">[</span><span>colors</span><span style="color: #9399B2;">]</span></span>
-<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># --- REQUIRED (5 fields — strict #RRGGBB hex) ---</span></span>
-<span class="giallo-l"><span>window_bg</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#fff5f8&quot;</span></span>
-<span class="giallo-l"><span>window_fg</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span></span>
-<span class="giallo-l"><span>accent</span><span style="color: #94E2D5;">    =</span><span style="color: #A6E3A1;"> &quot;#ff7eb6&quot;</span></span>
-<span class="giallo-l"><span>secondary</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#7cc6fe&quot;</span></span>
-<span class="giallo-l"><span>highlight</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#ffe066&quot;</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># --- OPTIONAL (13 fields — automatically derived if omitted) ---</span></span>
-<span class="giallo-l"><span>sidebar_bg</span><span style="color: #94E2D5;">   =</span><span style="color: #A6E3A1;"> &quot;#fce8ef&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `window_bg`</span></span>
-<span class="giallo-l"><span>sidebar_fg</span><span style="color: #94E2D5;">   =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `window_fg`</span></span>
-<span class="giallo-l"><span>card_bg</span><span style="color: #94E2D5;">      =</span><span style="color: #A6E3A1;"> &quot;#ffffff&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `window_bg`</span></span>
-<span class="giallo-l"><span>card_fg</span><span style="color: #94E2D5;">      =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `window_fg`</span></span>
-<span class="giallo-l"><span>headerbar_bg</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#fce8ef&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `sidebar_bg`</span></span>
-<span class="giallo-l"><span>headerbar_fg</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `sidebar_fg`</span></span>
-<span class="giallo-l"><span>popover_bg</span><span style="color: #94E2D5;">   =</span><span style="color: #A6E3A1;"> &quot;#fce8ef&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `sidebar_bg` (matches sidebar surface!)</span></span>
-<span class="giallo-l"><span>popover_fg</span><span style="color: #94E2D5;">   =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `sidebar_fg`</span></span>
-<span class="giallo-l"><span>accent_fg</span><span style="color: #94E2D5;">    =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `contrast_fg_for_hex(accent)` (#ffffff or #111418)</span></span>
-<span class="giallo-l"><span>secondary_fg</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `contrast_fg_for_hex(secondary)`</span></span>
-<span class="giallo-l"><span>highlight_fg</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `contrast_fg_for_hex(highlight)`</span></span>
-<span class="giallo-l"><span>ink_border</span><span style="color: #94E2D5;">   =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to &quot;#07080c&quot; (dark mode) or &quot;#111418&quot; (light mode)</span></span>
-<span class="giallo-l"><span>shadow</span><span style="color: #94E2D5;">       =</span><span style="color: #A6E3A1;"> &quot;#1e1b24&quot;</span><span style="color: #9399B2;font-style: italic;">   # Defaults to `ink_border`</span></span></code></pre>
+<span class="giallo-l"><span>└── my-theme/</span></span>
+<span class="giallo-l"><span>    ├── manifest.toml</span></span>
+<span class="giallo-l"><span>    └── THEME.toml</span></span></code></pre>
+<ol>
+<li>Copy both files from the builder above into the folder.</li>
+<li>Open =Preferences= → =Themes= and pick your theme under <strong>Community Themes</strong>.</li>
+<li>After editing a file, close and reopen =Preferences= to load the changes.</li>
+</ol>
+<p>If the theme does not show up, <code>boxxy-terminal +doctor</code> tells you what is wrong with it.</p>
+<p>On Flatpak, the folder is <code>~/.var/app/dev.boxxy.BoxxyTerminal/config/boxxy-terminal/themes/</code>. The button in =Preferences= → =Themes= opens the right one for you.</p>
+<p>Prefer to describe a theme in words? Turn on the <strong>Boxxy Theme Creator</strong> <a href="https://boxxy.dev/skills/">skill</a> and ask your character for one.</p>
 <blockquote>
-<p><strong>Legacy v1 Compatibility:</strong> Existing flat <code>&lt;slug&gt;.toml</code> files using <code>[meta]</code> and <code>[colors]</code> continue to load seamlessly as <code>schema_version = 1</code>. When both <code>&lt;slug&gt;/</code> (v2) and <code>&lt;slug&gt;.toml</code> (v1) exist, the v2 package folder takes precedence.</p>
+<p>Themes color the app: tabs, sidebar, menus and dialogs. The terminal itself has its own color schemes, which you pick in the <strong>Colors</strong> tab of the sidebar.</p>
 </blockquote>
-<h3 id="automatic-surface-foreground-fallback-chain"><a class="zola-anchor" href="#automatic-surface-foreground-fallback-chain" aria-label="Anchor link for: automatic-surface-foreground-fallback-chain">🔗</a>Automatic Surface &amp; Foreground Fallback Chain</h3>
-<p>A valid theme requires <strong>5 core colors</strong> (<code>window_bg</code>, <code>window_fg</code>, <code>accent</code>, <code>secondary</code>, <code>highlight</code>). All secondary surfaces, ink borders, and readable foreground tokens derive automatically:</p>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>window_bg ──┬──► sidebar_bg ──┬──► headerbar_bg</span></span>
-<span class="giallo-l"><span>            │                 └──► popover_bg</span></span>
-<span class="giallo-l"><span>            └──► card_bg</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span>window_fg ──┬──► sidebar_fg ──┬──► headerbar_fg</span></span>
-<span class="giallo-l"><span>            │                 └──► popover_fg</span></span>
-<span class="giallo-l"><span>            └──► card_fg</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span>accent    ─────► accent_fg    (WCAG linearized relative luminance: Y &lt; 0.22 → #ffffff, &gt;= 0.22 → #111418)</span></span>
-<span class="giallo-l"><span>secondary ─────► secondary_fg (WCAG linearized relative luminance)</span></span>
-<span class="giallo-l"><span>highlight ─────► highlight_fg (WCAG linearized relative luminance)</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span>mode (is_dark) ► ink_border (#07080c if dark, #111418 if light) ──► shadow</span></span></code></pre><h3 id="security-validation-sanitize-hex-color"><a class="zola-anchor" href="#security-validation-sanitize-hex-color" aria-label="Anchor link for: security-validation-sanitize-hex-color">🔗</a>Security &amp; Validation (<code>sanitize_hex_color</code>)</h3>
+<hr />
+<h2 id="colors"><a class="zola-anchor" href="#colors" aria-label="Anchor link for: colors">🔗</a>Colors</h2>
+<p>Only the first five are required. Every color is written as <code>#RRGGBB</code>, without transparency.</p>
+<table><thead><tr><th style="text-align: left">Color</th><th style="text-align: left">What it does</th><th style="text-align: left">If you leave it out</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>window_bg</code></td><td style="text-align: left">Main background</td><td style="text-align: left"><strong>Required</strong></td></tr>
+<tr><td style="text-align: left"><code>window_fg</code></td><td style="text-align: left">Main text</td><td style="text-align: left"><strong>Required</strong></td></tr>
+<tr><td style="text-align: left"><code>accent</code></td><td style="text-align: left">Selected tabs and rows, main buttons, switches</td><td style="text-align: left"><strong>Required</strong></td></tr>
+<tr><td style="text-align: left"><code>secondary</code></td><td style="text-align: left">Tags, status pills, <code>@file</code> mentions</td><td style="text-align: left"><strong>Required</strong></td></tr>
+<tr><td style="text-align: left"><code>highlight</code></td><td style="text-align: left">Badges, search matches, <code>:character</code> mentions</td><td style="text-align: left"><strong>Required</strong></td></tr>
+<tr><td style="text-align: left"><code>sidebar_bg</code></td><td style="text-align: left">Sidebar</td><td style="text-align: left">Same as <code>window_bg</code></td></tr>
+<tr><td style="text-align: left"><code>card_bg</code></td><td style="text-align: left">Cards, buttons, text fields</td><td style="text-align: left">Same as <code>window_bg</code></td></tr>
+<tr><td style="text-align: left"><code>headerbar_bg</code></td><td style="text-align: left">Header bar</td><td style="text-align: left">Same as <code>sidebar_bg</code></td></tr>
+<tr><td style="text-align: left"><code>popover_bg</code></td><td style="text-align: left">Menus and dialogs</td><td style="text-align: left">Same as <code>sidebar_bg</code></td></tr>
+<tr><td style="text-align: left"><code>sidebar_fg</code>, <code>card_fg</code></td><td style="text-align: left">Text on the sidebar and cards</td><td style="text-align: left">Same as <code>window_fg</code></td></tr>
+<tr><td style="text-align: left"><code>headerbar_fg</code>, <code>popover_fg</code></td><td style="text-align: left">Text on the header bar and menus</td><td style="text-align: left">Same as <code>sidebar_fg</code></td></tr>
+<tr><td style="text-align: left"><code>accent_fg</code>, <code>secondary_fg</code>, <code>highlight_fg</code></td><td style="text-align: left">Text on those three colors</td><td style="text-align: left">Dark or white, whichever reads better</td></tr>
+<tr><td style="text-align: left"><code>ink_border</code></td><td style="text-align: left">Outlines</td><td style="text-align: left">Near-black</td></tr>
+<tr><td style="text-align: left"><code>shadow</code></td><td style="text-align: left">Hard shadows</td><td style="text-align: left">Same as <code>ink_border</code></td></tr>
+</tbody></table>
+<p><code>mode</code> is <code>"dark"</code> or <code>"light"</code>. Without it, Boxxy decides from <code>window_bg</code>.</p>
+<h3 id="status-colors"><a class="zola-anchor" href="#status-colors" aria-label="Anchor link for: status-colors">🔗</a>Status Colors</h3>
+<p>Boxxy has its own colors for errors, warnings and successes. To change them, add any of these to <code>THEME.toml</code>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="toml"><span class="giallo-l"><span style="color: #9399B2;">[</span><span>status</span><span style="color: #9399B2;">]</span></span>
+<span class="giallo-l"><span>danger</span><span style="color: #94E2D5;">  =</span><span style="color: #A6E3A1;"> &quot;#da4453&quot;</span></span>
+<span class="giallo-l"><span>warning</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#f67400&quot;</span></span>
+<span class="giallo-l"><span>success</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#27ae60&quot;</span></span></code></pre>
+<hr />
+<h2 id="light-and-dark-pairs"><a class="zola-anchor" href="#light-and-dark-pairs" aria-label="Anchor link for: light-and-dark-pairs">🔗</a>Light and Dark Pairs</h2>
+<p>If your theme has a light and a dark version, let each one name the other in its <code>manifest.toml</code>. With <strong>Follow System Dark/Light</strong> on, Boxxy then switches between them:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="toml"><span class="giallo-l"><span style="color: #9399B2;">[</span><span>pairing</span><span style="color: #9399B2;">]</span></span>
+<span class="giallo-l"><span>partner_theme</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;my-theme-light&quot;</span></span>
+<span class="giallo-l"><span>recommended_palette</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;Dracula&quot;</span><span style="color: #9399B2;font-style: italic;">   # optional: a terminal color scheme that fits</span></span></code></pre>
+<hr />
+<h2 id="change-an-installed-theme"><a class="zola-anchor" href="#change-an-installed-theme" aria-label="Anchor link for: change-an-installed-theme">🔗</a>Change an Installed Theme</h2>
+<p>To adjust a theme from the Store, put a <code>custom.toml</code> next to its files. It only needs the colors you want to change, and Store updates leave it alone:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="toml"><span class="giallo-l"><span style="color: #9399B2;">[</span><span>colors</span><span style="color: #9399B2;">]</span></span>
+<span class="giallo-l"><span>accent</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#e95420&quot;</span></span></code></pre>
+<p>For a different accent on any theme, you don't need a file: use <strong>Accent Color</strong> in =Preferences= → =Themes=.</p>
+<hr />
+<h2 id="publish-to-the-boxxy-store"><a class="zola-anchor" href="#publish-to-the-boxxy-store" aria-label="Anchor link for: publish-to-the-boxxy-store">🔗</a>Publish to the Boxxy Store</h2>
+<p>The builder's files have everything the Store needs. Before you publish, edit <code>manifest.toml</code>:</p>
 <ul>
-<li>Every color string in <code>[colors]</code> (and any user <code>custom_accent_color</code> or <code>custom.toml</code> override) is validated through <code>sanitize_hex_color(raw: &amp;str) -&gt; Option&lt;String&gt;</code>.</li>
-<li>Only exact 6-digit (<code>#RRGGBB</code>) or opaque 8-digit (<code>#RRGGBBFF</code>, normalized to <code>#rrggbb</code>) ASCII hexadecimal strings are accepted locally (and strict <code>#RRGGBB</code> in Boxxy Store CI); translucent <code>#RRGGBBAA</code> strings are rejected so solid surface tokens can never become invisible.</li>
-<li>Any invalid hex or CSS injection attempt (e.g., <code>#ffffff; @import ...</code> or arbitrary CSS rules) returns <code>None</code>, guaranteeing community themes can never break widget geometry or inject arbitrary CSS.</li>
+<li><strong><code>authors</code></strong>: your GitHub name.</li>
+<li><strong><code>description</code></strong>: one line about the theme, 160 characters at most.</li>
+<li><strong><code>license</code></strong> and <strong><code>tags</code></strong>: 1 to 6 tags, in lowercase with dashes.</li>
+<li><strong><code>homepage</code></strong> <em>(optional)</em>: an <code>https://</code> link.</li>
 </ul>
+<p>Keep the <code>id</code> in <code>THEME.toml</code> the same once the theme is published, and raise <code>version</code> with every update. Then open a pull request as described in the <a rel="external" href="https://github.com/boxxy-dev/boxxy-store/blob/main/CONTRIBUTING.md#submitting-a-theme">submission guide</a>. Published themes appear in the <a href="/store/themes/">Boxxy Store</a> with a live preview made from their colors, so you don't need screenshots.</p>
 
-        
 
         
 
@@ -660,6 +363,8 @@ function bxSelectSibling(el, cls) {
         
             
         
+            
+        
     </div>
 
     
@@ -685,32 +390,17 @@ function bxSelectSibling(el, cls) {
         <ul class="bx-toc-list">
             
                 <li>
-                    <a href="#live-widget-gallery" data-toc-link="live-widget-gallery" class="is-active">Live Widget Gallery</a>
+                    <a href="#install-your-theme" data-toc-link="install-your-theme" class="is-active">Install Your Theme</a>
+                    
+                </li>
+            
+                <li>
+                    <a href="#colors" data-toc-link="colors" class="">Colors</a>
                     
                         <ul class="bx-toc-sublist">
                             
                                 <li>
-                                    <a href="#1-headerbar-terminal-tabs-unified-window-controls" data-toc-link="1-headerbar-terminal-tabs-unified-window-controls">1. HeaderBar, Terminal Tabs &amp; Unified Window Controls</a>
-                                </li>
-                            
-                                <li>
-                                    <a href="#2-sidebar-viewswitcher-navigation-capsule-pills" data-toc-link="2-sidebar-viewswitcher-navigation-capsule-pills">2. Sidebar ViewSwitcher &amp; Navigation Capsule Pills</a>
-                                </li>
-                            
-                                <li>
-                                    <a href="#3-tactile-buttons-identity-triad-badges-flat-utility-controls" data-toc-link="3-tactile-buttons-identity-triad-badges-flat-utility-controls">3. Tactile Buttons, Identity Triad Badges &amp; Flat Utility Controls</a>
-                                </li>
-                            
-                                <li>
-                                    <a href="#4-terminal-context-menu-popover-terminal-menu" data-toc-link="4-terminal-context-menu-popover-terminal-menu">4. Terminal Context Menu (popover.terminal-menu)</a>
-                                </li>
-                            
-                                <li>
-                                    <a href="#5-preference-rows-boxed-lists-boxed-list-boxed-list-separate" data-toc-link="5-preference-rows-boxed-lists-boxed-list-boxed-list-separate">5. Preference Rows &amp; Boxed Lists (.boxed-list, .boxed-list-separate)</a>
-                                </li>
-                            
-                                <li>
-                                    <a href="#6-search-entries-claw-msgbar-searchentry-boxxy-msgbar" data-toc-link="6-search-entries-claw-msgbar-searchentry-boxxy-msgbar">6. Search Entries &amp; Claw MsgBar (searchentry, .boxxy-msgbar)</a>
+                                    <a href="#status-colors" data-toc-link="status-colors">Status Colors</a>
                                 </li>
                             
                         </ul>
@@ -718,51 +408,17 @@ function bxSelectSibling(el, cls) {
                 </li>
             
                 <li>
-                    <a href="#the-4-layer-gtk-cssprovider-cascade" data-toc-link="the-4-layer-gtk-cssprovider-cascade" class="">The 4-Layer GTK CssProvider Cascade</a>
+                    <a href="#light-and-dark-pairs" data-toc-link="light-and-dark-pairs" class="">Light and Dark Pairs</a>
                     
                 </li>
             
                 <li>
-                    <a href="#official-built-in-palettes-boxxy-dark-boxxy-light" data-toc-link="official-built-in-palettes-boxxy-dark-boxxy-light" class="">Official Built-in Palettes (Boxxy Dark &amp; Boxxy Light)</a>
+                    <a href="#change-an-installed-theme" data-toc-link="change-an-installed-theme" class="">Change an Installed Theme</a>
                     
                 </li>
             
                 <li>
-                    <a href="#complete-define-color-variable-catalog-component-mapping" data-toc-link="complete-define-color-variable-catalog-component-mapping" class="">Complete @define-color Variable Catalog &amp; Component Mapping</a>
-                    
-                </li>
-            
-                <li>
-                    <a href="#visual-hierarchy-shadow-vs-non-shadow-matrix" data-toc-link="visual-hierarchy-shadow-vs-non-shadow-matrix" class="">Visual Hierarchy: Shadow vs. Non-Shadow Matrix</a>
-                    
-                </li>
-            
-                <li>
-                    <a href="#community-themes-v2-package-api" data-toc-link="community-themes-v2-package-api" class="">Community Themes v2 Package API</a>
-                    
-                        <ul class="bx-toc-sublist">
-                            
-                                <li>
-                                    <a href="#directory-layout" data-toc-link="directory-layout">Directory Layout</a>
-                                </li>
-                            
-                                <li>
-                                    <a href="#manifest-toml-schema-package-metadata" data-toc-link="manifest-toml-schema-package-metadata">manifest.toml Schema (Package Metadata)</a>
-                                </li>
-                            
-                                <li>
-                                    <a href="#theme-toml-schema-identity-color-tokens" data-toc-link="theme-toml-schema-identity-color-tokens">THEME.toml Schema (Identity &amp; Color Tokens)</a>
-                                </li>
-                            
-                                <li>
-                                    <a href="#automatic-surface-foreground-fallback-chain" data-toc-link="automatic-surface-foreground-fallback-chain">Automatic Surface &amp; Foreground Fallback Chain</a>
-                                </li>
-                            
-                                <li>
-                                    <a href="#security-validation-sanitize-hex-color" data-toc-link="security-validation-sanitize-hex-color">Security &amp; Validation (sanitize_hex_color)</a>
-                                </li>
-                            
-                        </ul>
+                    <a href="#publish-to-the-boxxy-store" data-toc-link="publish-to-the-boxxy-store" class="">Publish to the Boxxy Store</a>
                     
                 </li>
             
@@ -773,12 +429,14 @@ function bxSelectSibling(el, cls) {
 
 </div>
 
+<script src="/js/theme-builder.js"></script>
+
 
     <footer class="bx-footer">
         <div class="bx-footer-inner">
             <div class="bx-footer-left">
                 <span class="bx-footer-prompt">&gt;_</span>
-                <span>Boxxy Terminal · Built with Rust &amp; GTK4 for Linux</span>
+                <span>Boxxy Terminal · Built with Rust &amp; Rune for Linux</span>
             </div>
             <div class="bx-footer-links">
                 <a href="/getting-started">Docs</a>

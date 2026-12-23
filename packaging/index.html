@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Package Maintainers — Boxxy Terminal</title>
-    <meta name="description" content="A powerful CLI tool to simplify your development workflow">
+    <meta name="description" content="A GPU-rendered Linux terminal powered by AI characters">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,6 +94,7 @@
             <a href="/keybindings" class="bx-nav-row ">Keybindings</a>
             <a href="/vi-mode" class="bx-nav-row ">Vi Mode</a>
             <a href="/shaders" class="bx-nav-row ">Shaders</a>
+            <a href="/spotlight" class="bx-nav-row ">Spotlight</a>
             <a href="/reminders" class="bx-nav-row ">Reminders</a>
             <a href="/bookmarks" class="bx-nav-row ">Bookmarks</a>
             <a href="/run-in-background" class="bx-nav-row ">Run in Background</a>
@@ -137,9 +138,17 @@
 <hr />
 <h2 id="build-requirements"><a class="zola-anchor" href="#build-requirements" aria-label="Anchor link for: build-requirements">🔗</a>Build Requirements</h2>
 <ul>
-<li><strong>Toolchain:</strong> =Rust 2024 (v1.98+)= and <code>pkg-config</code></li>
-<li><strong>GTK Stack:</strong> =GLib 2.76+=, =GTK 4.22+=, =Libadwaita 1.9+=, and =GtkSourceView 5=</li>
-<li><strong>Media:</strong> =GStreamer= (<code>gstreamer</code>, <code>gst-plugins-base</code>, <code>gst-plugins-good</code>, <code>gst-libav</code>)</li>
+<li><strong>Toolchain:</strong> =Rust 2024 (v1.98+)=, a C and C++ compiler, <code>make</code>, <code>cmake</code>, <code>pkg-config</code> and <code>nasm</code></li>
+<li><strong>Development files:</strong> <code>wayland</code> and <code>libxkbcommon</code></li>
+<li><strong>Rune:</strong> comes from Git at the revision in <code>Cargo.lock</code>, so offline builds have to vendor Git dependencies too</li>
+</ul>
+<p>Since Boxxy 2, GTK, Libadwaita and GtkSourceView are no longer needed.</p>
+<h3 id="runtime-libraries"><a class="zola-anchor" href="#runtime-libraries" aria-label="Anchor link for: runtime-libraries">🔗</a>Runtime Libraries</h3>
+<p>Boxxy loads these when it starts instead of linking to them, so automatic dependency scanners miss them. Please list them by hand:</p>
+<ul>
+<li><strong>Graphics and windows:</strong> <code>vulkan-loader</code>, <code>wayland</code>, <code>libxkbcommon</code>, <code>libX11</code>, <code>libxcb</code></li>
+<li><strong>Fonts:</strong> <code>fontconfig</code>, <code>freetype</code></li>
+<li><strong>Sound and video:</strong> <code>alsa-lib</code>, <code>libpulse</code>, <code>glib</code>, and =GStreamer= (<code>gstreamer</code>, <code>gst-plugins-base</code>, <code>gst-plugins-good</code>, <code>gst-libav</code>)</li>
 </ul>
 <hr />
 <h2 id="building-disabling-self-updates"><a class="zola-anchor" href="#building-disabling-self-updates" aria-label="Anchor link for: building-disabling-self-updates">🔗</a>Building &amp; Disabling Self-Updates</h2>
@@ -171,7 +180,7 @@
 <hr />
 <h2 id="telemetry"><a class="zola-anchor" href="#telemetry" aria-label="Anchor link for: telemetry">🔗</a>Telemetry</h2>
 <p>Boxxy includes a privacy-first, open-source <a href="/telemetry">Telemetry</a> system (<code>enable_telemetry: true</code> by default). It collects zero PII and feeds the public <a href="/live">Live Dashboard</a>, including <code>distro</code> installation metrics. Users can disable it at any time in <strong>Preferences → About</strong>, which immediately stops exporting and purges any unsent local events.</p>
-<p><strong>We recommend keeping telemetry enabled by default</strong> so distro users are represented and issues surface faster. If your distribution's policy requires telemetry to be off by default, change <code>enable_telemetry: false</code> in <code>Settings::default()</code> inside <code>crates/preferences/src/config.rs</code> — this preserves the toggle in Preferences so users can still opt in if they choose.</p>
+<p><strong>We recommend keeping telemetry enabled by default</strong> so distro users are represented and issues surface faster. If your distribution's policy requires telemetry to be off by default, change <code>enable_telemetry: false</code> in <code>Settings::default()</code> inside <code>crates/settings/src/settings.rs</code> — this preserves the toggle in Preferences so users can still opt in if they choose.</p>
 <hr />
 <h2 id="boxxy-news"><a class="zola-anchor" href="#boxxy-news" aria-label="Anchor link for: boxxy-news">🔗</a>Boxxy News</h2>
 <p>Boxxy includes <strong>Boxxy News</strong>, a lightweight in-app announcement feed for release highlights and important notices.</p>
@@ -180,7 +189,7 @@
 <li><strong>Quiet first run:</strong> Existing posts sync silently on first launch with zero toast notifications.</li>
 <li><strong>User-configurable:</strong> Users can toggle background checks anytime in <strong>Preferences → About</strong>.</li>
 </ul>
-<p>Because Boxxy News has no tracking and helps keep users informed under our continuous release model, <strong>please leave it enabled by default</strong>. If your distribution enforces strict offline-by-default rules, the default lives in <code>default_enable_broadcasts()</code> in <code>crates/preferences/src/config.rs</code>.</p>
+<p>Because Boxxy News has no tracking and helps keep users informed under our continuous release model, <strong>please leave it enabled by default</strong>. If your distribution enforces strict offline-by-default rules, the default lives in <code>default_enable_broadcasts()</code> in <code>crates/settings/src/settings.rs</code>.</p>
 
         
 
@@ -248,6 +257,8 @@
         
             
         
+            
+        
     </div>
 
     
@@ -279,6 +290,14 @@
             
                 <li>
                     <a href="#build-requirements" data-toc-link="build-requirements" class="">Build Requirements</a>
+                    
+                        <ul class="bx-toc-sublist">
+                            
+                                <li>
+                                    <a href="#runtime-libraries" data-toc-link="runtime-libraries">Runtime Libraries</a>
+                                </li>
+                            
+                        </ul>
                     
                 </li>
             
@@ -322,7 +341,7 @@
         <div class="bx-footer-inner">
             <div class="bx-footer-left">
                 <span class="bx-footer-prompt">&gt;_</span>
-                <span>Boxxy Terminal · Built with Rust &amp; GTK4 for Linux</span>
+                <span>Boxxy Terminal · Built with Rust &amp; Rune for Linux</span>
             </div>
             <div class="bx-footer-links">
                 <a href="/getting-started">Docs</a>

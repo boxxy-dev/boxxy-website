@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Skills — Boxxy Terminal</title>
-    <meta name="description" content="A powerful CLI tool to simplify your development workflow">
+    <meta name="description" content="A GPU-rendered Linux terminal powered by AI characters">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,6 +94,7 @@
             <a href="/keybindings" class="bx-nav-row ">Keybindings</a>
             <a href="/vi-mode" class="bx-nav-row ">Vi Mode</a>
             <a href="/shaders" class="bx-nav-row ">Shaders</a>
+            <a href="/spotlight" class="bx-nav-row ">Spotlight</a>
             <a href="/reminders" class="bx-nav-row ">Reminders</a>
             <a href="/bookmarks" class="bx-nav-row ">Bookmarks</a>
             <a href="/run-in-background" class="bx-nav-row ">Run in Background</a>
@@ -135,7 +136,7 @@
 <h2 id="built-in-skills"><a class="zola-anchor" href="#built-in-skills" aria-label="Anchor link for: built-in-skills">🔗</a>Built-in Skills</h2>
 <p>Boxxy ships with <strong>four official skills</strong> ready to use. They are <strong>turned off by default</strong> so they never clutter everyday coding turns — enable any of them anytime in =Preferences= (<code>Ctrl+,</code>) → =Skills=.</p>
 <h3 id="boxxy-theme-creator"><a class="zola-anchor" href="#boxxy-theme-creator" aria-label="Anchor link for: boxxy-theme-creator">🔗</a>Boxxy Theme Creator</h3>
-<p>Design a custom look for Boxxy just by describing a vibe or palette. Your character writes a ready-to-use <code>.toml</code> theme straight into your themes folder so you can pick it immediately in =Preferences= → =Themes=.</p>
+<p>Design a custom look for Boxxy just by describing a vibe or palette. Your character writes a ready-to-use theme straight into your themes folder, and you pick it in =Preferences= → =Themes=.</p>
 <blockquote>
 <p><strong>Try asking:</strong> <em>"Create a Boxxy theme inspired by Studio Ghibli"</em></p>
 </blockquote>
@@ -167,7 +168,7 @@
 <hr />
 <h2 id="creating-your-own-skills"><a class="zola-anchor" href="#creating-your-own-skills" aria-label="Anchor link for: creating-your-own-skills">🔗</a>Creating Your Own Skills</h2>
 <p>You can add your own skills for anything you do repeatedly — deploying an app, cleaning up Docker, following team conventions, or running local scripts.</p>
-<p>Open =Preferences= → =Skills= and click <strong>Open Skills Folder</strong> (located at <code>~/.config/boxxy-terminal/boxxyclaw/skills/</code>), then create a folder with a <code>SKILL.md</code> file inside:</p>
+<p>Open =Preferences= → =Skills= and click <strong>Open Folder</strong> (located at <code>~/.config/boxxy-terminal/boxxyclaw/skills/</code>), then create a folder with a <code>SKILL.md</code> file inside:</p>
 <pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>~/.config/boxxy-terminal/boxxyclaw/skills/</span></span>
 <span class="giallo-l"><span>└── my-deploy/</span></span>
 <span class="giallo-l"><span>    └── SKILL.md</span></span></code></pre>
@@ -201,6 +202,8 @@
 
 <div class="bx-article-footer">
     <div class="bx-pager">
+        
+            
         
             
         
@@ -335,7 +338,7 @@
         <div class="bx-footer-inner">
             <div class="bx-footer-left">
                 <span class="bx-footer-prompt">&gt;_</span>
-                <span>Boxxy Terminal · Built with Rust &amp; GTK4 for Linux</span>
+                <span>Boxxy Terminal · Built with Rust &amp; Rune for Linux</span>
             </div>
             <div class="bx-footer-links">
                 <a href="/getting-started">Docs</a>
