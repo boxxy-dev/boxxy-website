@@ -1751,6 +1751,10 @@ pre:hover .pre-copy-btn,
     padding-right: 4px;
 }
 
+.bx-dash-panel.is-tall .live-scroll-list {
+    max-height: none;
+}
+
 .live-scroll-models {
     max-height: 750px;
     overflow-y: auto;
@@ -1779,6 +1783,16 @@ pre:hover .pre-copy-btn,
 
 .bx-bar-row:first-child {
     margin-top: 0;
+}
+
+.bx-bar-group + .bx-bar-group {
+    margin-top: 20px;
+}
+
+.bx-bar-group h4 {
+    margin: 0 0 8px;
+    font: 700 11px/1.4 'JetBrains Mono', monospace;
+    color: var(--prose-muted);
 }
 
 .bx-bar-labels {

@@ -120,7 +120,7 @@
                     <div id="desktop-container" class="live-scroll-list"></div>
                 </section>
 
-                <section class="bx-card bx-dash-panel">
+                <section class="bx-card bx-dash-panel is-tall">
                     <div class="bx-dash-head">
                         <h3>Theme Usage</h3>
                         <button type="button" class="alltime-link" data-alltime="theme">All-time →</button>
@@ -251,6 +251,21 @@
             }
         };
 
+        const THEME_DIMENSIONS = [
+            { key: 'style', title: 'Style', labels: { tactile: 'Tactile', soft: 'Soft', glass: 'Glass' } },
+            { key: 'source', title: 'Source', labels: { boxxy: 'Boxxy', store: 'Boxxy Store', custom: 'Custom' } },
+            { key: 'mode', title: 'Mode', labels: { dark: 'Dark', light: 'Light' } }
+        ];
+
+        const groupThemeChoices = (rows) => THEME_DIMENSIONS
+            .map(({ key, title, labels }) => ({
+                title,
+                rows: rows
+                    .filter(r => r.dimension === key)
+                    .map(r => ({ name: labels[r.value] ?? r.value, count: Number(r.unique_users) || 0 }))
+            }))
+            .filter(group => group.rows.length > 0);
+
         const isPrivateProvider = (raw) => {
             const norm = formatProviderName(raw);
             return norm === 'Ollama' || norm === 'llama.cpp' || norm === 'Custom Endpoints';
@@ -288,8 +303,8 @@
                 supabase.from('desktop_usage_stats_7d').select('*').order('unique_users', { ascending: false }),
                 supabase.from('desktop_usage_stats').select('*').order('unique_users', { ascending: false }).limit(10),
                 supabase.from('public_stats_7d').select('*').maybeSingle(),
-                supabase.from('theme_usage_stats_7d').select('*').order('unique_users', { ascending: false }),
-                supabase.from('theme_usage_stats').select('*').order('unique_users', { ascending: false })
+                supabase.from('theme_choice_stats_7d').select('*').order('unique_users', { ascending: false }),
+                supabase.from('theme_choice_stats').select('*').order('unique_users', { ascending: false })
             ]);
 
             return {
@@ -304,8 +319,8 @@
                 desktop_all_time: desktopAllRes?.data || [],
                 shell_7d: shellRes?.data || [],
                 shell_all_time: shellAllRes?.data || [],
-                theme_7d: themeRes?.data || [],
-                theme_all_time: themeAllRes?.data || [],
+                theme_choices_7d: themeRes?.data || [],
+                theme_choices_all_time: themeAllRes?.data || [],
                 pkg_7d: pkgRes?.data || [],
                 pkg_all_time: pkgAllRes?.data || [],
                 providers_7d: providerRes?.data || [],
@@ -332,8 +347,8 @@
             const desktopAllTimeData = payload.desktop_all_time || [];
             const shellData = payload.shell_7d || [];
             const shellAllTimeData = payload.shell_all_time || [];
-            const themeData = payload.theme_7d || [];
-            const themeAllTimeData = payload.theme_all_time || [];
+            const themeData = payload.theme_choices_7d || [];
+            const themeAllTimeData = payload.theme_choices_all_time || [];
             const pkgData = (payload.pkg_7d && payload.pkg_7d.length > 0) ? payload.pkg_7d : (payload.pkg_all_time || []);
             const pkgAllTimeData = payload.pkg_all_time || [];
             const providers = payload.providers_7d || [];
@@ -408,14 +423,9 @@
                 }).join('');
             };
 
-            const renderBarShareList = (containerId, rows, getLabel, getCount, fillClass, emptyMsg) => {
-                const el = document.getElementById(containerId);
-                if (!rows || rows.length === 0) {
-                    el.innerHTML = `<p class="bx-dash-empty">${escapeHtml(emptyMsg)}</p>`;
-                    return;
-                }
+            const barShareRows = (rows, getLabel, getCount, fillClass) => {
                 const total = rows.reduce((acc, r) => acc + (Number(getCount(r)) || 0), 0);
-                el.innerHTML = rows.map(row => {
+                return rows.map(row => {
                     const safeName = escapeHtml(getLabel(row));
                     const userCount = Number(getCount(row)) || 0;
                     const pctNum = total > 0 ? (userCount / total) * 100 : 0;
@@ -434,10 +444,28 @@
                 }).join('');
             };
 
+            const renderBarShareList = (containerId, rows, getLabel, getCount, fillClass, emptyMsg) => {
+                document.getElementById(containerId).innerHTML = rows && rows.length > 0
+                    ? barShareRows(rows, getLabel, getCount, fillClass)
+                    : `<p class="bx-dash-empty">${escapeHtml(emptyMsg)}</p>`;
+            };
+
+            const renderThemeChoices = (containerId, rows) => {
+                const groups = groupThemeChoices(rows);
+                document.getElementById(containerId).innerHTML = groups.length > 0
+                    ? groups.map(group => `
+                        <div class="bx-bar-group">
+                            <h4>${escapeHtml(group.title)}</h4>
+                            ${barShareRows(group.rows, r => r.name, r => r.count, 'is-highlight')}
+                        </div>
+                    `).join('')
+                    : '<p class="bx-dash-empty">No theme data yet — arrives with the next Boxxy release.</p>';
+            };
+
             renderBarDevList('os-container', osData, 'os_name', 'is-accent', 'No OS data available yet.');
             renderBarShareList('pkg-container', pkgData, (r) => formatPkgType(r.pkg_type), (r) => r.user_count ?? r.unique_users, 'is-secondary', 'No package data available yet.');
             renderBarDevList('desktop-container', desktopData, 'desktop_name', 'is-secondary', 'No desktop data yet — populates on next launch.');
-            renderBarShareList('theme-container', themeData, (r) => r.theme_name, (r) => r.unique_users, 'is-highlight', 'No theme data yet — populates on next launch.');
+            renderThemeChoices('theme-container', themeData);
             renderBarDevList('shell-container', shellData, 'shell_name', 'is-accent', 'No shell data available yet.');
 
             // Providers
@@ -552,7 +580,8 @@
                     items = shellAllTimeData.slice(0, 10).map(r => ({ name: r.shell_name, metric: `${(Number(r.unique_users) || 0).toLocaleString()} devs` }));
                 } else if (type === 'theme') {
                     title = 'Theme Usage — All Time';
-                    items = themeAllTimeData.map(r => ({ name: r.theme_name, metric: `${(Number(r.unique_users) || 0).toLocaleString()} devs` }));
+                    items = groupThemeChoices(themeAllTimeData).flatMap(group =>
+                        group.rows.map((r, idx) => ({ rank: idx + 1, name: `${group.title}: ${r.name}`, metric: `${r.count.toLocaleString()} devs` })));
                 } else if (type === 'pkg') {
                     title = 'Installation Type — All Time';
                     items = pkgAllTimeData.map(r => ({ name: formatPkgType(r.pkg_type), metric: `${(Number(r.user_count ?? r.unique_users) || 0).toLocaleString()} devs` }));
@@ -579,7 +608,7 @@
                     modalList.innerHTML = items.map((item, idx) => `
                         <li class="bx-list-row is-compact">
                             <div class="bx-modal-left">
-                                <span class="bx-modal-rank">#${idx + 1}</span>
+                                <span class="bx-modal-rank">#${item.rank ?? idx + 1}</span>
                                 <span class="bx-modal-name">${escapeHtml(item.name)}</span>
                             </div>
                             <span class="bx-modal-metric">${escapeHtml(item.metric)}</span>
