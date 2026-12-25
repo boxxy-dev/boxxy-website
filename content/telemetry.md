@@ -14,7 +14,7 @@ We believe in =complete transparency= regarding the data we collect, so we publi
 ## Privacy Principles
 
 *   **Opt-In/Opt-Out:** Telemetry is strictly configurable. While it may be enabled by default during preview phases to gather initial feedback, you can easily disable it at any time via =Preferences=. Disabling telemetry takes effect immediately across both the UI and background daemon and purges any unsent local telemetry events.
-*   **Zero PII (Personally Identifiable Information):** We **never** collect file paths, file contents, usernames, IP addresses, prompt contents, terminal outputs, custom MCP server names, custom AI endpoint names, local Ollama model names, or custom `.toml` theme filenames.
+*   **Zero PII (Personally Identifiable Information):** We **never** collect file paths, file contents, usernames, IP addresses, prompt contents, terminal outputs, custom MCP server names, custom AI endpoint names, local Ollama model names, or the names of your themes.
 *   **Anonymous Identifiers:**
     *   `install_id`: A random, anonymous identifier generated once when you first run the app. This helps us count unique installations without knowing who you are.
     *   `session_id`: A random identifier generated each time you launch the app, kept only in memory for that session. This helps us understand session lengths and distinguish between many users vs. a single user launching the app multiple times.
@@ -30,7 +30,7 @@ Here is the exhaustive list of the metrics we track when telemetry is enabled:
 
 | Category | Metric Name | Description | Data Attributes Collected |
 | :--- | :--- | :--- | :--- |
-| **Growth & Usage** | `app.launch` | Triggered once per application startup. | `os`, `arch`, `pkg_type` (`flatpak`, `native`, `distro`), `version`, `shell` (e.g., `bash`, `zsh`, `fish`), `desktop` (e.g., `GNOME`, `KDE`), `theme` (`Boxxy Dark`, `Boxxy Light`, `Boxxy Community`, and `Adwaita` from Boxxy 1) |
+| **Growth & Usage** | `app.launch` | Triggered once per application startup. | `os`, `arch`, `pkg_type` (`flatpak`, `native`, `distro`), `version`, `shell` (e.g., `bash`, `zsh`, `fish`), `desktop` (e.g., `GNOME`, `KDE`), `theme_style` (`tactile`, `soft`, `glass`), `theme_source` (`boxxy`, `store`, `custom`), `theme_mode` (`dark`, `light`). Boxxy 2.0.0 and older send `theme` instead (`Boxxy Dark`, `Boxxy Light`, `Boxxy Community`, `Adwaita`) |
 | **AI Usage** | `ai.tokens` | The number of tokens consumed during an AI interaction (`Ollama` and `Custom Endpoints` model names are redacted as `redacted`). | `model_provider`, `model_name`, `role` (`input`/`output`), `feature` |
 | **AI Performance** | `ai.invocations` | A count of AI requests initiated by the user (`Ollama` and `Custom Endpoints` model names are redacted as `redacted`). | `model_provider`, `model_name`, `feature` |
 | **AI Quality** | `ai.latency` | The time it takes (in milliseconds) to receive a response from the AI model. | `model_provider`, `model_name`, `feature` |
