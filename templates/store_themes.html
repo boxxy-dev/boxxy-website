@@ -22,7 +22,7 @@
                         type="search"
                         id="theme-search"
                         class="bx-store-search"
-                        placeholder="Search by name, mode, author, or tag..."
+                        placeholder="Search by name, mode, style, author, or tag..."
                         autocomplete="off"
                     >
                 </div>
@@ -227,9 +227,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             `--tm-ink:${sanitizeColor(c.ink_border, "#050505")}`,
             `--tm-shd:${sanitizeColor(c.shadow, "#050505")}`,
         ].join(";");
+        const styleClass = ["soft", "glass"].includes(item.style) ? `is-${item.style}` : "";
 
         return `
-            <div class="bx-theme-mockup" style="${styleVars}" aria-hidden="true">
+            <div class="bx-theme-mockup ${styleClass}" style="${styleVars}" aria-hidden="true">
                 <div class="bx-tm-header">
                     <div class="bx-tm-tabs">
                         <span class="bx-tm-tab is-active">boxxy</span>
@@ -262,6 +263,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             </div>
         `;
     };
+
+    const styleLabel = (item) => ({ soft: "Soft", glass: "Glass" })[item.style] || "Tactile";
 
     const renderDots = (item) => {
         const dots = Array.isArray(item.preview_dots) && item.preview_dots.length === 4
@@ -341,6 +344,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
         if (item.version) metaParts.push(`<span>v${escapeHtml(item.version)}</span>`);
         if (item.license) metaParts.push(`<span>${escapeHtml(item.license)}</span>`);
+        metaParts.push(`<span>${styleLabel(item)} style</span>`);
         if (item.recommended_palette) {
             metaParts.push(`<span>Pairs with <strong>${escapeHtml(item.recommended_palette)}</strong></span>`);
         }
@@ -457,7 +461,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                             <h3 class="bx-char-name">${escapeHtml(item.name)}</h3>
                             <div class="bx-theme-dots">${renderDots(item)}</div>
                         </div>
-                        <div class="bx-char-duties">${escapeHtml(modeLabel)} · v${escapeHtml(item.version)} · ${escapeHtml(item.license || "Community")}</div>
+                        <div class="bx-char-duties">${escapeHtml(modeLabel)} · ${styleLabel(item)} · v${escapeHtml(item.version)} · ${escapeHtml(item.license || "Community")}</div>
                     </div>
                     <p class="bx-char-desc">${escapeHtml(item.description)}</p>
                     <div class="bx-char-tags">${tagsHtml}</div>
@@ -528,6 +532,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 item.name,
                 item.slug,
                 item.mode,
+                item.style || "tactile",
                 item.description,
                 ...(item.authors || []),
                 ...(item.tags || []),

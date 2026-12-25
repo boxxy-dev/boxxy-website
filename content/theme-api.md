@@ -48,8 +48,8 @@ Only the first five are required. Every color is written as `#RRGGBB`, without t
 | `sidebar_fg`, `card_fg` | Text on the sidebar and cards | Same as `window_fg` |
 | `headerbar_fg`, `popover_fg` | Text on the header bar and menus | Same as `sidebar_fg` |
 | `accent_fg`, `secondary_fg`, `highlight_fg` | Text on those three colors | Dark or white, whichever reads better |
-| `ink_border` | Outlines | Near-black |
-| `shadow` | Hard shadows | Same as `ink_border` |
+| `ink_border` | Outlines in the Tactile style | Near-black |
+| `shadow` | Shadows | Same as `ink_border` |
 
 `mode` is `"dark"` or `"light"`. Without it, Boxxy decides from `window_bg`.
 
@@ -63,6 +63,32 @@ danger  = "#da4453"
 warning = "#f67400"
 success = "#27ae60"
 ```
+
+---
+
+## Styles
+
+Colors are only half of the look. `style` decides how Boxxy draws buttons, lists, menus and dialogs with them:
+
+```toml
+style = "glass"
+```
+
+| Style | What it looks like |
+| :--- | :--- |
+| `"tactile"` | Ink outlines, hard shadows and strong hover colors. This is Boxxy's own look, and what you get without `style`. |
+| `"soft"` | Fills instead of outlines, gentle shadows and quiet hovers, like most modern desktops. |
+| `"glass"` | Like Soft, with rounder corners and see-through surfaces. Menus and dialogs blur what is behind them, and the sidebar shows your wallpaper. |
+
+Write `style` above `[colors]` in `THEME.toml`, next to `mode`. A few things to know:
+
+- **Outlines:** Soft and Glass ignore `ink_border` and use a faint line made from your background and text colors.
+- **Colors stay solid:** keep writing `#RRGGBB` for Glass. Boxxy picks the transparency and keeps your main text readable.
+- **Wallpaper:** the sidebar needs a desktop that can blur behind windows, such as GNOME 51 or newer. Elsewhere it is solid, so your colors should look good without it too.
+- **Terminal:** Glass does not change it. To see your wallpaper there as well, turn on **Frosted Glass** in =Preferences= → =Terminal=.
+- **Your choice wins:** anyone can pick another style for every theme in =Preferences= → =Themes= → =Style=, so try your theme in all three.
+
+`style`, `[status]` and `partner_theme` need Boxxy 2.0. Older versions ignore them.
 
 ---
 

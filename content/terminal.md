@@ -31,7 +31,7 @@ At the core of Boxxy is a custom, 100% Rust terminal engine built for smooth ren
 
 ## Themes & Appearance
 
-- **Boxxy Themes:** Switch between official =Boxxy Dark= and =Boxxy Light=, pick a custom **Accent Color**, install community themes from the [Boxxy Store](/store/themes/), or follow your system's light and dark mode. To make your own, see the [Boxxy Theme API](@/theme-api.md).
+- **Boxxy Themes:** Switch between official =Boxxy Dark= and =Boxxy Light=, pick a custom **Accent Color**, choose a **Style** (Tactile, Soft or Glass), install community themes from the [Boxxy Store](/store/themes/), or follow your system's light and dark mode. To make your own, see the [Boxxy Theme API](@/theme-api.md).
 - **Terminal Palettes & Glass:** Choose from 889 terminal color schemes in the **Colors** tab of the sidebar, make the terminal translucent with frosted-glass blur (on compositors that support it), or set a background image.
 
 ---

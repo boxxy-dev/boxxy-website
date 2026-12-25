@@ -20,8 +20,18 @@
         'bauhaus': {
             window_bg: '#f7f3e8', window_fg: '#141413', accent: '#e63946', secondary: '#1d4ed8',
             highlight: '#f4b400', sidebar_bg: '#ede6d3', card_bg: '#fffdf7'
+        },
+        'macos-dark': {
+            window_bg: '#1c1c1e', window_fg: '#f5f5f7', accent: '#0a84ff', secondary: '#ea8dff',
+            highlight: '#ff9230', sidebar_bg: '#242426', card_bg: '#2c2c2e'
+        },
+        'macos-light': {
+            window_bg: '#f2f2f7', window_fg: '#1d1d1f', accent: '#1e6ef4', secondary: '#b02fc2',
+            highlight: '#ff8d28', sidebar_bg: '#e9e9ee', card_bg: '#ffffff'
         }
     };
+    // Presets that are not tactile.
+    const PRESET_STYLES = { 'macos-dark': 'glass', 'macos-light': 'glass' };
     const OPTIONAL = ['sidebar_bg', 'card_bg'];
     const RESERVED = ['boxxy-dark', 'boxxy-light'];
     const HEX = /^#[0-9a-f]{6}$/i;
@@ -29,8 +39,10 @@
     const nameInput = document.getElementById('theme-name');
     const preview = document.getElementById('theme-preview');
     const presetButtons = builder.querySelectorAll('[data-preset]');
+    const styleButtons = builder.querySelectorAll('[data-style]');
     const id = window.crypto?.randomUUID?.();
     let colors = {};
+    let style = 'tactile';
 
     const isDark = (hex) => {
         const [r, g, b] = [1, 3, 5].map((start) => {
@@ -74,6 +86,7 @@
             ...(id ? [`id = "${id}"`] : []),
             `name = ${JSON.stringify(name)}`,
             `mode = "${dark ? 'dark' : 'light'}"`,
+            `style = "${style}"`,
             '',
             '[colors]',
             ...lines
@@ -102,20 +115,34 @@
         hexInput(key).removeAttribute('aria-invalid');
     };
 
-    const markPreset = (active) => {
-        presetButtons.forEach((btn) => {
+    const markActive = (buttons, active) => {
+        buttons.forEach((btn) => {
             btn.classList.toggle('is-active', btn === active);
             btn.setAttribute('aria-pressed', String(btn === active));
         });
     };
 
+    const markPreset = (active) => markActive(presetButtons, active);
+
+    const setStyle = (next) => {
+        style = next;
+        preview.dataset.style = next;
+        markActive(styleButtons, [...styleButtons].find((btn) => btn.dataset.style === next));
+    };
+
     const usePreset = (btn) => {
         Object.entries(PRESETS[btn.dataset.preset]).forEach(([key, value]) => setColor(key, value));
+        setStyle(PRESET_STYLES[btn.dataset.preset] ?? 'tactile');
         markPreset(btn);
         render();
     };
 
     presetButtons.forEach((btn) => btn.addEventListener('click', () => usePreset(btn)));
+    styleButtons.forEach((btn) => btn.addEventListener('click', () => {
+        setStyle(btn.dataset.style);
+        markPreset(null);
+        render();
+    }));
     nameInput.addEventListener('input', render);
     builder.querySelectorAll('[data-color]').forEach((input) => {
         input.addEventListener('input', () => {
