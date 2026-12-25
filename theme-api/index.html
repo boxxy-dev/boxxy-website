@@ -133,6 +133,14 @@
                 <button type="button" class="bx-builder-preset" data-preset="boxxy-light">Boxxy Light</button>
                 <button type="button" class="bx-builder-preset" data-preset="cotton-candy">Cotton Candy</button>
                 <button type="button" class="bx-builder-preset" data-preset="bauhaus">Bauhaus</button>
+                <button type="button" class="bx-builder-preset" data-preset="macos-dark">macOS Dark</button>
+                <button type="button" class="bx-builder-preset" data-preset="macos-light">macOS Light</button>
+            </div>
+            <div class="bx-builder-bar">
+                <span class="bx-builder-label">Style</span>
+                <button type="button" class="bx-builder-preset" data-style="tactile">Tactile</button>
+                <button type="button" class="bx-builder-preset" data-style="soft">Soft</button>
+                <button type="button" class="bx-builder-preset" data-style="glass">Glass</button>
             </div>
 
             <div class="bx-builder-grid">
@@ -265,8 +273,8 @@
 <tr><td style="text-align: left"><code>sidebar_fg</code>, <code>card_fg</code></td><td style="text-align: left">Text on the sidebar and cards</td><td style="text-align: left">Same as <code>window_fg</code></td></tr>
 <tr><td style="text-align: left"><code>headerbar_fg</code>, <code>popover_fg</code></td><td style="text-align: left">Text on the header bar and menus</td><td style="text-align: left">Same as <code>sidebar_fg</code></td></tr>
 <tr><td style="text-align: left"><code>accent_fg</code>, <code>secondary_fg</code>, <code>highlight_fg</code></td><td style="text-align: left">Text on those three colors</td><td style="text-align: left">Dark or white, whichever reads better</td></tr>
-<tr><td style="text-align: left"><code>ink_border</code></td><td style="text-align: left">Outlines</td><td style="text-align: left">Near-black</td></tr>
-<tr><td style="text-align: left"><code>shadow</code></td><td style="text-align: left">Hard shadows</td><td style="text-align: left">Same as <code>ink_border</code></td></tr>
+<tr><td style="text-align: left"><code>ink_border</code></td><td style="text-align: left">Outlines in the Tactile style</td><td style="text-align: left">Near-black</td></tr>
+<tr><td style="text-align: left"><code>shadow</code></td><td style="text-align: left">Shadows</td><td style="text-align: left">Same as <code>ink_border</code></td></tr>
 </tbody></table>
 <p><code>mode</code> is <code>"dark"</code> or <code>"light"</code>. Without it, Boxxy decides from <code>window_bg</code>.</p>
 <h3 id="status-colors"><a class="zola-anchor" href="#status-colors" aria-label="Anchor link for: status-colors">🔗</a>Status Colors</h3>
@@ -275,6 +283,23 @@
 <span class="giallo-l"><span>danger</span><span style="color: #94E2D5;">  =</span><span style="color: #A6E3A1;"> &quot;#da4453&quot;</span></span>
 <span class="giallo-l"><span>warning</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#f67400&quot;</span></span>
 <span class="giallo-l"><span>success</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;#27ae60&quot;</span></span></code></pre>
+<hr />
+<h2 id="styles"><a class="zola-anchor" href="#styles" aria-label="Anchor link for: styles">🔗</a>Styles</h2>
+<p>Colors are only half of the look. <code>style</code> decides how Boxxy draws buttons, lists, menus and dialogs with them:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="toml"><span class="giallo-l"><span>style</span><span style="color: #94E2D5;"> =</span><span style="color: #A6E3A1;"> &quot;glass&quot;</span></span></code></pre><table><thead><tr><th style="text-align: left">Style</th><th style="text-align: left">What it looks like</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>"tactile"</code></td><td style="text-align: left">Ink outlines, hard shadows and strong hover colors. This is Boxxy's own look, and what you get without <code>style</code>.</td></tr>
+<tr><td style="text-align: left"><code>"soft"</code></td><td style="text-align: left">Fills instead of outlines, gentle shadows and quiet hovers, like most modern desktops.</td></tr>
+<tr><td style="text-align: left"><code>"glass"</code></td><td style="text-align: left">Like Soft, with rounder corners and see-through surfaces. Menus and dialogs blur what is behind them, and the sidebar shows your wallpaper.</td></tr>
+</tbody></table>
+<p>Write <code>style</code> above <code>[colors]</code> in <code>THEME.toml</code>, next to <code>mode</code>. A few things to know:</p>
+<ul>
+<li><strong>Outlines:</strong> Soft and Glass ignore <code>ink_border</code> and use a faint line made from your background and text colors.</li>
+<li><strong>Colors stay solid:</strong> keep writing <code>#RRGGBB</code> for Glass. Boxxy picks the transparency and keeps your main text readable.</li>
+<li><strong>Wallpaper:</strong> the sidebar needs a desktop that can blur behind windows, such as GNOME 51 or newer. Elsewhere it is solid, so your colors should look good without it too.</li>
+<li><strong>Terminal:</strong> Glass does not change it. To see your wallpaper there as well, turn on <strong>Frosted Glass</strong> in =Preferences= → =Terminal=.</li>
+<li><strong>Your choice wins:</strong> anyone can pick another style for every theme in =Preferences= → =Themes= → =Style=, so try your theme in all three.</li>
+</ul>
+<p><code>style</code>, <code>[status]</code> and <code>partner_theme</code> need Boxxy 2.0. Older versions ignore them.</p>
 <hr />
 <h2 id="light-and-dark-pairs"><a class="zola-anchor" href="#light-and-dark-pairs" aria-label="Anchor link for: light-and-dark-pairs">🔗</a>Light and Dark Pairs</h2>
 <p>If your theme has a light and a dark version, let each one name the other in its <code>manifest.toml</code>. With <strong>Follow System Dark/Light</strong> on, Boxxy then switches between them:</p>
@@ -404,6 +429,11 @@
                                 </li>
                             
                         </ul>
+                    
+                </li>
+            
+                <li>
+                    <a href="#styles" data-toc-link="styles" class="">Styles</a>
                     
                 </li>
             

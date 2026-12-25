@@ -213,9 +213,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             `--tm-ink:${sanitizeColor(c.ink_border, "#050505")}`,
             `--tm-shd:${sanitizeColor(c.shadow, "#050505")}`,
         ].join(";");
+        const styleClass = ["soft", "glass"].includes(item.style) ? `is-${item.style}` : "";
 
         return `
-            <div class="bx-theme-mockup" style="${styleVars}" aria-hidden="true">
+            <div class="bx-theme-mockup ${styleClass}" style="${styleVars}" aria-hidden="true">
                 <div class="bx-tm-header">
                     <div class="bx-tm-tabs">
                         <span class="bx-tm-tab is-active">boxxy</span>

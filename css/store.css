@@ -995,6 +995,34 @@ a.bx-store-cat-card:active {
     color: var(--tm-hi-fg);
 }
 
+/* Themes in the Soft and Glass style have fills instead of outlines */
+.bx-theme-mockup:is(.is-soft, .is-glass) {
+    --tm-control: color-mix(in srgb, var(--tm-card-fg) 14%, var(--tm-card-bg));
+    border: 1px solid color-mix(in srgb, var(--tm-win-fg) 18%, var(--tm-win-bg));
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--tm-shd) 30%, transparent);
+}
+
+.bx-theme-mockup:is(.is-soft, .is-glass) :is(.bx-tm-header, .bx-tm-sidebar, .bx-tm-tab, .bx-tm-winbtn, .bx-tm-row, .bx-tm-pill, .bx-tm-card, .bx-tm-btn) {
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.bx-theme-mockup:is(.is-soft, .is-glass) :is(.bx-tm-tab:not(.is-active), .bx-tm-winbtn) {
+    background-color: var(--tm-control);
+}
+
+.bx-theme-mockup.is-glass .bx-tm-sidebar {
+    border-right: none;
+    background:
+        linear-gradient(color-mix(in srgb, var(--tm-side-bg) 62%, transparent) 0 100%),
+        linear-gradient(160deg, #ff7a3d, #ff3d81 35%, #7a4dff 65%, #1fa2ff);
+}
+
+.bx-theme-mockup.is-glass :is(.bx-tm-tab, .bx-tm-btn, .bx-tm-pill) {
+    border-radius: 8px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 30%);
+}
+
 /* Signature 4-dot palette strip */
 .bx-theme-dots {
     display: inline-flex;
