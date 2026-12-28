@@ -1288,50 +1288,6 @@ a.bx-store-cat-card:active {
 }
 
 /* ==========================================================================
-   Boxxy Store — Centered Borderless Category Sub-Nav
-   ========================================================================== */
-
-.bx-store-subnav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 24px;
-    flex-wrap: wrap;
-    margin-bottom: 28px;
-    border-bottom: 1px solid var(--hairline);
-}
-
-.bx-store-subnav-link {
-    position: relative;
-    padding: 0 2px 10px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.88rem;
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--prose-muted);
-    transition: color 120ms ease;
-}
-
-.bx-store-subnav-link:hover {
-    color: var(--window-fg);
-}
-
-.bx-store-subnav-link.is-active {
-    color: var(--accent);
-}
-
-.bx-store-subnav-link.is-active::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 2px;
-    background-color: var(--accent);
-    border-radius: 2px;
-}
-
-/* ==========================================================================
    Boxxy Store — Hub Category Shelves (Latest 4 Updated Items per Category)
    ========================================================================== */
 

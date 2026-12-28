@@ -130,12 +130,12 @@
 
         
             <h1 id="telemetry"><a class="zola-anchor" href="#telemetry" aria-label="Anchor link for: telemetry">🔗</a>Telemetry</h1>
-<p>Boxxy Terminal includes a =privacy-first=, open-source telemetry system designed to help us improve the application's performance, stability, and especially the AI features, such as tracking tool acceptance and rejection rates. Basically, telemetry is your way of contributing to the project!</p>
+<p>Boxxy Terminal and Boxxy Mini include a =privacy-first=, open-source telemetry system designed to help us improve the application's performance, stability, and especially the AI features, such as tracking tool acceptance and rejection rates. Basically, telemetry is your way of contributing to the project!</p>
 <p>We believe in =complete transparency= regarding the data we collect, so we publicly share this data in <a href="/live">REAL TIME</a> with the hope that it will prove valuable for the open-source community!</p>
 <hr />
 <h2 id="privacy-principles"><a class="zola-anchor" href="#privacy-principles" aria-label="Anchor link for: privacy-principles">🔗</a>Privacy Principles</h2>
 <ul>
-<li><strong>Opt-In/Opt-Out:</strong> Telemetry is strictly configurable. While it may be enabled by default during preview phases to gather initial feedback, you can easily disable it at any time via =Preferences=. Disabling telemetry takes effect immediately across both the UI and background daemon and purges any unsent local telemetry events.</li>
+<li><strong>On by default, off with one switch:</strong> Telemetry is enabled until you turn it off, in Boxxy and in Boxxy Mini. The switch is =Preferences → About → Anonymous Usage Data=. Turning it off takes effect immediately and deletes everything that was not sent yet. Boxxy Mini also deletes its <code>install_id</code>.</li>
 <li><strong>Zero PII (Personally Identifiable Information):</strong> We <strong>never</strong> collect file paths, file contents, usernames, IP addresses, prompt contents, terminal outputs, custom MCP server names, custom AI endpoint names, local Ollama model names, or the names of your themes.</li>
 <li><strong>Anonymous Identifiers:</strong>
 <ul>
@@ -143,6 +143,7 @@
 <li><code>session_id</code>: A random identifier generated each time you launch the app, kept only in memory for that session. This helps us understand session lengths and distinguish between many users vs. a single user launching the app multiple times.</li>
 </ul>
 </li>
+<li><strong>Separate numbers:</strong> Boxxy and Boxxy Mini have an <code>install_id</code> each, and are counted separately. Nothing connects the two.</li>
 <li><strong>Open Standard:</strong> We use the industry-standard =OpenTelemetry (OTel)= protocol, ensuring our data collection methods are open and auditable.</li>
 </ul>
 <hr />
@@ -157,6 +158,13 @@
 <tr><td style="text-align: left"><strong>Product Features</strong></td><td style="text-align: left"><code>tool.use</code></td><td style="text-align: left">A count of which built-in AI tools are being utilized by the agent (custom MCP tools are grouped anonymously as <code>external_mcp_tool</code>).</td><td style="text-align: left"><code>tool_name</code> (e.g., <code>sys_shell_exec</code>, <code>file_read</code>, <code>external_mcp_tool</code>)</td></tr>
 <tr><td style="text-align: left"><strong>Retention</strong></td><td style="text-align: left"><code>claw.session_resume</code></td><td style="text-align: left">Triggered when a previous BoxxyClaw session is restored.</td><td style="text-align: left"><code>session_type</code> (e.g., normal, pinned)</td></tr>
 </tbody></table>
+<h3 id="boxxy-mini"><a class="zola-anchor" href="#boxxy-mini" aria-label="Anchor link for: boxxy-mini">🔗</a>Boxxy Mini</h3>
+<p>Boxxy Mini has no AI, so it sends only <code>app.launch</code>: one message per start of the program, not per window. It contains the attributes in the table above, the three random identifiers (<code>install_id</code>, <code>session_id</code> and one for the message itself, so that nothing counts twice) and the time of the start. There is nothing else.</p>
+<ul>
+<li>If the message can't be sent, it waits for the next start, for 7 days at most.</li>
+<li>To never send anything, not even the first time, put <code>{"enable_telemetry": false}</code> into <code>~/.config/boxxy-mini/settings.json</code> before you start Boxxy Mini.</li>
+<li>You can see the numbers on the <a href="/live/#mini">live page</a>.</li>
+</ul>
 <hr />
 <h2 id="how-the-data-is-used"><a class="zola-anchor" href="#how-the-data-is-used" aria-label="Anchor link for: how-the-data-is-used">🔗</a>How the Data is Used</h2>
 <p>The data collected is securely transmitted to our backend infrastructure. We use this aggregated, anonymous data to:</p>
@@ -267,6 +275,14 @@
             
                 <li>
                     <a href="#what-data-we-collect" data-toc-link="what-data-we-collect" class="">What Data We Collect</a>
+                    
+                        <ul class="bx-toc-sublist">
+                            
+                                <li>
+                                    <a href="#boxxy-mini" data-toc-link="boxxy-mini">Boxxy Mini</a>
+                                </li>
+                            
+                        </ul>
                     
                 </li>
             
