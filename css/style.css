@@ -369,6 +369,8 @@ kbd {
 
 /* Hero / Dialog `.pill` CTA Buttons (`boxxy/buttons.css` lines 438-500) */
 .bx-pill-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
     background-color: var(--card-bg);
     color: var(--card-fg) !important;
     border: 2px solid var(--boxxy-ink);
@@ -777,7 +779,7 @@ kbd {
 
 /* Unified Tabbed Installation Card (`stackswitcher` + terminal well) */
 .bx-install-card {
-    max-width: 860px;
+    max-width: 940px;
     margin: 0 auto;
     padding: 20px 24px;
 }
@@ -812,6 +814,7 @@ kbd {
 
 .bx-stackswitcher {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 6px;
 }
@@ -835,6 +838,25 @@ kbd {
 .bx-switcher-btn.is-active {
     background-color: var(--accent);
     color: var(--accent-fg);
+}
+
+/* Boxxy Mini is another app, not another way to install Boxxy */
+.bx-switcher-divider {
+    width: 2px;
+    height: 20px;
+    margin: 0 8px;
+    border-radius: 1px;
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.bx-switcher-btn.is-other-app {
+    color: var(--secondary);
+}
+
+.bx-switcher-btn.is-other-app:hover,
+.bx-switcher-btn.is-other-app.is-active {
+    background-color: var(--secondary);
+    color: var(--secondary-fg);
 }
 
 .bx-terminal-well {
@@ -904,12 +926,16 @@ kbd {
     color: var(--prose-muted);
 }
 
-.bx-install-foot a {
+.bx-install-foot a,
+.bx-nix-note a,
+.bx-list-sub a {
     color: var(--secondary);
     font-weight: 600;
 }
 
-.bx-install-foot a:hover {
+.bx-install-foot a:hover,
+.bx-nix-note a:hover,
+.bx-list-sub a:hover {
     text-decoration: underline;
 }
 
