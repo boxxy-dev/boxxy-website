@@ -38,15 +38,19 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Installation Method Switcher (Native / Flatpak / NixOS)
     const installTabs = document.querySelectorAll('[data-install-tab]');
     const installMeta = document.getElementById('install-meta-note');
+    const installHeading = document.getElementById('install-heading');
+    const installCompanions = document.getElementById('install-companions');
     const installPanes = {
         native: document.getElementById('install-pane-native'),
         flatpak: document.getElementById('install-pane-flatpak'),
         nixos: document.getElementById('install-pane-nixos'),
+        mini: document.getElementById('install-pane-mini'),
     };
     const installMetaLabels = {
         native: 'Native Nightlies · x86_64 · glibc 2.43+',
         flatpak: 'Flatpak Nightlies · User repository',
-        nixos: 'Nix Flake · Direct from GitHub (not in nixpkgs yet)',
+        nixos: 'Nix Flake · Not in nixpkgs yet',
+        mini: 'Native Nightlies · x86_64 · glibc 2.38+',
     };
 
     if (installTabs.length > 0) {
@@ -61,6 +65,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 Object.entries(installPanes).forEach(([key, pane]) => {
                     if (pane) pane.style.display = key === selected ? 'block' : 'none';
                 });
+                if (installHeading) {
+                    installHeading.textContent = selected === 'mini' ? 'Get Boxxy Mini running' : 'Get Boxxy running';
+                }
+                if (installCompanions) {
+                    installCompanions.style.display = selected === 'mini' ? 'none' : '';
+                }
                 if (installMeta && installMetaLabels[selected]) {
                     installMeta.textContent = installMetaLabels[selected];
                 }
@@ -100,6 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupCopyButton('copy-button', 'install-command', 'copy-icon', 'check-icon');
     setupCopyButton('flatpak-copy-button', 'flatpak-install-command', 'flatpak-copy-icon', 'flatpak-check-icon');
     setupCopyButton('nixos-copy-button', 'nixos-install-command', 'nixos-copy-icon', 'nixos-check-icon');
+    setupCopyButton('mini-copy-button', 'mini-install-command', 'mini-copy-icon', 'mini-check-icon');
 
     // Dynamic copy buttons on all <pre> blocks in documentation articles
     const contentPres = document.querySelectorAll('.content-area pre');

@@ -48,13 +48,15 @@
             <div class="bx-card bx-install-card">
                 <div class="bx-install-head">
                     <div class="bx-install-titles">
-                        <span class="bx-install-heading">Get Boxxy running</span>
+                        <span class="bx-install-heading" id="install-heading">Get Boxxy running</span>
                         <span class="bx-install-meta" id="install-meta-note">Native Nightlies · x86_64 · glibc 2.43+</span>
                     </div>
                     <div class="bx-stackswitcher" role="tablist" aria-label="Installation method">
                         <button type="button" class="bx-switcher-btn is-active" data-install-tab="native" role="tab" aria-selected="true">Native</button>
                         <button type="button" class="bx-switcher-btn" data-install-tab="flatpak" role="tab" aria-selected="false">Flatpak</button>
                         <button type="button" class="bx-switcher-btn" data-install-tab="nixos" role="tab" aria-selected="false">NixOS</button>
+                        <span class="bx-switcher-divider" aria-hidden="true"></span>
+                        <button type="button" class="bx-switcher-btn is-other-app" data-install-tab="mini" role="tab" aria-selected="false" title="A separate app: Boxxy without the AI">Boxxy Mini</button>
                     </div>
                 </div>
 
@@ -97,11 +99,38 @@
                     </p>
                 </div>
 
-                <div class="bx-install-foot">
+                <div class="install-pane" id="install-pane-mini" style="display: none;">
+                    <div class="bx-terminal-well">
+                        <span class="bx-term-prompt" aria-hidden="true">$</span>
+                        <pre><code id="mini-install-command">curl -fsSL https://raw.githubusercontent.com/boxxy-dev/boxxy-mini/main/tools/release/install.sh | sh</code></pre>
+                        <button type="button" id="mini-copy-button" class="bx-icon-btn bx-copy-btn" title="Copy to clipboard">
+                            <svg id="mini-copy-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <svg id="mini-check-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0d140a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </button>
+                    </div>
+                    <p class="bx-nix-note">
+                        Boxxy without the AI, written in Blood. Early, so expect rough edges · <a href="https://github.com/boxxy-dev/boxxy-mini" target="_blank" rel="noopener">Boxxy Mini on GitHub ↗</a>
+                    </p>
+                </div>
+
+                <div class="bx-install-foot" id="install-companions">
                     <span>Desktop panel companions:</span>
                     <a href="https://github.com/boxxy-dev/gnome-shell-boxxy-companion" target="_blank" rel="noopener">GNOME Shell Extension ↗</a>
                     <span class="bx-dot-sep">·</span>
                     <a href="https://github.com/boxxy-dev/cosmic-boxxy-companion" target="_blank" rel="noopener">COSMIC Desktop Applet ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Boxxy Mini -->
+        <section class="bx-section is-tight">
+            <div class="bx-boxed-list">
+                <div class="bx-list-row">
+                    <div class="bx-list-main">
+                        <div class="bx-list-title">Just want the terminal? Try Boxxy Mini</div>
+                        <p class="bx-list-sub">Boxxy's terminal, themes and look without the AI, written in <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">Blood</a>. It is early, and it is where we test moving Boxxy from Rust to Blood.</p>
+                    </div>
+                    <a href="https://github.com/boxxy-dev/boxxy-mini" class="bx-pill-btn" target="_blank" rel="noopener">GitHub ↗</a>
                 </div>
             </div>
         </section>
