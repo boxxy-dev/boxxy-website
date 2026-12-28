@@ -8,27 +8,38 @@
         <div class="bx-live-head">
             <span class="bx-eyebrow">BOXXY IN THE WILD</span>
             <h1>Live Telemetry</h1>
-            <p>Anonymous, opt-in community statistics · Last 7 days · <span id="date-range" class="bx-secondary-text">Loading range...</span></p>
+            <p>Anonymous community statistics · Last 7 days · <span id="date-range" class="bx-secondary-text">Loading range...</span></p>
         </div>
 
-        <div id="loading-state" class="bx-status-box is-centered">
-            <span class="bx-live-dot"></span>
-            <span>Loading global telemetry stats...</span>
+        <nav class="bx-store-subnav" aria-label="Program">
+            <a class="bx-store-subnav-link is-active" href="#boxxy" data-program="boxxy" aria-current="true">Boxxy</a>
+            <a class="bx-store-subnav-link" href="#mini" data-program="mini">Boxxy Mini</a>
+        </nav>
+
+        <div id="loading-state" class="bx-status-box is-centered" role="status">
+            <span id="loading-dot" class="bx-live-dot"></span>
+            <span id="loading-text">Loading global telemetry stats...</span>
         </div>
 
         <div id="dashboard-content" style="display: none;">
             <!-- Top 3 Stat Cards -->
             <div class="bx-metrics-grid">
-                <div class="bx-card bx-metric-card">
+                <div class="bx-card bx-metric-card" data-only="boxxy">
                     <span class="bx-metric-label">Weekly AI Tokens</span>
                     <div id="total-tokens-week" class="bx-metric-value is-secondary">-</div>
                     <span class="bx-metric-sub">All-time: <span id="total-tokens-alltime">-</span></span>
                 </div>
 
-                <div class="bx-card bx-metric-card">
+                <div class="bx-card bx-metric-card" data-only="boxxy">
                     <span class="bx-metric-label">Claw Adoption</span>
                     <div id="claw-adoption" class="bx-metric-value is-highlight">-%</div>
                     <span class="bx-metric-sub">Of app launches<span id="claw-adoption-alltime-wrap" style="display: none;"> · All-time: <span id="claw-adoption-alltime">-%</span></span></span>
+                </div>
+
+                <div class="bx-card bx-metric-card" data-only="mini">
+                    <span class="bx-metric-label">Weekly Launches</span>
+                    <div id="total-launches-week" class="bx-metric-value is-secondary">-</div>
+                    <span class="bx-metric-sub">All-time: <span id="total-launches-alltime">-</span></span>
                 </div>
 
                 <div class="bx-card bx-metric-card">
@@ -83,8 +94,8 @@
             </div>
 
             <!-- Claw Group -->
-            <h2 class="bx-live-group-title is-spaced">Claw</h2>
-            <div class="bx-dash-grid">
+            <h2 class="bx-live-group-title is-spaced" data-only="boxxy">Claw</h2>
+            <div class="bx-dash-grid" data-only="boxxy">
                 <section class="bx-card bx-dash-panel">
                     <div class="bx-dash-head">
                         <h3>Claw Providers</h3>
@@ -129,7 +140,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-    document.addEventListener("DOMContentLoaded", async () => {
+    document.addEventListener("DOMContentLoaded", () => {
         const supabaseUrl = 'https://qfwhesnmixgmczkdnvsu.supabase.co';
         const supabaseAnonKey = 'sb_publishable_Z-SbIil88PSj3ri24CM7aw_8vzsCFie';
         const supabase = window.supabase.createClient(supabaseUrl, supabaseAnonKey);
@@ -216,7 +227,13 @@
             return norm === 'Ollama' || norm === 'llama.cpp' || norm === 'Custom Endpoints';
         };
 
-        const fetchDashboardPayload = async () => {
+        const sortModelsByQueries = (list) => [...list].sort((a, b) => {
+            const qDiff = (Number(b.total_invocations) || 0) - (Number(a.total_invocations) || 0);
+            if (qDiff !== 0) return qDiff;
+            return (Number(b.unique_users) || 0) - (Number(a.unique_users) || 0);
+        });
+
+        const fetchBoxxyPayload = async () => {
             const rpcRes = await supabase.rpc('get_live_dashboard_stats');
             if (!rpcRes.error && rpcRes.data) {
                 return rpcRes.data;
@@ -252,6 +269,8 @@
                 supabase.from('theme_choice_stats').select('*').order('unique_users', { ascending: false })
             ]);
 
+            if (allTimeRes.error) throw allTimeRes.error;
+
             return {
                 stats_7d: stats7dRes?.data || null,
                 stats_all_time: allTimeRes?.data || {},
@@ -277,9 +296,32 @@
             };
         };
 
-        try {
-            const payload = await fetchDashboardPayload();
+        const fetchMiniPayload = async () => {
+            const { data, error } = await supabase.rpc('get_mini_dashboard_stats');
+            if (error || !data) throw error ?? new Error('no data');
+            return data;
+        };
 
+        const PROGRAMS = {
+            boxxy: {
+                fetch: fetchBoxxyPayload,
+                loading: 'Loading global telemetry stats...',
+                failed: 'Failed to load telemetry data. Please try again later.',
+                empty: 'No data yet.'
+            },
+            mini: {
+                fetch: fetchMiniPayload,
+                loading: 'Loading the stats of Boxxy Mini...',
+                failed: 'The stats of Boxxy Mini could not be loaded. Please try again later.',
+                empty: 'No data from Boxxy Mini yet. It shows up here within 15 minutes after the first launches.'
+            }
+        };
+
+        // What the all-time dialog shows, from the program on screen
+        let shown = {};
+
+        const renderDashboard = (payload) => {
+            shown = payload;
             const daily = payload.daily || [];
             const stats7d = payload.stats_7d || null;
             const allTimeData = payload.stats_all_time || {};
@@ -287,21 +329,13 @@
             const adoptionAllTime = payload.adoption_all_time || null;
 
             const osData = payload.os_7d || [];
-            const osAllTimeData = payload.os_all_time || [];
             const desktopData = payload.desktop_7d || [];
-            const desktopAllTimeData = payload.desktop_all_time || [];
             const shellData = payload.shell_7d || [];
-            const shellAllTimeData = payload.shell_all_time || [];
             const themeData = payload.theme_choices_7d || [];
-            const themeAllTimeData = payload.theme_choices_all_time || [];
             const pkgData = (payload.pkg_7d && payload.pkg_7d.length > 0) ? payload.pkg_7d : (payload.pkg_all_time || []);
-            const pkgAllTimeData = payload.pkg_all_time || [];
             const providers = payload.providers_7d || [];
-            const providersAllTimeData = payload.providers_all_time || [];
             const models = payload.models_7d || [];
-            const modelsAllTimeData = payload.models_all_time || [];
             const tools = payload.tools_7d || [];
-            const toolsAllTimeData = payload.tools_all_time || [];
 
             const last7Days = daily.slice(0, 7);
             const tokensLastWeek = stats7d && stats7d.total_tokens_7d !== undefined
@@ -313,6 +347,7 @@
                 : Math.max(Number(daily[0]?.dau) || 0, Number(daily[1]?.dau) || 0);
             const totalDevsAllTime = Number(allTimeData.total_users) || 0;
 
+            document.getElementById('date-range').innerText = 'No data yet';
             if (last7Days.length > 0) {
                 const startDate = new Date(last7Days[last7Days.length - 1].day);
                 const endDate = new Date(last7Days[0].day);
@@ -327,6 +362,8 @@
 
             document.getElementById('total-tokens-week').innerText = tokensLastWeek.toLocaleString();
             document.getElementById('total-tokens-alltime').innerText = tokensAllTime.toLocaleString();
+            document.getElementById('total-launches-week').innerText = (Number(stats7d?.total_launches_7d) || 0).toLocaleString();
+            document.getElementById('total-launches-alltime').innerText = (Number(allTimeData.total_launches) || 0).toLocaleString();
             document.getElementById('current-dau').innerText = currentDau.toLocaleString();
             document.getElementById('total-devs-alltime').innerText = totalDevsAllTime.toLocaleString();
 
@@ -404,7 +441,7 @@
                             ${barShareRows(group.rows, r => r.name, r => r.count, 'is-highlight')}
                         </div>
                     `).join('')
-                    : '<p class="bx-dash-empty">No theme data yet — arrives with the next Boxxy release.</p>';
+                    : '<p class="bx-dash-empty">No theme data available yet.</p>';
             };
 
             renderBarDevList('os-container', osData, 'os_name', 'is-accent', 'No OS data available yet.');
@@ -468,11 +505,6 @@
             }
 
             // Models
-            const sortModelsByQueries = (list) => [...list].sort((a, b) => {
-                const qDiff = (Number(b.total_invocations) || 0) - (Number(a.total_invocations) || 0);
-                if (qDiff !== 0) return qDiff;
-                return (Number(b.unique_users) || 0) - (Number(a.unique_users) || 0);
-            });
             const modelsContainer = document.getElementById('models-container');
             const filteredModels = sortModelsByQueries(
                 models.filter(m => !isPrivateProvider(m.provider_name) && String(m.model_name || '').toLowerCase() !== 'redacted')
@@ -504,79 +536,137 @@
                     `;
                 }).join('');
             }
+        };
 
-            // Modal
-            const modal = document.getElementById('alltime-modal');
-            const modalTitle = document.getElementById('alltime-modal-title');
-            const modalList = document.getElementById('alltime-modal-list');
-            const modalClose = document.getElementById('alltime-modal-close');
+        // Modal
+        const allTime = (name) => shown[name] || [];
+        const modal = document.getElementById('alltime-modal');
+        const modalTitle = document.getElementById('alltime-modal-title');
+        const modalList = document.getElementById('alltime-modal-list');
+        const modalClose = document.getElementById('alltime-modal-close');
 
-            const openAllTimeModal = (type) => {
-                let title = 'All Time';
-                let items = [];
-                if (type === 'os') {
-                    title = 'Top 10 OS Usage — All Time';
-                    items = osAllTimeData.slice(0, 10).map(r => ({ name: r.os_name, metric: `${(Number(r.unique_users) || 0).toLocaleString()} devs` }));
-                } else if (type === 'desktop') {
-                    title = 'Top 10 Desktop Environments — All Time';
-                    items = desktopAllTimeData.slice(0, 10).map(r => ({ name: r.desktop_name, metric: `${(Number(r.unique_users) || 0).toLocaleString()} devs` }));
-                } else if (type === 'shell') {
-                    title = 'Top 10 Shells — All Time';
-                    items = shellAllTimeData.slice(0, 10).map(r => ({ name: r.shell_name, metric: `${(Number(r.unique_users) || 0).toLocaleString()} devs` }));
-                } else if (type === 'theme') {
-                    title = 'Theme Usage — All Time';
-                    items = groupThemeChoices(themeAllTimeData).flatMap(group =>
-                        group.rows.map((r, idx) => ({ rank: idx + 1, name: `${group.title}: ${r.name}`, metric: `${r.count.toLocaleString()} devs` })));
-                } else if (type === 'pkg') {
-                    title = 'Installation Type — All Time';
-                    items = pkgAllTimeData.map(r => ({ name: formatPkgType(r.pkg_type), metric: `${(Number(r.user_count ?? r.unique_users) || 0).toLocaleString()} devs` }));
-                } else if (type === 'providers') {
-                    title = 'Claw Providers — All Time';
-                    items = providersAllTimeData.map(r => ({ name: formatProviderName(r.provider_name), metric: `${(Number(r.unique_users) || 0).toLocaleString()} devs · ${(Number(r.total_invocations) || 0).toLocaleString()} queries` }));
-                } else if (type === 'models') {
-                    title = 'Top 20 Models — All Time';
-                    items = sortModelsByQueries(
-                        modelsAllTimeData
-                            .filter(m => !isPrivateProvider(m.provider_name) && String(m.model_name || '').toLowerCase() !== 'redacted')
-                    )
-                        .slice(0, 20)
-                        .map(r => ({ name: `${r.model_name} (${formatProviderName(r.provider_name)})`, metric: `${(Number(r.unique_users) || 0).toLocaleString()} devs · ${(Number(r.total_invocations) || 0).toLocaleString()} queries` }));
-                } else if (type === 'tools') {
-                    title = 'Tools Usage — All Time';
-                    items = toolsAllTimeData.map(r => ({ name: r.tool_name, metric: `${(Number(r.usage_count) || 0).toLocaleString()} uses` }));
-                }
+        const openAllTimeModal = (type) => {
+            let title = 'All Time';
+            let items = [];
+            if (type === 'os') {
+                title = 'Top 10 OS Usage — All Time';
+                items = allTime('os_all_time').slice(0, 10).map(r => ({ name: r.os_name, metric: `${(Number(r.unique_users) || 0).toLocaleString()} devs` }));
+            } else if (type === 'desktop') {
+                title = 'Top 10 Desktop Environments — All Time';
+                items = allTime('desktop_all_time').slice(0, 10).map(r => ({ name: r.desktop_name, metric: `${(Number(r.unique_users) || 0).toLocaleString()} devs` }));
+            } else if (type === 'shell') {
+                title = 'Top 10 Shells — All Time';
+                items = allTime('shell_all_time').slice(0, 10).map(r => ({ name: r.shell_name, metric: `${(Number(r.unique_users) || 0).toLocaleString()} devs` }));
+            } else if (type === 'theme') {
+                title = 'Theme Usage — All Time';
+                items = groupThemeChoices(allTime('theme_choices_all_time')).flatMap(group =>
+                    group.rows.map((r, idx) => ({ rank: idx + 1, name: `${group.title}: ${r.name}`, metric: `${r.count.toLocaleString()} devs` })));
+            } else if (type === 'pkg') {
+                title = 'Installation Type — All Time';
+                items = allTime('pkg_all_time').map(r => ({ name: formatPkgType(r.pkg_type), metric: `${(Number(r.user_count ?? r.unique_users) || 0).toLocaleString()} devs` }));
+            } else if (type === 'providers') {
+                title = 'Claw Providers — All Time';
+                items = allTime('providers_all_time').map(r => ({ name: formatProviderName(r.provider_name), metric: `${(Number(r.unique_users) || 0).toLocaleString()} devs · ${(Number(r.total_invocations) || 0).toLocaleString()} queries` }));
+            } else if (type === 'models') {
+                title = 'Top 20 Models — All Time';
+                items = sortModelsByQueries(
+                    allTime('models_all_time')
+                        .filter(m => !isPrivateProvider(m.provider_name) && String(m.model_name || '').toLowerCase() !== 'redacted')
+                )
+                    .slice(0, 20)
+                    .map(r => ({ name: `${r.model_name} (${formatProviderName(r.provider_name)})`, metric: `${(Number(r.unique_users) || 0).toLocaleString()} devs · ${(Number(r.total_invocations) || 0).toLocaleString()} queries` }));
+            } else if (type === 'tools') {
+                title = 'Tools Usage — All Time';
+                items = allTime('tools_all_time').map(r => ({ name: r.tool_name, metric: `${(Number(r.usage_count) || 0).toLocaleString()} uses` }));
+            }
 
-                modalTitle.innerText = title;
-                if (items.length === 0) {
-                    modalList.innerHTML = '<li class="bx-dash-empty">No all-time data available yet.</li>';
-                } else {
-                    modalList.innerHTML = items.map((item, idx) => `
-                        <li class="bx-list-row is-compact">
-                            <div class="bx-modal-left">
-                                <span class="bx-modal-rank">#${item.rank ?? idx + 1}</span>
-                                <span class="bx-modal-name">${escapeHtml(item.name)}</span>
-                            </div>
-                            <span class="bx-modal-metric">${escapeHtml(item.metric)}</span>
-                        </li>
-                    `).join('');
-                }
-                modal.style.display = 'flex';
-            };
+            modalTitle.innerText = title;
+            if (items.length === 0) {
+                modalList.innerHTML = '<li class="bx-dash-empty">No all-time data available yet.</li>';
+            } else {
+                modalList.innerHTML = items.map((item, idx) => `
+                    <li class="bx-list-row is-compact">
+                        <div class="bx-modal-left">
+                            <span class="bx-modal-rank">#${item.rank ?? idx + 1}</span>
+                            <span class="bx-modal-name">${escapeHtml(item.name)}</span>
+                        </div>
+                        <span class="bx-modal-metric">${escapeHtml(item.metric)}</span>
+                    </li>
+                `).join('');
+            }
+            modal.style.display = 'flex';
+        };
 
-            const closeAllTimeModal = () => { modal.style.display = 'none'; };
-            document.querySelectorAll('.alltime-link').forEach(btn => {
-                btn.addEventListener('click', () => openAllTimeModal(btn.getAttribute('data-alltime')));
+        const closeAllTimeModal = () => { modal.style.display = 'none'; };
+        document.querySelectorAll('.alltime-link').forEach(btn => {
+            btn.addEventListener('click', () => openAllTimeModal(btn.getAttribute('data-alltime')));
+        });
+        modalClose.addEventListener('click', closeAllTimeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeAllTimeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.style.display === 'flex') closeAllTimeModal(); });
+
+        const loadingState = document.getElementById('loading-state');
+        const loadingDot = document.getElementById('loading-dot');
+        const loadingText = document.getElementById('loading-text');
+        const dashboard = document.getElementById('dashboard-content');
+
+        const say = (text, state) => {
+            loadingText.innerText = text;
+            loadingText.style.color = state === 'failed' ? '#ff7b63' : '';
+            loadingDot.style.display = state === 'loading' ? '' : 'none';
+            loadingState.style.display = '';
+            dashboard.style.display = 'none';
+        };
+
+        const answers = {};
+        let current = null;
+
+        const show = async (name) => {
+            if (name === current) return;
+            current = name;
+            closeAllTimeModal();
+            const program = PROGRAMS[name];
+            document.querySelectorAll('[data-program]').forEach(link => {
+                const isCurrent = link.dataset.program === name;
+                link.classList.toggle('is-active', isCurrent);
+                if (isCurrent) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
             });
-            modalClose.addEventListener('click', closeAllTimeModal);
-            modal.addEventListener('click', (e) => { if (e.target === modal) closeAllTimeModal(); });
-            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.style.display === 'flex') closeAllTimeModal(); });
+            document.getElementById('date-range').innerText = 'Loading range...';
+            say(program.loading, 'loading');
+            try {
+                answers[name] ??= program.fetch();
+                const payload = await answers[name];
+                // Another program was chosen while this one was loading
+                if (name !== current) return;
+                if (!(Number(payload.stats_all_time?.total_users) > 0)) {
+                    document.getElementById('date-range').innerText = 'No data yet';
+                    say(program.empty, 'empty');
+                    return;
+                }
+                renderDashboard(payload);
+                document.querySelectorAll('[data-only]').forEach(el => {
+                    el.style.display = el.dataset.only === name ? '' : 'none';
+                });
+                loadingState.style.display = 'none';
+                dashboard.style.display = 'block';
+            } catch (err) {
+                console.error("Failed to fetch telemetry data:", err);
+                delete answers[name];
+                if (name !== current) return;
+                document.getElementById('date-range').innerText = 'Not available';
+                say(program.failed, 'failed');
+                current = null;
+            }
+        };
 
-            document.getElementById('loading-state').style.display = 'none';
-            document.getElementById('dashboard-content').style.display = 'block';
-        } catch (err) {
-            console.error("Failed to fetch telemetry data:", err);
-            document.getElementById('loading-state').innerHTML = '<span style="color: #ff7b63;">Failed to load telemetry data. Please try again later.</span>';
-        }
+        const showFromAddress = () => show(location.hash === '#mini' ? 'mini' : 'boxxy');
+        window.addEventListener('hashchange', showFromAddress);
+        // Try again when the program on screen could not be loaded
+        document.querySelectorAll('[data-program]').forEach(link => {
+            link.addEventListener('click', () => show(link.dataset.program));
+        });
+        showFromAddress();
     });
 </script>
 {% endblock content %}
